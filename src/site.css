@@ -80,8 +80,8 @@ body:has(.site) { margin: 0; background: var(--ivory); overflow-x: clip; }
 .marquee .label { text-align: center; }
 .marquee__viewport {
   position: relative; overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 20px, #000 108px, #000 calc(100% - 108px), transparent calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, transparent 20px, #000 108px, #000 calc(100% - 108px), transparent calc(100% - 20px), transparent 100%);
 }
 .marquee__track { display: flex; align-items: center; width: max-content; animation: marquee 120s linear infinite; }
 .marquee__group { display: flex; align-items: center; gap: 64px; padding-right: 64px; }
@@ -228,6 +228,12 @@ body:has(.site) { margin: 0; background: var(--ivory); overflow-x: clip; }
 html.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .7s ease, transform .7s ease; }
 html.js .reveal.is-in { opacity: 1; transform: none; }
 
+@media (max-width: 799px) {
+  .marquee__viewport { -webkit-mask-image: none; mask-image: none; }
+  .marquee__track { animation: none; width: auto; justify-content: center; }
+  .marquee__group { flex-wrap: wrap; justify-content: center; width: 100%; gap: 22px 40px; padding-right: 0; }
+  .marquee__group[aria-hidden="true"] { display: none; }
+}
 @media (min-width: 800px) {
   .nav { display: flex; }
   .menu-btn { display: none; }
@@ -248,8 +254,8 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .hero__mark { width: 88px; height: 88px; margin-top: 56px; }
   .marquee__group { gap: 128px; padding-right: 128px; }
   .marquee__viewport {
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 96px, #000 calc(100% - 96px), transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 96px, #000 calc(100% - 96px), transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 72px, rgba(0,0,0,0.12) 130px, rgba(0,0,0,0.4) 180px, #000 240px, #000 calc(100% - 240px), rgba(0,0,0,0.4) calc(100% - 180px), rgba(0,0,0,0.12) calc(100% - 130px), transparent calc(100% - 72px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, transparent 72px, rgba(0,0,0,0.12) 130px, rgba(0,0,0,0.4) 180px, #000 240px, #000 calc(100% - 240px), rgba(0,0,0,0.4) calc(100% - 180px), rgba(0,0,0,0.12) calc(100% - 130px), transparent calc(100% - 72px), transparent 100%);
   }
   .cred { grid-template-columns: 1.35fr 0.75fr; align-items: end; gap: 72px; }
   .cred__book { border-top: 0; padding-top: 0; border-left: 1px solid var(--line); padding-left: 40px; }

@@ -26,7 +26,7 @@ This is the closest relative. A deep olive serif (`#344740` measured) on a warm 
 
 On a phone the headline comes first, then the object, then full-width actions. The olive is clear, not a washed sage.
 
-**Used here.** Olive for headlines and the closing band. The hero is type beside one real photograph. Earth, not terracotta and not gold.
+**Used here.** Olive for headlines and the closing band. The hero is type on ivory, and the portraits sit later, with the book. Earth, not terracotta and not gold.
 
 ## Kinfolk
 
@@ -110,7 +110,7 @@ The copy is the asset. “Better managers start with a pause.” The eyebrow “
 
 The old palette is paper, ink, and terracotta. It is warm and it is familiar. It is also a single spicy accent used on eyebrows, the italic word, buttons, and rules at once. Set next to Atria, that reads as a template accent. The brief asks for muted olive, charcoal, and earth, on warm ivory. Olive `#344740` is taken from Atria’s own headline, where it measured `(52, 71, 64)`. On ivory `#f6f4ee` it is 9:1. That is the change, and it is the brief.
 
-The portraits are good. They stay. The long biographies do not. Tarun’s includes Dartmouth, Harvard Business School, Google, and another company name. Those lines are not on this page. Michael’s laboratory history is reduced to the one discovery sentence and his role.
+The portraits are good. They sit with the book, smaller and warm, not in the hero. The long biographies do not. Tarun’s includes Dartmouth, Harvard Business School, Google, and another company name. Those lines are not on this page. Michael is named as Chief Science Officer, the person who directs the Wharton Neuroscience Initiative.
 
 ## Design system
 
@@ -134,7 +134,7 @@ One pairing. Instrument Serif for headlines, quotes, and numerals. Satoshi for e
 
 | Role | Size | Line | Notes |
 | --- | --- | --- | --- |
-| Hero | `clamp(2.6rem, 6vw, 4.75rem)` | 1.05 | Serif, olive |
+| Hero | `clamp(3.15rem, 12vw, 6.4rem)` | 1.02 | Serif, olive, italic on “pause” |
 | Section | `clamp(2rem, 4vw, 3.25rem)` | 1.08 | Serif, olive |
 | Quote | `clamp(1.45rem, 2.4vw, 2rem)` | 1.35 | Serif italic, ink |
 | Body | `1.0625rem` | 1.6 | Sans, earth, measure 38rem |
@@ -150,7 +150,7 @@ Photographs are square-cropped, radius 2px. Buttons are pills, 48px tall. Inputs
 
 ### Motion
 
-- Logo marquee, 48 seconds, linear, one direction. Stops under `prefers-reduced-motion` and shows a still row.
+- Logo marquee, 120 seconds, linear, one direction. On a wide screen the edge fade stays invisible for the first 72 pixels, so a mark dissolves before the frame. Below 800px the four marks sit still and whole. The row also stops under `prefers-reduced-motion`.
 - Testimonials crossfade over 800ms, every 8 seconds. Pause on hover and on focus inside the control. Arrows, dots, and a pause button. Reduced motion does not autoplay.
 - Sections ease in over 700ms, 12px, once. Reduced motion shows them immediately.
 
