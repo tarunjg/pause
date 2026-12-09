@@ -187,28 +187,19 @@ export default function PauseLab() {
       <Header />
       <main id="main">
         <section className="hero">
-          <div className="wrap hero__inner">
-            <p className="label">The neuroscience of leadership</p>
-            <h1 className="h1">Better leaders start<br />with a <em>pause.</em></h1>
-            <p className="lede">Pause Lab helps every leader build the self-awareness, emotional regulation, and interpersonal skills they need to lead.</p>
-            <div className="btn-row">
-              <a className="btn btn--fill" href="#inquire">Inquire</a>
-              <a className="btn btn--line" href="#work">The work</a>
+          <div className="hero__inner">
+            <div className="hero__copy">
+              <p className="label">The neuroscience of leadership</p>
+              <h1 className="h1">Better leaders start<br />with a <em>pause.</em></h1>
+              <p className="lede">Pause Lab helps every leader build the self-awareness, emotional regulation, and interpersonal skills they need to lead.</p>
+              <div className="btn-row">
+                <a className="btn btn--fill" href="#inquire">Inquire</a>
+                <a className="btn btn--line" href="#work">The work</a>
+              </div>
             </div>
-            <div className="hero__mark" aria-hidden="true">
-              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1">
-                <circle cx="60" cy="60" r="46" />
-                <circle cx="60" cy="60" r="28" />
-                <circle cx="60" cy="60" r="6" fill="currentColor" stroke="none" />
-                <path d="M60 14c18 8 28 22 28 46" strokeWidth="1.4" />
-              </svg>
-            </div>
+            <img className="hero__art" src="/art/pause-figures.jpg" alt="Ink drawings of Dr. Michael Platt and Tarun Galagali" />
           </div>
         </section>
-
-        <div className="art-band">
-          <img src="/art/pause-figures.jpg" alt="Ink drawings of Dr. Michael Platt and Tarun Galagali" />
-        </div>
 
         <section className="section" id="who">
           <div className="wrap reveal">
@@ -221,11 +212,6 @@ export default function PauseLab() {
               <article>
                 <h2 className="h2">Dr. Michael Platt</h2>
                 <p>Chief Science Officer. A neuroscientist who directs the Wharton Neuroscience Initiative.</p>
-              </article>
-              <article className="cred__book">
-                <p className="label">The book</p>
-                <h3>PAUSE</h3>
-                <p>Basic Books (Hachette), 2027.</p>
               </article>
             </div>
             <div className="proof">
