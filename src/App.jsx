@@ -208,32 +208,33 @@ export default function PauseLab() {
 
         <section className="section" id="who">
           <div className="wrap reveal">
+            <p className="label">Who we are</p>
             <div className="cred">
-              <div>
-                <p className="label">Who we are</p>
-                <h2 className="h2">Tarun Galagali and Dr. Michael Platt.</h2>
-                <div className="cred__who">
-                  <p>Tarun Galagali, founder of Pause Lab. Co-author of <em>PAUSE</em>.</p>
-                  <p>Dr. Michael Platt, Chief Science Officer. A neuroscientist who directs the Wharton Neuroscience Initiative.</p>
-                </div>
-              </div>
-              <div className="cred__book">
+              <article>
+                <h2 className="h2">Tarun Galagali</h2>
+                <p>Founder &amp; CEO of Pause Lab. Forbes contributor. Co-author of <em>PAUSE</em>.</p>
+              </article>
+              <article>
+                <h2 className="h2">Dr. Michael Platt</h2>
+                <p>Chief Science Officer. A neuroscientist who directs the Wharton Neuroscience Initiative.</p>
+              </article>
+              <article className="cred__book">
                 <p className="label">The book</p>
                 <h3>PAUSE</h3>
                 <p>Basic Books (Hachette), 2027.</p>
-              </div>
+              </article>
             </div>
             <div className="proof">
               <div>
                 <p className="proof__num">54%</p>
-                <p>more likely to recommend them</p>
+                <p>more likely to recommend their manager</p>
               </div>
               <div>
                 <p className="proof__num">19%</p>
                 <p>less likely to leave</p>
               </div>
             </div>
-            <p className="study-line">After managers went through our program, their team members were 54% more likely to recommend them, and 19% less likely to leave. An evaluation by researchers at Boston College.</p>
+            <p className="study-line">After managers went through our program, their team members were 54% more likely to recommend their manager, and 19% less likely to leave. An evaluation by researchers at Boston College.</p>
           </div>
         </section>
 
