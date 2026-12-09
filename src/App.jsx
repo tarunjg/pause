@@ -197,7 +197,7 @@ export default function PauseLab() {
                 <a className="btn btn--line" href="#work">The work</a>
               </div>
             </div>
-            <img className="hero__art" src="/art/pause-figures.jpg" alt="Ink drawings of Dr. Michael Platt and Tarun Galagali" />
+            <img className="hero__art" src="/art/pause-figures.png" alt="Ink drawings of Dr. Michael Platt and Tarun Galagali" />
           </div>
         </section>
 

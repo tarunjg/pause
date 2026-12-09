@@ -32,7 +32,7 @@ body:has(.site) { margin: 0; background: var(--ivory); overflow-x: clip; }
 .skip { position: absolute; left: 16px; top: -48px; z-index: 20; background: var(--olive); color: var(--ivory); padding: 10px 16px; border-radius: 999px; }
 .skip:focus { top: 12px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-.wrap { width: min(var(--measure), calc(100% - var(--pad) * 2)); margin-inline: auto; }
+.wrap { width: min(var(--measure), calc(100% - var(--pad) * 2)); max-width: calc(100% - var(--pad) * 2); min-width: 0; margin-inline: auto; }
 .label { margin: 0 0 16px; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-blue); }
 .h1, .h2 { margin: 0; font-family: var(--serif); font-weight: 400; color: var(--olive); letter-spacing: -0.02em; }
 .h1 { font-size: clamp(2.6rem, 8vw, 4.75rem); line-height: 1.02; }
@@ -68,14 +68,19 @@ body:has(.site) { margin: 0; background: var(--ivory); overflow-x: clip; }
 
 .hero {
   min-height: calc(100svh - 72px);
-  display: flex; align-items: center; text-align: center;
+  display: flex; align-items: center; justify-content: center; text-align: center;
   padding: 24px 0 32px;
 }
-.hero__inner { display: flex; flex-direction: column; align-items: center; width: min(1120px, calc(100% - var(--pad) * 2)); }
+.hero__inner {
+  display: flex; flex-direction: column; align-items: center;
+  width: min(var(--measure), calc(100% - var(--pad) * 2));
+  margin-inline: auto;
+}
+.hero__copy { width: 100%; }
 .hero .h1 { font-size: clamp(2.7rem, 10vw, 4.6rem); max-width: 11em; }
 .hero em { font-style: italic; color: var(--ink-blue); }
-.hero .lede { margin-inline: auto; }
-.hero__art { width: min(420px, 92%); height: auto; margin-top: 28px; display: block; }
+.hero .lede { margin-inline: auto; max-width: 34rem; }
+.hero__art { width: min(460px, 100%); height: auto; margin-top: 32px; display: block; }
 
 .marquee { padding-top: 64px; padding-bottom: 64px; }
 .marquee .label { text-align: center; }
@@ -158,9 +163,10 @@ body:has(.site) { margin: 0; background: var(--ivory); overflow-x: clip; }
 .proof__num { margin: 0; font-family: var(--serif); font-size: clamp(3.5rem, 8vw, 5.5rem); line-height: 0.9; letter-spacing: -0.03em; color: var(--olive); }
 .proof p { margin: 8px 0 0; max-width: 16ch; color: var(--ink); }
 
-.quotes { display: grid; }
-.quotes__viewport { display: grid; }
-.quotes__slide { grid-area: 1 / 1; margin: 0; max-width: 38rem; opacity: 0; visibility: hidden; transition: opacity 0.8s ease; }
+.quotes { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; min-width: 0; }
+.quotes__viewport { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; min-width: 0; }
+.quotes__slide { grid-area: 1 / 1; margin: 0; max-width: 100%; min-width: 0; opacity: 0; visibility: hidden; transition: opacity 0.8s ease; }
+.quotes__slide p { overflow-wrap: break-word; }
 .quotes__slide.is-on { opacity: 1; visibility: visible; }
 .quotes__slide p { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(1.45rem, 2.6vw, 2rem); line-height: 1.35; color: var(--ink); }
 .quotes cite { display: block; margin-top: 20px; font-style: normal; font-size: 14px; color: var(--earth); }
@@ -260,11 +266,12 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; }
 @media (min-width: 800px) {
   .site { --pad: 48px; }
   .section { padding-block: 128px; }
-  .hero { padding: 28px 0; text-align: left; }
-  .hero__inner { display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: center; gap: 40px; }
-  .hero .h1 { font-size: clamp(3.15rem, 4.2vw, 4.75rem); }
-  .hero .lede, .btn-row { margin-inline: 0; justify-content: flex-start; }
-  .hero__art { width: 100%; max-height: 460px; object-fit: contain; object-position: center; margin: 0; }
+  .hero { padding: 24px 0; text-align: left; }
+  .hero__inner { display: grid; grid-template-columns: 1fr 1.08fr; align-items: center; gap: 48px; }
+  .hero .h1 { font-size: clamp(3.8rem, 7.1vw, 6.4rem); max-width: 9em; }
+  .hero .lede { margin-inline: 0; }
+  .btn-row { justify-content: flex-start; }
+  .hero__art { width: 100%; max-width: none; margin: 0; }
   .marquee__group { gap: 128px; padding-right: 128px; }
   .marquee__viewport {
     -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 72px, rgba(0,0,0,0.12) 130px, rgba(0,0,0,0.4) 180px, #000 240px, #000 calc(100% - 240px), rgba(0,0,0,0.4) calc(100% - 180px), rgba(0,0,0,0.12) calc(100% - 130px), transparent calc(100% - 72px), transparent 100%);
