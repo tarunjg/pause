@@ -84,30 +84,30 @@ export default async function handler(req, res) {
 
   <style>
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      color: #e8e3dc; line-height: 1.7; margin: 0; padding: 0; background: #141210;
+      font-family: "Iowan Old Style", Georgia, serif;
+      color: #1a1814; line-height: 1.7; margin: 0; padding: 0; background: #f6f3ec;
     }
     .container { max-width: 640px; margin: 0 auto; padding: 48px 24px 80px; }
-    .back { color: #b85c38; text-decoration: none; font-size: 14px; display: inline-block; margin-bottom: 32px; }
-    h1 { font-size: 28px; font-weight: 400; color: #fff; margin-bottom: 8px; line-height: 1.3; }
-    .meta { color: #6d6259; font-size: 14px; margin-bottom: 32px; }
-    .cover { width: 100%; border-radius: 12px; margin-bottom: 32px; }
-    .content p { font-size: 16px; margin-bottom: 16px; }
-    .content h2 { font-size: 20px; font-weight: 600; color: #fff; margin-top: 32px; margin-bottom: 12px; }
-    .content a { color: #b85c38; }
+    .back { color: #2f5c45; text-decoration: none; font-size: 14px; display: inline-block; margin-bottom: 32px; font-family: system-ui, sans-serif; }
+    h1 { font-size: clamp(32px, 6vw, 44px); font-weight: 400; color: #1a1814; margin-bottom: 8px; line-height: 1.15; }
+    .meta { color: #5c564e; font-size: 14px; margin-bottom: 32px; font-family: system-ui, sans-serif; }
+    .cover { width: 100%; border-radius: 8px; margin-bottom: 32px; }
+    .content p { font-size: 18px; margin-bottom: 16px; }
+    .content h2 { font-size: 24px; font-weight: 400; color: #1a1814; margin-top: 32px; margin-bottom: 12px; }
+    .content a { color: #2f5c45; }
     .content blockquote {
-      border-left: 3px solid #b85c38; padding-left: 16px; margin: 24px 0;
-      color: #a89d91; font-style: italic;
+      border-left: 3px solid #2f5c45; padding-left: 16px; margin: 24px 0;
+      color: #5c564e; font-style: italic;
     }
-    .content img { max-width: 100%; border-radius: 8px; margin: 16px 0; }
-    .cta { margin-top: 48px; padding: 24px; background: #1a1816; border-radius: 12px; text-align: center; }
-    .cta p { color: #a89d91; font-size: 15px; margin-bottom: 12px; }
+    .content img { max-width: 100%; height: auto; border-radius: 8px; margin: 16px 0; }
+    .cta { margin-top: 48px; padding: 24px; background: #efeae0; border-radius: 12px; text-align: center; }
+    .cta p { color: #5c564e; font-size: 16px; margin-bottom: 12px; font-family: system-ui, sans-serif; }
     .cta a {
-      display: inline-block; padding: 10px 32px; background: #b85c38; color: #fff;
-      text-decoration: none; border-radius: 100px; font-size: 14px; font-weight: 500;
+      display: inline-block; min-height: 44px; line-height: 44px; padding: 0 28px; background: #2f5c45; color: #fff;
+      text-decoration: none; border-radius: 100px; font-size: 15px; font-weight: 500; font-family: system-ui, sans-serif;
     }
-    .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #2a2520; color: #6d6259; font-size: 13px; text-align: center; }
-    .footer a { color: #b85c38; text-decoration: none; margin: 0 8px; }
+    .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(26,24,20,0.12); color: #5c564e; font-size: 13px; text-align: center; font-family: system-ui, sans-serif; }
+    .footer a { color: #2f5c45; text-decoration: none; margin: 0 8px; }
   </style>
 </head>
 <body>
