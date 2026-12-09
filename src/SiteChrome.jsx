@@ -77,17 +77,29 @@ export function Footer() {
 
 export function useReveal() {
   useEffect(() => {
-    document.documentElement.classList.add("js");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || typeof IntersectionObserver === "undefined") return undefined;
+
     const nodes = document.querySelectorAll(".reveal");
+    if (!nodes.length) return undefined;
+
+    document.documentElement.classList.add("can-reveal");
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-in");
+          entry.target.classList.remove("reveal--wait");
           observer.unobserve(entry.target);
+          return;
         }
+        if (!entry.target.classList.contains("is-in")) entry.target.classList.add("reveal--wait");
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.08, rootMargin: "32px 0px" });
+
     nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove("can-reveal");
+    };
   }, []);
 }
