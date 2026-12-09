@@ -1,29 +1,162 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./site.css";
 import { Footer, Header, useReveal } from "./SiteChrome";
 import InquireForm from "./InquireForm";
 import Testimonials from "./Testimonials";
 
 const LOGOS = [
-  ["/logos/google.svg", "Google"],
-  ["/logos/microsoft.svg", "Microsoft"],
-  ["/logos/pendo.svg", "Pendo"],
-  ["/logos/grow-therapy.svg", "Grow Therapy"],
+  ["/logos/google.svg", "Google", "google"],
+  ["/logos/microsoft.svg", "Microsoft", "microsoft"],
+  ["/logos/pendo.svg", "Pendo", "pendo"],
+  ["/logos/grow-therapy.svg", "Grow Therapy", "grow"],
 ];
 
-const BEAM = [
-  ["Breathe", "Your body", "breathe"],
-  ["Engage", "Other people", "engage"],
-  ["Accept", "What is here", "accept"],
-  ["Metta", "The practice", "metta"],
+const LEVELS = [
+  {
+    id: "self",
+    beam: "Breathe · Metta",
+    name: "Lead yourself",
+    promise: "Steady yourself first. Your team feels it before they hear you.",
+    tools: [
+      ["Box breathing", "4 seconds in, hold, out, hold."],
+      ["Cyclic sigh", "Two quick inhales, one long exhale."],
+      ["Name it", "Put a precise word on the feeling."],
+      ["Inner coach", "Answer your inner critic the way a wise friend would."],
+    ],
+    research: [
+      ["Five minutes of structured breathing a day was enough to slow breathing, reduce anxiety and improve mood.", "Balban et al., Cell Reports Medicine, 2023."],
+      ["Naming an emotion quiets the brain’s threat alarm.", "Lieberman et al., Psychological Science, 2007."],
+      ["Self-kindness doesn’t make you soft; it makes you try again.", "Breines & Chen, Personality and Social Psychology Bulletin, 2012."],
+    ],
+  },
+  {
+    id: "others",
+    beam: "Engage",
+    name: "Lead others",
+    promise: "Turn tough conversations into trust.",
+    tools: [
+      ["Listen, play it back, ask", "Reflect what you heard before you respond."],
+      ["Affirm more than you correct", "Make appreciation specific, credible and frequent."],
+      ["Check the story", "Notice the story your brain made about someone."],
+      ["Don’t lead alone", "Bring a real challenge to a peer-coaching circle."],
+    ],
+    research: [
+      ["When people’s heartbeats fall into step in conversation, the group thinks better.", "Sharika, Thaikkandi, Nivedita & Platt, PNAS, 2024."],
+      ["We feel criticism more than praise.", "Baumeister, Bratslavsky, Finkenauer & Vohs, Review of General Psychology, 2001."],
+    ],
+  },
+  {
+    id: "change",
+    beam: "Accept",
+    name: "Lead through change",
+    promise: "See what’s real. Spend your energy where you have influence.",
+    tools: [
+      ["Second arrow", "Separate what happened from the story you add."],
+      ["Circle of influence", "Sort what you can change from what you can’t."],
+      ["Reality audit", "Ask the team what’s working and what isn’t."],
+      ["Pre-mortem", "Imagine the plan failed. Name why before it launches."],
+    ],
+    research: [
+      ["Learning to allow a feeling lowers the body’s stress response.", "Lindsay, Young, Smyth, Brown & Creswell, Psychoneuroendocrinology, 2018."],
+      ["Under stress, people stay with a failing option for far too long.", "Lenow, Constantino, Daw & Phelps, Journal of Neuroscience, 2017."],
+      ["Replaying a bad outcome doesn’t help; it makes solving the problem harder.", "Nolen-Hoeksema, Wisco & Lyubomirsky, Perspectives on Psychological Science, 2008."],
+    ],
+  },
 ];
 
-function Mark({ kind }) {
-  const common = { className: "beam__icon", viewBox: "0 0 40 40", fill: "none", stroke: "currentColor", strokeWidth: "1.25", "aria-hidden": true };
-  if (kind === "breathe") return <svg {...common}><ellipse cx="20" cy="22" rx="8" ry="6" /><ellipse cx="20" cy="18" rx="13" ry="9" /></svg>;
-  if (kind === "engage") return <svg {...common}><circle cx="12" cy="22" r="3.5" /><circle cx="28" cy="16" r="3.5" /><path d="M15 21 C20 14 22 24 25 17" /></svg>;
-  if (kind === "accept") return <svg {...common}><path d="M6 26 C14 22 26 22 34 26" /><circle cx="20" cy="15" r="4" /></svg>;
-  return <svg {...common}><circle cx="20" cy="20" r="3" /><path d="M20 8c2 4 2 6 0 8M20 32c-2-4-2-6 0-8M8 20c4-2 6-2 8 0M32 20c-4 2-6 2-8 0" /></svg>;
+const WORKSHOPS = [
+  {
+    time: "1 hour",
+    name: "Managing Ourselves",
+    includes: "Lead yourself.",
+    walk: "Two breathing resets, a way to name emotions, the inner coach, and a “When I pause” commitment.",
+    outcome: "A shared language for stress, and a reset leaders can use before the next meeting. Balban et al., 2023; Lieberman et al., 2007.",
+  },
+  {
+    time: "3 hours",
+    name: "Managing Ourselves & Others",
+    includes: "The hour, and Lead others.",
+    walk: "Everything above, plus listen, play it back, ask, and a hard conversation practiced in pairs.",
+    outcome: "Better conversations, practiced, not just discussed. Sharika et al., PNAS, 2024; Baumeister et al., 2001.",
+  },
+  {
+    time: "6 hours",
+    name: "Managing Ourselves, Others & the World Around Us",
+    includes: "The half day, and Lead through change.",
+    walk: "Everything above, plus the second arrow, the circle of influence, a reality audit, and a 30-day practice plan.",
+    outcome: "Leaders who can steady themselves, their people and their team through change. Lindsay et al., 2018; Lenow et al., 2017.",
+  },
+];
+
+function canHover() {
+  return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+}
+
+function Level({ level }) {
+  const [pinned, setPinned] = useState(false);
+  const [hot, setHot] = useState(false);
+  const open = pinned || hot;
+  const ref = useRef(null);
+  const fromPointer = useRef(false);
+  const panelId = `level-${level.id}`;
+  return (
+    <article
+      ref={ref}
+      className={open ? "level is-open" : "level"}
+      onPointerEnter={(event) => { if (event.pointerType === "mouse") setHot(true); }}
+      onPointerLeave={(event) => {
+        if (event.pointerType !== "mouse") return;
+        const current = document.activeElement;
+        if (current?.matches(":focus-visible") && ref.current?.contains(current)) return;
+        setHot(false);
+      }}
+    >
+      <h3>
+        <button
+          type="button"
+          className="level__btn"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onPointerDown={() => { fromPointer.current = true; }}
+          onFocus={(event) => {
+            if (fromPointer.current) { fromPointer.current = false; return; }
+            if (event.currentTarget.matches(":focus-visible")) setHot(true);
+          }}
+          onBlur={() => setHot(false)}
+          onClick={() => { if (!canHover()) setPinned((value) => !value); }}
+        >
+          <span>
+            <span className="beam-letters">{level.beam}</span>
+            <span className="level__name">{level.name}</span>
+            <span className="level__promise">{level.promise}</span>
+          </span>
+          <span className="level__plus" aria-hidden="true">{open ? "–" : "+"}</span>
+        </button>
+      </h3>
+      <div className="level__panel" id={panelId} role="region" aria-label={level.name} aria-hidden={!open}>
+        <div>
+          <div className="level__copy">
+            <div>
+              <span className="kicker">Tools</span>
+              <ul className="tools">
+                {level.tools.map(([name, line]) => (
+                  <li key={name}><strong>{name}.</strong> {line}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <span className="kicker">Research</span>
+              <div className="research">
+                {level.research.map(([claim, cite]) => (
+                  <p key={cite}>{claim} <cite>{cite}</cite></p>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
 }
 
 function Logos() {
@@ -33,10 +166,10 @@ function Logos() {
       <div className="marquee__viewport">
         <div className="marquee__track">
           <div className="marquee__group">
-            {LOGOS.map(([src, alt]) => <img key={alt} src={src} alt={alt} />)}
+            {LOGOS.map(([src, alt, name]) => <img key={name} src={src} alt={alt} data-logo={name} />)}
           </div>
           <div className="marquee__group" aria-hidden="true">
-            {LOGOS.map(([src, alt]) => <img key={`${alt}-2`} src={src} alt="" />)}
+            {LOGOS.map(([src, , name]) => <img key={`${name}-2`} src={src} alt="" data-logo={name} />)}
           </div>
         </div>
       </div>
@@ -54,106 +187,102 @@ export default function PauseLab() {
       <Header />
       <main id="main">
         <section className="hero">
-          <div className="wrap hero__grid">
-            <div>
-              <p className="label">Leadership, grounded in neuroscience</p>
-              <h1 className="h1">Better leaders start with a pause.</h1>
-              <p className="lede">Pause Lab helps every leader build the self-awareness, emotional regulation, and interpersonal skills they need to lead.</p>
-              <div className="btn-row">
-                <a className="btn btn--fill" href="#inquire">Inquire</a>
-                <a className="btn btn--line" href="#practice">The practice</a>
+          <div className="wrap hero__inner">
+            <p className="label">Leadership, grounded in neuroscience</p>
+            <h1 className="h1">Better leaders start<br />with a <em>pause.</em></h1>
+            <p className="lede">Pause Lab helps every leader build the self-awareness, emotional regulation, and interpersonal skills they need to lead.</p>
+            <div className="btn-row">
+              <a className="btn btn--fill" href="#inquire">Inquire</a>
+              <a className="btn btn--line" href="#work">The work</a>
+            </div>
+            <div className="hero__mark" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1">
+                <circle cx="60" cy="60" r="46" />
+                <circle cx="60" cy="60" r="28" />
+                <circle cx="60" cy="60" r="6" fill="currentColor" stroke="none" />
+                <path d="M60 14c18 8 28 22 28 46" strokeWidth="1.4" />
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <section className="section" id="who">
+          <div className="wrap reveal">
+            <div className="cred">
+              <div>
+                <p className="label">Who we are</p>
+                <h2 className="h2">Tarun Galagali and Dr. Michael Platt.</h2>
+                <div className="cred__who">
+                  <p>Tarun Galagali, founder of Pause Lab. Co-author of <em>PAUSE</em>.</p>
+                  <p>Dr. Michael Platt, Chief Science Officer. A neuroscientist who directs the Wharton Neuroscience Initiative.</p>
+                </div>
+              </div>
+              <div className="cred__book">
+                <p className="label">The book</p>
+                <h3>PAUSE</h3>
+                <p>Basic Books (Hachette), 2027.</p>
               </div>
             </div>
-            <img className="hero__photo" src="/michael.jpg" alt="Dr. Michael Platt" width="900" height="612" />
+            <div className="proof">
+              <div>
+                <p className="proof__num">54%</p>
+                <p>more likely to recommend them</p>
+              </div>
+              <div>
+                <p className="proof__num">19%</p>
+                <p>less likely to leave</p>
+              </div>
+            </div>
+            <p className="study-line">After managers went through our program, their team members were 54% more likely to recommend them, and 19% less likely to leave. An evaluation by researchers at Boston College.</p>
+          </div>
+        </section>
+
+        <section className="section section--sand">
+          <div className="wrap reveal">
+            <p className="label">From the programs</p>
+            <Testimonials />
           </div>
         </section>
 
         <Logos />
 
-        <section className="section" id="practice">
+        <section className="section" id="work">
           <div className="wrap reveal">
-            <p className="label">The practice</p>
-            <h2 className="h2">BEAM</h2>
-            <ol className="beam__list">
-              {BEAM.map(([word, line, kind]) => (
-                <li key={word} className="beam__item">
-                  <Mark kind={kind} />
-                  <div>
-                    <h3 className="beam__word">{word}</h3>
-                    <p className="beam__line">{line}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="section section--sand">
-          <div className="wrap reveal">
-            <p className="label">How it builds</p>
-            <h2 className="h2">From the self, outward.</h2>
-            <p className="lede">Self-regulation, then interpersonal skill, team dynamics, and the organization. Each layer builds on the last.</p>
-          </div>
-        </section>
-
-        <section className="section" id="trainings">
-          <div className="wrap reveal">
-            <p className="label">Trainings</p>
-            <h2 className="h2">One hour. A half day. A full day.</h2>
-            <ol className="offer">
-              <li><span className="offer__time">1 hour</span><span className="offer__name">A session</span></li>
-              <li><span className="offer__time">3 hours</span><span className="offer__name">Half a day</span></li>
-              <li><span className="offer__time">6 hours</span><span className="offer__name">A full day</span></li>
-            </ol>
-            <p className="note">Virtual or in person.</p>
-          </div>
-        </section>
-
-        <section className="section section--sand">
-          <div className="wrap reveal">
-            <p className="label">A Boston College study</p>
-            <div className="proof">
-              <div>
-                <p className="proof__num">54%</p>
-                <p>more likely to recommend their manager</p>
-              </div>
-              <div>
-                <p className="proof__num">19%</p>
-                <p>lower attrition</p>
-              </div>
+            <p className="label">What we do</p>
+            <h2 className="h2">Each one starts with you.</h2>
+            <p className="lede">From you, to your team, to the institution.</p>
+            <div className="levels">
+              {LEVELS.map((level) => <Level key={level.id} level={level} />)}
             </div>
           </div>
         </section>
 
-        <section className="section">
+        <section className="section section--sand" id="workshops">
           <div className="wrap reveal">
-            <p className="label">From leaders</p>
-            <Testimonials />
-          </div>
-        </section>
-
-        <section className="section section--sand">
-          <div className="wrap reveal">
-            <p className="label">In the classroom</p>
-            <div className="class">
-              <article>
-                <a href="https://newsroom.haas.berkeley.edu/new-program-gives-undergrads-space-to-develop-resilience/" target="_blank" rel="noopener noreferrer">
-                  Berkeley Haas<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-                <blockquote>
-                  <p>It is our role as a business school to help shape and inform inclusive, resilient, effective leaders.</p>
-                  <footer><cite>Emma Daftary, assistant dean</cite></footer>
-                </blockquote>
-              </article>
-              <article>
-                <a href="https://fisher.osu.edu/news/honors-program-building-resilient-leaders" target="_blank" rel="noopener noreferrer">
-                  Fisher College of Business<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-                <blockquote>
-                  <p>Before, I was a little more reactive to my emotions, and now I’m more proactive about how I’m handling things that arise.</p>
-                  <footer><cite>Lucy Scott, third-year student</cite></footer>
-                </blockquote>
-              </article>
+            <p className="label">Workshops</p>
+            <h2 className="h2">One hour. A half day. A full day.</h2>
+            <p className="lede">Each length includes the one before it. Virtual or in person.</p>
+            <div className="workshops">
+              {WORKSHOPS.map((item) => (
+                <article key={item.time} className="workshop">
+                  <h3>{item.time}</h3>
+                  <p className="span">{item.name}</p>
+                  <dl>
+                    <div>
+                      <dt>Includes</dt>
+                      <dd>{item.includes}</dd>
+                    </div>
+                    <div>
+                      <dt>Walk away with</dt>
+                      <dd>{item.walk}</dd>
+                    </div>
+                    <div>
+                      <dt>Outcome</dt>
+                      <dd>{item.outcome}</dd>
+                    </div>
+                  </dl>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -167,26 +296,27 @@ export default function PauseLab() {
                 </svg>
                 <p className="cover__title">PAUSE</p>
                 <div className="cover__rule" />
-                <p>Parasympathetic intelligence<br />for the modern leader</p>
+                <p>Basic Books (Hachette)</p>
               </div>
               <div>
-                <p>Tarun Galagali<br />Michael Platt, PhD</p>
+                <p>Tarun Galagali<br />Michael Platt</p>
                 <p className="cover__year">2027</p>
               </div>
             </div>
             <div>
               <p className="label">The book</p>
               <h2 className="h2">Coming 2027.</h2>
-              <p className="lede">PAUSE, from Basic Books and Hachette. Co-written with Dr. Michael Platt, who directs the Wharton Neuroscience Initiative at Penn.</p>
-              <p className="discovery">When leaders regulate their own nervous systems, their teams’ physiology literally synchronizes with theirs. Heart rates align. Brain activity coordinates. Trust deepens.</p>
+              <p className="lede"><em>PAUSE</em>, by Tarun Galagali and Michael Platt. Basic Books (Hachette), 2027.</p>
+              <blockquote className="pull">A pause can give the present more of a say.</blockquote>
+              <blockquote className="pull pull--next">Once you have a team, or other people around you who take cues from you and depend on you, your nervous system becomes theirs too.</blockquote>
               <ul className="people">
                 <li>
                   <img src="/tarun.jpg" alt="Tarun Galagali" width="300" height="300" />
                   <div><strong>Tarun Galagali</strong><span>Founder</span></div>
                 </li>
                 <li>
-                  <img src="/michael.jpg" alt="" width="900" height="612" />
-                  <div><strong>Dr. Michael Platt</strong><span>Wharton Neuroscience Initiative</span></div>
+                  <img src="/michael.jpg" alt="Dr. Michael Platt" width="900" height="612" />
+                  <div><strong>Dr. Michael Platt</strong><span>Chief Science Officer</span></div>
                 </li>
               </ul>
             </div>
@@ -195,10 +325,11 @@ export default function PauseLab() {
 
         <section className="section section--sand">
           <div className="wrap reveal">
-            <blockquote className="pull">
-              The more AI can do, the more important it becomes for humans to develop the one capacity AI does not have: the ability to pause, regulate, and lead from wisdom rather than reactivity.
-            </blockquote>
-            <p>From <em>Pause</em></p>
+            <p className="label">In the classroom</p>
+            <div className="class">
+              <p>A six-week resilient leadership certificate at Berkeley Haas.</p>
+              <p>An honors seminar at Ohio State Fisher.</p>
+            </div>
           </div>
         </section>
 

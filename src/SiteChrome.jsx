@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 const LINKS = [
-  ["practice", "Practice"],
+  ["work", "The work"],
   ["book", "The book"],
 ];
 
