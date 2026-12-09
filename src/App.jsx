@@ -29,7 +29,7 @@ const LEVELS = [
     id: "self",
     beam: "Breathe · Metta",
     name: "Lead yourself",
-    promise: "Steady yourself first. Your team feels it before they hear you.",
+    promise: "Steady the one you can control.",
     tools: [
       ["Box breathing", "4 seconds in, hold, out, hold."],
       ["Cyclic sigh", "Two quick inhales, one long exhale."],
@@ -46,7 +46,7 @@ const LEVELS = [
     id: "others",
     beam: "Engage",
     name: "Lead others",
-    promise: "Turn tough conversations into trust.",
+    promise: "Let them borrow your calm.",
     tools: [
       ["Listen, play it back, ask", "Reflect what you heard before you respond."],
       ["Affirm more than you correct", "Make appreciation specific, credible and frequent."],
@@ -62,7 +62,7 @@ const LEVELS = [
     id: "change",
     beam: "Accept",
     name: "Lead through change",
-    promise: "See what’s real. Spend your energy where you have influence.",
+    promise: "Meet what is, then choose.",
     tools: [
       ["Second arrow", "Separate what happened from the story you add."],
       ["Circle of influence", "Sort what you can change from what you can’t."],
@@ -101,6 +101,111 @@ const WORKSHOPS = [
   },
 ];
 
+function Ink({ children, box }) {
+  return (
+    <svg viewBox={box} fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {children}
+    </svg>
+  );
+}
+
+function FearInk() {
+  return (
+    <Ink box="0 0 200 150">
+      <path d="M96 28C62 24 40 48 46 76 28 82 30 112 54 118 58 134 86 140 100 124 118 140 156 132 162 108 184 100 186 68 162 52 156 32 128 22 96 28Z" />
+      <path d="M70 58C82 70 76 90 64 102" />
+      <path d="M96 50C110 68 100 92 86 108" />
+      <path d="M122 54C134 70 126 92 114 106" />
+      <path d="M108 86C122 80 138 90 132 104 126 116 108 114 104 102 102 92 102 88 108 86" />
+      <path d="M112 98h16M114 104h10" strokeWidth="0.6" />
+      <path d="M52 96C40 100 40 118 56 122 68 124 72 110 62 104" />
+      <path d="M46 108h18M48 114h14" strokeWidth="0.55" />
+      <path d="M166 58l18-12-10 4 18-14" />
+      <path d="M170 76l20-4-12 12 18 6" />
+    </Ink>
+  );
+}
+
+function PauseInk() {
+  return (
+    <Ink box="0 0 200 178">
+      <path d="M18 30Q55 8 90 26T168 22" />
+      <path d="M36 42Q60 28 84 40" strokeWidth="0.8" />
+      <path d="M58 128 54 78Q54 58 70 58 86 58 84 80L78 128" />
+      <path d="M84 132 82 70Q82 44 100 44 118 44 114 72L108 132" />
+      <path d="M114 132 114 78Q116 54 132 54 148 54 146 80L138 132" />
+      <path d="M144 128 150 92Q156 74 170 74 182 78 176 98L166 128" />
+      <path d="M48 118Q22 124 20 146 24 162 50 154 62 146 54 128" />
+      <path d="M52 118Q48 146 78 158 130 168 162 142 172 128 160 114" />
+      <path d="M72 136h68M68 146h78M78 154h52" strokeWidth="0.6" />
+    </Ink>
+  );
+}
+
+function BranchInk() {
+  return (
+    <Ink box="0 0 200 180">
+      <path d="M100 172C98 140 106 108 92 78 82 52 90 28 74 8" />
+      <path d="M96 130 58 112" />
+      <path d="M58 112C40 104 34 82 54 70 74 58 80 90 58 112" />
+      <path d="M58 106 52 78" strokeWidth="0.7" />
+      <path d="M48 96 64 90" strokeWidth="0.5" />
+      <path d="M98 152 146 136" />
+      <path d="M146 136C168 124 180 144 158 158 140 170 128 148 146 136" />
+      <path d="M146 142 162 150" strokeWidth="0.7" />
+      <path d="M90 72 132 48" />
+      <path d="M132 48C154 32 170 46 152 64 136 78 120 60 132 48" />
+      <path d="M134 54 152 58" strokeWidth="0.65" />
+      <path d="M78 26 108 12" />
+      <path d="M108 12C126 0 140 12 124 26 112 36 96 22 108 12" />
+      <path d="M108 16 122 22" strokeWidth="0.6" />
+    </Ink>
+  );
+}
+
+function Mark({ id }) {
+  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.25, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" };
+  if (id === "self") {
+    return (
+      <svg viewBox="0 0 80 80" {...common}>
+        <path d="M22 58 20 36Q20 26 28 26 36 26 34 38L32 58" />
+        <path d="M34 60 34 30Q34 16 42 16 50 16 48 32L46 60" />
+        <path d="M48 58 50 34Q52 24 58 24 64 26 62 38L58 58" />
+        <path d="M16 52Q8 56 10 66 14 72 22 66" />
+        <path d="M18 54Q16 66 30 70 52 74 58 62" />
+        <path d="M26 62h22" strokeWidth="0.55" />
+      </svg>
+    );
+  }
+  if (id === "others") {
+    return (
+      <svg viewBox="0 0 120 78" {...common}>
+        <g transform="translate(2 2) scale(0.62)">
+          <path d="M40 10c8 1 13 8 12 16-1 9-8 13-13 13s-12-5-11-14c1-8 6-16 12-15z" />
+          <path d="M33 24c4 2 7 2 10-1" />
+          <path d="M34 40c-10 8-14 18-10 30h32c3-16-2-26-14-32" />
+          <path d="M30 58h18" />
+        </g>
+        <g transform="translate(58 2) scale(0.62)">
+          <path d="M40 10c8 1 13 8 12 16-1 9-8 13-13 13s-12-5-11-14c1-8 6-16 12-15z" />
+          <path d="M33 24c4 2 7 2 10-1" />
+          <path d="M34 40c-10 8-14 18-10 30h32c3-16-2-26-14-32" />
+          <path d="M30 58h18" />
+        </g>
+        <path d="M48 36q12-6 24 0" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 140 70" {...common}>
+      <path d="M6 46C28 46 40 22 64 20 88 18 100 36 134 30" />
+      <path d="M6 58C30 58 44 34 66 32 90 30 102 46 134 40" />
+      <ellipse cx="86" cy="16" rx="9" ry="5" />
+      <path d="M80 16h12" strokeWidth="0.55" />
+    </svg>
+  );
+}
+
 function canHover() {
   return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 }
@@ -138,6 +243,7 @@ function Level({ level }) {
           onBlur={() => setHot(false)}
           onClick={() => { if (!canHover()) setPinned((value) => !value); }}
         >
+          <span className="level__mark"><Mark id={level.id} /></span>
           <span>
             <span className="beam-letters">{level.beam}</span>
             <span className="level__name">{level.name}</span>
@@ -208,7 +314,7 @@ export default function PauseLab() {
             <div className="hero__copy">
               <p className="label">The neuroscience of leadership</p>
               <h1 className="h1"><span className="hero__line">Better leaders start</span><br />with a <em>pause.</em></h1>
-              <p className="lede">Pause Lab brings neuroscience to leadership. We help leaders build the human skills AI can’t teach: calm, judgment, presence and connection.</p>
+              <p className="lede">Pause Lab brings neuroscience to leadership, helping leaders build the calm, judgment and presence that great teams follow.</p>
               <div className="btn-row">
                 <a className="btn btn--fill" href="#inquire">Inquire</a>
                 <a className="btn btn--line" href="#work">See the work</a>
@@ -220,22 +326,28 @@ export default function PauseLab() {
 
         <section className="section" id="science">
           <div className="wrap reveal">
-            <p className="label">The neuroscience of leadership</p>
-            <h2 className="h2">Your calm becomes the room’s.</h2>
+            <h2 className="h2">The neuroscience of leadership.</h2>
             <div className="neuro">
               <article>
-                <h3>Before the thought</h3>
-                <p>Your nervous system shapes how you lead, often before your thinking does. Under pressure, the body’s threat response narrows attention and shortens patience.</p>
+                <p className="neuro__n">01</p>
+                <h3>Our nervous systems are wired for fear.</h3>
+                <p>Under pressure, the brain’s threat response takes over before our thinking does. It narrows attention, shortens patience, and makes us react.</p>
+                <div className="neuro__art"><FearInk /></div>
               </article>
               <article>
-                <h3>The pause</h3>
-                <p>A deliberate pause switches on the parasympathetic system, the body’s calming side, so you can listen, choose and respond instead of react. People take their cues from you.</p>
+                <p className="neuro__n">02</p>
+                <h3>But we can learn to pause.</h3>
+                <p>A deliberate pause switches on the parasympathetic system, the body’s calming side, so we can listen, choose and respond instead of react.</p>
+                <div className="neuro__art"><PauseInk /></div>
               </article>
               <article>
-                <h3>Soft skills for the age of AI</h3>
-                <p>AI can draft, analyze and decide faster. It can’t teach presence, trust, empathy or calm under pressure. That’s what we train.</p>
+                <p className="neuro__n">03</p>
+                <h3>Then we rebuild the capacity to lead.</h3>
+                <p>Practiced over time, the pause becomes a capability. Clearer judgment, steadier presence, and teams that take their cues from a calm leader.</p>
+                <div className="neuro__art"><BranchInk /></div>
               </article>
             </div>
+            <p className="neuro__note">The alarm is faster than the decision. A slow exhale is one way back.<br />Balban et al., Cell Reports Medicine, 2023.</p>
           </div>
         </section>
 
@@ -333,6 +445,10 @@ export default function PauseLab() {
               <p className="book-spread__credit">A book by Tarun Galagali &amp; Dr. Michael Platt · Basic Books (Hachette) · 2027</p>
             </div>
           </div>
+        </section>
+
+        <section className="statement" id="statement">
+          <p>The one job AI can’t replace is your nervous system.</p>
         </section>
 
         <section className="section inquire-band" id="inquire">
