@@ -1,0 +1,93 @@
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
+
+const LINKS = [
+  ["practice", "Practice"],
+  ["book", "The book"],
+];
+
+export function Header() {
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const href = (id) => (pathname === "/" ? `#${id}` : `/#${id}`);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => { setOpen(false); }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event) => { if (event.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <header className={`header${scrolled ? " header--scrolled" : ""}`}>
+      <div className="header__bar">
+        <a className="logo" href="/">
+          <span className="logo__mark" aria-hidden="true" />
+          Pause
+        </a>
+        <nav className="nav" aria-label="Primary">
+          {LINKS.map(([id, label]) => (
+            <a key={id} href={href(id)}>{label}</a>
+          ))}
+          <a className="btn btn--fill" href={href("inquire")}>Inquire</a>
+        </nav>
+        <button
+          type="button"
+          className={`menu-btn${open ? " menu-btn--open" : ""}`}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span /><span /><span />
+          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+        </button>
+      </div>
+      <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile" hidden={!open}>
+        {LINKS.map(([id, label]) => (
+          <a key={id} href={href(id)} onClick={() => setOpen(false)}>{label}</a>
+        ))}
+        <a href={href("inquire")} onClick={() => setOpen(false)}>Inquire</a>
+      </nav>
+    </header>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="footer">
+      <div className="wrap footer__inner">
+        <span>Pause Lab</span>
+        <a href="mailto:hello@pauselab.org">hello@pauselab.org</a>
+        <a href="/blog">Notes</a>
+        <span>© {new Date().getFullYear()} Pause LLC</span>
+      </div>
+    </footer>
+  );
+}
+
+export function useReveal() {
+  useEffect(() => {
+    document.documentElement.classList.add("js");
+    const nodes = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
+}
