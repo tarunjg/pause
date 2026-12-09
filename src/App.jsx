@@ -190,7 +190,7 @@ export default function PauseLab() {
           <div className="hero__inner">
             <div className="hero__copy">
               <p className="label">The neuroscience of leadership</p>
-              <h1 className="h1">Better leaders start<br />with a <em>pause.</em></h1>
+              <h1 className="h1"><span className="hero__line">Better leaders start</span><br />with a <em>pause.</em></h1>
               <p className="lede">Pause Lab helps every leader build the self-awareness, emotional regulation, and interpersonal skills they need to lead.</p>
               <div className="btn-row">
                 <a className="btn btn--fill" href="#inquire">Inquire</a>

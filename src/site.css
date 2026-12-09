@@ -267,8 +267,9 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; }
   .site { --pad: 48px; }
   .section { padding-block: 128px; }
   .hero { padding: 24px 0; text-align: left; }
-  .hero__inner { display: grid; grid-template-columns: 1fr 1.08fr; align-items: center; gap: 48px; }
-  .hero .h1 { font-size: clamp(3.8rem, 7.1vw, 6.4rem); max-width: 9em; }
+  .hero__inner { display: grid; grid-template-columns: minmax(640px, 1.35fr) minmax(0, 1fr); align-items: center; gap: 32px; }
+  .hero .h1 { font-size: clamp(3.8rem, 7.1vw, 6.4rem); max-width: none; }
+  .hero__line { white-space: nowrap; }
   .hero .lede { margin-inline: 0; }
   .btn-row { justify-content: flex-start; }
   .hero__art { width: 100%; max-width: none; margin: 0; }
