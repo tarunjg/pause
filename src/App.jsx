@@ -188,7 +188,7 @@ export default function PauseLab() {
       <main id="main">
         <section className="hero">
           <div className="wrap hero__inner">
-            <p className="label">Leadership, grounded in neuroscience</p>
+            <p className="label">The neuroscience of leadership</p>
             <h1 className="h1">Better leaders start<br />with a <em>pause.</em></h1>
             <p className="lede">Pause Lab helps every leader build the self-awareness, emotional regulation, and interpersonal skills they need to lead.</p>
             <div className="btn-row">
@@ -205,6 +205,10 @@ export default function PauseLab() {
             </div>
           </div>
         </section>
+
+        <div className="art-band">
+          <img src="/art/pause-figures.jpg" alt="Ink drawings of Dr. Michael Platt and Tarun Galagali" />
+        </div>
 
         <section className="section" id="who">
           <div className="wrap reveal">
@@ -288,22 +292,9 @@ export default function PauseLab() {
           </div>
         </section>
 
-        <section className="section" id="book">
+        <section className="section book-band" id="book">
           <div className="wrap book reveal">
-            <div className="cover" aria-hidden="true">
-              <div>
-                <svg className="cover__mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.4">
-                  <circle cx="18" cy="18" r="12" /><circle cx="18" cy="18" r="2.5" fill="currentColor" stroke="none" />
-                </svg>
-                <p className="cover__title">PAUSE</p>
-                <div className="cover__rule" />
-                <p>Basic Books (Hachette)</p>
-              </div>
-              <div>
-                <p>Tarun Galagali<br />Michael Platt</p>
-                <p className="cover__year">2027</p>
-              </div>
-            </div>
+            <img className="cover-art" src="/art/pause-announcement.jpg" alt="PAUSE, forthcoming from Basic Books and Hachette in 2027, by Tarun Galagali and Dr. Michael Platt." />
             <div>
               <p className="label">The book</p>
               <h2 className="h2">Coming 2027.</h2>
@@ -312,11 +303,11 @@ export default function PauseLab() {
               <blockquote className="pull pull--next">Once you have a team, or other people around you who take cues from you and depend on you, your nervous system becomes theirs too.</blockquote>
               <ul className="people">
                 <li>
-                  <img src="/tarun.jpg" alt="Tarun Galagali" width="300" height="300" />
+                  <img src="/art/tarun-portrait.jpg" alt="Tarun Galagali" width="200" height="316" />
                   <div><strong>Tarun Galagali</strong><span>Founder</span></div>
                 </li>
                 <li>
-                  <img src="/michael.jpg" alt="Dr. Michael Platt" width="900" height="612" />
+                  <img src="/art/michael-portrait.jpg" alt="Dr. Michael Platt" width="640" height="569" />
                   <div><strong>Dr. Michael Platt</strong><span>Chief Science Officer</span></div>
                 </li>
               </ul>
