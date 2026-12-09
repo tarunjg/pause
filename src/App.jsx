@@ -9,6 +9,19 @@ const LOGOS = [
   ["/logos/microsoft.svg", "Microsoft", "microsoft"],
   ["/logos/pendo.svg", "Pendo", "pendo"],
   ["/logos/grow-therapy.svg", "Grow Therapy", "grow"],
+  ["/logos/un.svg", "United Nations", "un"],
+  ["/logos/pwc.svg", "PwC", "pwc"],
+  ["/logos/hawks.svg", "Atlanta Hawks", "hawks"],
+  ["/logos/wharton.svg", "Wharton", "wharton"],
+  ["/logos/hbs.png", "Harvard Business School", "hbs"],
+  ["/logos/nasa.svg", "NASA", "nasa"],
+  ["/logos/deloitte.svg", "Deloitte", "deloitte"],
+  ["/logos/kpmg.svg", "KPMG", "kpmg"],
+  ["/logos/starbucks.svg", "Starbucks", "starbucks"],
+  ["/logos/wef.svg", "World Economic Forum", "wef"],
+  ["/logos/berkeley.svg", "UC Berkeley", "berkeley"],
+  ["/logos/ohio-state.svg", "Ohio State", "ohio"],
+  ["/logos/flatiron.svg", "Flatiron Health", "flatiron"],
 ];
 
 const LEVELS = [
@@ -80,7 +93,7 @@ const WORKSHOPS = [
     outcome: "Better conversations, practiced, not just discussed. Sharika et al., PNAS, 2024; Baumeister et al., 2001.",
   },
   {
-    time: "6 hours",
+    time: "Full day",
     name: "Managing Ourselves, Others & the World Around Us",
     includes: "The half day, and Lead through change.",
     walk: "Everything above, plus the second arrow, the circle of influence, a reality audit, and a 30-day practice plan.",
@@ -162,7 +175,7 @@ function Level({ level }) {
 function Logos() {
   return (
     <div className="marquee">
-      <p className="label">Trusted by teams at</p>
+      <p className="label">Where our work and research have shown up</p>
       <div className="marquee__viewport">
         <div className="marquee__track">
           <div className="marquee__group">
@@ -179,7 +192,11 @@ function Logos() {
 
 export default function PauseLab() {
   useReveal();
-  useEffect(() => { document.title = "Pause Lab — Better leaders start with a pause"; }, []);
+  useEffect(() => {
+    document.title = "Pause Lab — Better leaders start with a pause";
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce) document.querySelector(".hero")?.classList.add("is-live");
+  }, []);
 
   return (
     <div className="site">
@@ -191,51 +208,36 @@ export default function PauseLab() {
             <div className="hero__copy">
               <p className="label">The neuroscience of leadership</p>
               <h1 className="h1"><span className="hero__line">Better leaders start</span><br />with a <em>pause.</em></h1>
-              <p className="lede">Pause Lab helps every leader build the self-awareness, emotional regulation, and interpersonal skills they need to lead.</p>
+              <p className="lede">Pause Lab brings neuroscience to leadership. We help leaders build the human skills AI can’t teach: calm, judgment, presence and connection.</p>
               <div className="btn-row">
                 <a className="btn btn--fill" href="#inquire">Inquire</a>
-                <a className="btn btn--line" href="#work">The work</a>
+                <a className="btn btn--line" href="#work">See the work</a>
               </div>
             </div>
             <img className="hero__art" src="/art/pause-figures.png" alt="Ink drawings of Dr. Michael Platt and Tarun Galagali" />
           </div>
         </section>
 
-        <section className="section" id="who">
+        <section className="section" id="science">
           <div className="wrap reveal">
-            <p className="label">Who we are</p>
-            <div className="cred">
+            <p className="label">The neuroscience of leadership</p>
+            <h2 className="h2">Your calm becomes the room’s.</h2>
+            <div className="neuro">
               <article>
-                <h2 className="h2">Tarun Galagali</h2>
-                <p>Founder &amp; CEO of Pause Lab. Forbes contributor. Co-author of <em>PAUSE</em>.</p>
+                <h3>Before the thought</h3>
+                <p>Your nervous system shapes how you lead, often before your thinking does. Under pressure, the body’s threat response narrows attention and shortens patience.</p>
               </article>
               <article>
-                <h2 className="h2">Dr. Michael Platt</h2>
-                <p>Chief Science Officer. A neuroscientist who directs the Wharton Neuroscience Initiative.</p>
+                <h3>The pause</h3>
+                <p>A deliberate pause switches on the parasympathetic system, the body’s calming side, so you can listen, choose and respond instead of react. People take their cues from you.</p>
+              </article>
+              <article>
+                <h3>Soft skills for the age of AI</h3>
+                <p>AI can draft, analyze and decide faster. It can’t teach presence, trust, empathy or calm under pressure. That’s what we train.</p>
               </article>
             </div>
-            <div className="proof">
-              <div>
-                <p className="proof__num">54%</p>
-                <p>more likely to recommend their manager</p>
-              </div>
-              <div>
-                <p className="proof__num">19%</p>
-                <p>less likely to leave</p>
-              </div>
-            </div>
-            <p className="study-line">After managers went through our program, their team members were 54% more likely to recommend their manager, and 19% less likely to leave. An evaluation by researchers at Boston College.</p>
           </div>
         </section>
-
-        <section className="section section--sand">
-          <div className="wrap reveal">
-            <p className="label">From the programs</p>
-            <Testimonials />
-          </div>
-        </section>
-
-        <Logos />
 
         <section className="section" id="work">
           <div className="wrap reveal">
@@ -251,7 +253,7 @@ export default function PauseLab() {
         <section className="section section--sand" id="workshops">
           <div className="wrap reveal">
             <p className="label">Workshops</p>
-            <h2 className="h2">One hour. A half day. A full day.</h2>
+            <h2 className="h2">One hour. Three hours. A full day.</h2>
             <p className="lede">Each length includes the one before it. Virtual or in person.</p>
             <div className="workshops">
               {WORKSHOPS.map((item) => (
@@ -278,35 +280,63 @@ export default function PauseLab() {
           </div>
         </section>
 
-        <section className="section book-band" id="book">
-          <div className="wrap book reveal">
-            <img className="cover-art" src="/art/pause-announcement.jpg" alt="PAUSE, forthcoming from Basic Books and Hachette in 2027, by Tarun Galagali and Dr. Michael Platt." />
-            <div>
-              <p className="label">The book</p>
-              <h2 className="h2">Coming 2027.</h2>
-              <p className="lede"><em>PAUSE</em>, by Tarun Galagali and Michael Platt. Basic Books (Hachette), 2027.</p>
-              <blockquote className="pull">A pause can give the present more of a say.</blockquote>
-              <blockquote className="pull pull--next">Once you have a team, or other people around you who take cues from you and depend on you, your nervous system becomes theirs too.</blockquote>
-              <ul className="people">
-                <li>
-                  <img src="/art/tarun-portrait.jpg" alt="Tarun Galagali" width="200" height="316" />
-                  <div><strong>Tarun Galagali</strong><span>Founder</span></div>
-                </li>
-                <li>
-                  <img src="/art/michael-portrait.jpg" alt="Dr. Michael Platt" width="640" height="569" />
-                  <div><strong>Dr. Michael Platt</strong><span>Chief Science Officer</span></div>
-                </li>
-              </ul>
+        <section className="section section--sand" id="proof">
+          <div className="wrap reveal">
+            <p className="label">From the programs</p>
+            <Testimonials />
+          </div>
+          <Logos />
+          <div className="wrap">
+            <div className="proof">
+              <div>
+                <p className="proof__num">54%</p>
+                <p>more likely to recommend their manager</p>
+              </div>
+              <div>
+                <p className="proof__num">19%</p>
+                <p>less likely to leave</p>
+              </div>
             </div>
+            <p className="study-line">After managers went through our program, their team members were 54% more likely to recommend their manager, and 19% less likely to leave. An evaluation by researchers at Boston College.</p>
           </div>
         </section>
 
-        <section className="section section--sand">
+        <section className="section" id="who">
           <div className="wrap reveal">
-            <p className="label">In the classroom</p>
-            <div className="class">
-              <p>A six-week resilient leadership certificate at Berkeley Haas.</p>
-              <p>An honors seminar at Ohio State Fisher.</p>
+            <p className="label">Who we are</p>
+            <div className="cred">
+              <article>
+                <h2 className="h2">Tarun Galagali</h2>
+                <p className="cred__role">Founder, entrepreneur and product leader</p>
+                <p>Tarun is a founder, entrepreneur and product leader who spent years powering through before learning to pause. He and Dr. Michael Platt are writing <em>PAUSE</em> together, forthcoming from Basic Books (Hachette) in 2027.</p>
+              </article>
+              <article>
+                <h2 className="h2">Dr. Michael Platt</h2>
+                <p className="cred__role">Chief Science Officer</p>
+                <p>A neuroscientist who directs the Wharton Neuroscience Initiative. He and Tarun are writing <em>PAUSE</em> together.</p>
+              </article>
+            </div>
+            <ul className="people people--founders">
+              <li>
+                <img src="/art/tarun-portrait.jpg" alt="Tarun Galagali" width="200" height="316" />
+              </li>
+              <li>
+                <img src="/art/michael-portrait.jpg" alt="Dr. Michael Platt" width="640" height="569" />
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section className="book-spread" id="book">
+          <p className="book-spread__ghost" aria-hidden="true">PAUSE</p>
+          <div className="wrap book-spread__layout reveal">
+            <img className="book-spread__cover" src="/art/pause-announcement.jpg" alt="PAUSE, the book Tarun Galagali and Dr. Michael Platt are writing. Basic Books and Hachette, 2027." />
+            <div>
+              <p className="label">We’re writing a book</p>
+              <h2 className="h2">Coming 2027.</h2>
+              <div className="book-spread__rule" />
+              <blockquote className="pull">A pause can give the present more of a say.</blockquote>
+              <p className="book-spread__credit">A book by Tarun Galagali &amp; Dr. Michael Platt · Basic Books (Hachette) · 2027</p>
             </div>
           </div>
         </section>

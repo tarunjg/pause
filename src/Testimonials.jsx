@@ -45,7 +45,7 @@ export default function Testimonials() {
 
   useEffect(() => {
     if (paused || hover) return undefined;
-    const id = window.setInterval(() => setIndex((current) => (current + 1) % count), 8000);
+    const id = window.setInterval(() => setIndex((current) => (current + 1) % count), 7000);
     return () => window.clearInterval(id);
   }, [paused, hover, index, count]);
 
