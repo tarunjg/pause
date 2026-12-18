@@ -331,7 +331,7 @@ export default function PauseLab() {
                 </div>
                 <h2 className="h2">Dr. Michael Platt</h2>
                 <p className="cred__role">Chief Science Officer</p>
-                <p>A neuroscientist who directs the Wharton Neuroscience Initiative. He and Tarun are writing <em>PAUSE</em> together.</p>
+                <p>Michael is a neuroscientist who directs the Wharton Neuroscience Initiative. He and Tarun are writing <em>PAUSE</em> together.</p>
               </article>
               <article className="founder">
                 <div className="founder__frame">
@@ -339,7 +339,7 @@ export default function PauseLab() {
                 </div>
                 <h2 className="h2">Angeli Patel, J.D.</h2>
                 <p className="cred__role">Chief Strategy Officer</p>
-                <p>A lawyer who heads the Berkeley Center for Law and Business at UC Berkeley, Angeli advises Pause Lab on strategy, institutional partnerships, and executive leadership programs across business and law.</p>
+                <p>Angeli is a lawyer who heads the Berkeley Center for Law and Business at UC Berkeley. She advises Pause Lab on strategy, institutional partnerships, and executive leadership programs across business and law.</p>
               </article>
             </div>
           </div>
