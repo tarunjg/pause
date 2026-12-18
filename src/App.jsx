@@ -317,17 +317,29 @@ export default function PauseLab() {
           <div className="wrap reveal">
             <p className="label">Who we are</p>
             <div className="founders">
-              <article>
-                <img className="founder__photo" src="/art/tarun-portrait.jpg" alt="Tarun Galagali" width="200" height="316" />
+              <article className="founder">
+                <div className="founder__frame">
+                  <img className="founder__photo" src="/art/tarun-portrait.jpg" alt="Tarun Galagali" width="200" height="316" />
+                </div>
                 <h2 className="h2">Tarun Galagali</h2>
                 <p className="cred__role">Founder, entrepreneur and product leader</p>
                 <p>Tarun is a founder, entrepreneur and product leader who spent years powering through before learning to pause. He and Dr. Michael Platt are writing <em>PAUSE</em> together, forthcoming from Basic Books (Hachette) in 2027.</p>
               </article>
-              <article>
-                <img className="founder__photo" src="/art/michael-portrait.jpg" alt="Dr. Michael Platt" width="640" height="569" />
+              <article className="founder">
+                <div className="founder__frame">
+                  <img className="founder__photo" src="/art/michael-portrait.jpg" alt="Dr. Michael Platt" width="640" height="569" />
+                </div>
                 <h2 className="h2">Dr. Michael Platt</h2>
                 <p className="cred__role">Chief Science Officer</p>
-                <p>A neuroscientist who directs the Wharton Neuroscience Initiative. He and Tarun are writing <em>PAUSE</em> together.</p>
+                <p>Michael is a neuroscientist who directs the Wharton Neuroscience Initiative. He and Tarun are writing <em>PAUSE</em> together.</p>
+              </article>
+              <article className="founder">
+                <div className="founder__frame">
+                  <img className="founder__photo" src="/art/angeli-portrait.jpg" alt="Angeli Patel" width="660" height="960" />
+                </div>
+                <h2 className="h2">Angeli Patel, J.D.</h2>
+                <p className="cred__role">Chief Strategy Officer</p>
+                <p>Angeli is a lawyer who heads the Berkeley Center for Law and Business at UC Berkeley. She advises Pause Lab on strategy, institutional partnerships, and executive leadership programs across business and law.</p>
               </article>
             </div>
           </div>
