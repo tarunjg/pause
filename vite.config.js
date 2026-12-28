@@ -6,31 +6,38 @@ const HOME = {
   title: 'Pause Lab — Better leaders start with a pause',
   url: 'https://www.pauselab.org/"',
 }
-const NEWSLETTER = {
-  title: 'The Pause newsletter — Pause Lab',
-  url: 'https://www.pauselab.org/newsletter"',
-  description: 'Neuroscience, stories from the leaders we train, and news of the book. Written by Tarun Galagali.',
+const PAGES = {
+  newsletter: {
+    title: 'The Pause newsletter — Pause Lab',
+    description: 'Neuroscience, stories from the leaders we train, and news of the book. Written by Tarun Galagali.',
+  },
+  overview: {
+    title: 'Pause Lab — The One-Hour Session',
+    description: 'One hour for leaders and managers on the neuroscience of leadership. Virtual or in person.',
+  },
 }
 
-// Link previews don't run JavaScript, so /newsletter needs its own static head.
-// vercel.json serves dist/newsletter.html at that path.
-function newsletterHtml() {
+// Link previews don't run JavaScript, so these pages need their own static head.
+// vercel.json serves dist/<name>.html at /<name>.
+function staticHeads() {
   let root
   return {
-    name: 'newsletter-html',
+    name: 'static-heads',
     apply: 'build',
     configResolved(config) { root = `${config.root}/${config.build.outDir}` },
     async closeBundle() {
       const html = await readFile(`${root}/index.html`, 'utf8')
-      const page = html
-        .replaceAll(HOME.title, NEWSLETTER.title)
-        .replaceAll(HOME.url, NEWSLETTER.url)
-        .replace(/((?:name|property)="(?:og:|twitter:)?description" content=")[^"]*/g, `$1${NEWSLETTER.description}`)
-      await writeFile(`${root}/newsletter.html`, page)
+      await Promise.all(Object.entries(PAGES).map(([name, { title, description }]) => {
+        const page = html
+          .replaceAll(HOME.title, title)
+          .replaceAll(HOME.url, `https://www.pauselab.org/${name}"`)
+          .replace(/((?:name|property)="(?:og:|twitter:)?description" content=")[^"]*/g, `$1${description}`)
+        return writeFile(`${root}/${name}.html`, page)
+      }))
     },
   }
 }
 
 export default defineConfig({
-  plugins: [react(), newsletterHtml()],
+  plugins: [react(), staticHeads()],
 })

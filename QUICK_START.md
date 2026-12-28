@@ -67,3 +67,7 @@ See `NEWSLETTER_SETUP.md` for detailed instructions with screenshots and trouble
 ---
 
 Built with ❤️ for Pause Lab
+
+## One-hour session PDF
+
+`https://www.pauselab.org/overview` shows `public/pause-lab-one-hour-session.pdf`. To update it, replace that file under the same name so links already sent keep working, and re-export its first page to `public/art/one-hour-session.png` (1224 × 1584), which phones and tablets see in place of the embedded viewer.
