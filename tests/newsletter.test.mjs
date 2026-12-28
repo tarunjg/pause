@@ -479,3 +479,37 @@ test('admin: saves, clears and validates the video, and the send includes it', a
   assert.equal(fakes.emails.length, 2);
   for (const { html } of fakes.emails) assert.match(html, /Watch the video[^]*One minute\./);
 });
+
+const runImport = (contacts) => call(importContacts, {
+  method: 'POST', headers: { authorization: `Bearer ${process.env.ADMIN_SECRET}` }, body: { contacts },
+});
+
+test('import: never re-subscribes someone who opted out', async () => {
+  const left = fakes.add('contacts', { email: 'left@example.com', subscribed: false });
+  const here = fakes.add('contacts', { email: 'here@example.com' });
+  const { status, body } = await runImport([
+    { email: ' LEFT@example.com ', firstName: 'Lee' }, { email: 'here@example.com', org: 'Pause' }, { email: 'new@example.com' },
+  ]);
+  assert.equal(status, 200);
+  assert.deepEqual([body.count, body.optedOut], [3, 1]);
+  assert.match(body.message, /1 had unsubscribed/);
+  assert.deepEqual([left.subscribed, left.first_name], [false, 'Lee']);
+  assert.deepEqual([here.subscribed, here.org], [true, 'Pause']);
+  assert.equal(fakes.db.contacts.find((c) => c.email === 'new@example.com').subscribed, true);
+
+  await publishPost(draft(), { pauseMs: 0 });
+  assert.deepEqual(fakes.emails.map((e) => e.to).sort(), ['here@example.com', 'new@example.com']);
+});
+
+test('import: an opt-out that lands during the import is kept', async () => {
+  const contact = fakes.add('contacts', { email: 'maya@example.com' });
+  fakes.onQuery = () => { contact.subscribed = false; };
+  await runImport([{ email: 'maya@example.com' }]);
+  assert.equal(contact.subscribed, false);
+});
+
+test('import: requires the admin secret and at least one contact', async () => {
+  assert.equal((await call(importContacts, { method: 'POST', body: { contacts: [{ email: 'a@b.co' }] } })).status, 401);
+  assert.equal((await runImport([])).status, 400);
+  assert.equal(fakes.db.contacts.length, 0);
+});
