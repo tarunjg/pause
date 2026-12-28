@@ -16,6 +16,8 @@ create table if not exists contacts (
   created_at timestamptz default now(),
   updated_at timestamptz default now()
 );
+-- Imports rely on this default to subscribe new contacts.
+alter table contacts alter column subscribed set default true;
 create index if not exists idx_contacts_subscribed on contacts(subscribed);
 create unique index if not exists idx_contacts_unsubscribe_token on contacts(unsubscribe_token);
 
@@ -34,6 +36,9 @@ create table if not exists pause_posts (
   body_html text not null default '',
   body_text text not null default '',
   cover_image_url text,
+  video_url text,
+  video_caption text,
+  video_poster_url text,
   status text not null default 'draft',
   scheduled_at timestamptz,
   sent_at timestamptz,
@@ -45,8 +50,11 @@ create table if not exists pause_posts (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
--- Databases set up from an older bootstrap script lack this column.
+-- Databases set up from an older script lack these columns.
 alter table pause_posts add column if not exists scheduled_at timestamptz;
+alter table pause_posts add column if not exists video_url text;
+alter table pause_posts add column if not exists video_caption text;
+alter table pause_posts add column if not exists video_poster_url text;
 create index if not exists idx_pause_posts_status on pause_posts(status);
 create index if not exists idx_pause_posts_sent_at on pause_posts(sent_at desc);
 
@@ -91,3 +99,6 @@ alter table pause_posts enable row level security;
 alter table pause_images enable row level security;
 alter table pause_post_ideas enable row level security;
 alter table pause_style_guide enable row level security;
+
+-- Makes the new columns visible to the API right away.
+notify pgrst, 'reload schema';

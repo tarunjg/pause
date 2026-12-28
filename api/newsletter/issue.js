@@ -2,9 +2,23 @@ import { supabase } from '../_lib/supabase.js';
 import { escapeHtml, excerpt, formatDate } from '../_lib/text.js';
 import { SITE_URL, issueUrl } from '../_lib/site.js';
 import { notePage, page } from '../_lib/page.js';
+import { parseVideo } from '../_lib/video.js';
 
 // JSON inside a <script> must not be able to close it.
 const scriptJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
+
+function videoFigure(post) {
+  const video = parseVideo(post.video_url);
+  if (!video) return '';
+  const caption = escapeHtml(post.video_caption);
+  const poster = escapeHtml(post.video_poster_url || post.cover_image_url);
+  const player = video.src
+    // Without the inline handler the player keeps the thumbnail's shape until play starts.
+    ? `<video controls playsinline preload="metadata" onloadedmetadata="this.style.aspectRatio=this.videoWidth+'/'+this.videoHeight"${poster ? ` poster="${poster}"` : ''} aria-label="${caption || 'Video'}"><source src="${escapeHtml(video.src)}" type="${video.type}">Your browser can’t play this video. <a href="${escapeHtml(video.src)}">Download it</a>.</video>`
+    // YouTube refuses to play (error 153) when the page sends no referrer.
+    : `<iframe${video.portrait ? ' class="portrait"' : ''} src="${escapeHtml(video.embedUrl)}" title="${caption || `${video.provider} video`}" allow="picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  return `<figure class="video">${player}${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
+}
 
 const pageScript = (slug) => `<script>
 (function () {
@@ -55,7 +69,8 @@ export default async function handler(req, res) {
   // 'sending' is included because the email links here before the send finishes.
   const { data: post, error } = await supabase
     .from('pause_posts')
-    .select('slug, title, body_html, body_text, cover_image_url, sent_at')
+    // Not a column list: issues must keep loading if the video columns aren't there yet.
+    .select('*')
     .eq('slug', slug)
     .in('status', ['sent', 'sending'])
     .maybeSingle()
@@ -112,11 +127,12 @@ export default async function handler(req, res) {
   })}</script>`;
 
   const byline = ['Tarun Galagali', formatDate(post.sent_at)].filter(Boolean).join(' · ');
+  const cover = post.cover_image_url ? `<img class="cover" src="${meta.image}" alt="">` : '';
   const main = `
     <article>
       <p class="meta">${byline}</p>
       <h1>${meta.title}</h1>
-      ${post.cover_image_url ? `<img class="cover" src="${meta.image}" alt="">` : ''}
+      ${videoFigure(post) || cover}
       <div class="body">${post.body_html}</div>
     </article>
     <section class="cta" aria-labelledby="cta-title">

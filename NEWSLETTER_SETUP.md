@@ -11,6 +11,12 @@ Subscribers and issues live in Supabase. Email goes out through Resend from `tar
 
 An issue becomes public when it is sent from `/admin`.
 
+## Adding a video
+
+In the composer, choose **Add a video** and paste a YouTube, Vimeo or Loom link, or an `https` link to an MP4 or WebM file. For a file in Supabase Storage, use its public URL, because signed URLs expire.
+
+The video plays at the top of the issue page in place of the cover image. Email can't play video, so the email shows the thumbnail with a "Watch the video" link to the issue. The cover image is the thumbnail unless you choose another.
+
 ## Production setup
 
 1. Run `supabase/migrations/20261228160000_newsletter.sql` in the Supabase SQL editor. It is safe to re-run and changes no existing rows.
@@ -28,4 +34,4 @@ npm run dev:mock -- --db-down # the database is unreachable
 npm test
 ```
 
-Both use in-memory stand-ins for Supabase and Resend, so nothing real is read, changed or emailed. The mock site is at http://localhost:4173, with email previews at `/__email` and `/__email/welcome`. Its admin password is `local-admin-secret`.
+Both use in-memory stand-ins for Supabase and Resend, so nothing real is read, changed or emailed. The mock site is at http://localhost:4173, with email previews at `/__email`, `/__email/video` and `/__email/welcome`. Its admin password is `local-admin-secret`.

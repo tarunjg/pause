@@ -4,6 +4,7 @@ import TipTapEditor from './components/TipTapEditor';
 import PreviewModal from './components/PreviewModal';
 import VoiceRecorder from './components/VoiceRecorder';
 import ImageUploader from './components/ImageUploader';
+import VideoFields, { NO_VIDEO } from './components/VideoFields';
 
 function stripHtml(html) {
   if (!html) return '';
@@ -18,6 +19,7 @@ export default function ComposePage() {
   const [subject, setSubject] = useState('');
   const [bodyHtml, setBodyHtml] = useState('');
   const [coverImage, setCoverImage] = useState('');
+  const [video, setVideo] = useState(NO_VIDEO);
   const [scheduledAt, setScheduledAt] = useState(null);
   const [postStatus, setPostStatus] = useState('draft');
   const [showPreview, setShowPreview] = useState(false);
@@ -43,6 +45,11 @@ export default function ComposePage() {
             setSubject(post.title || '');
             setBodyHtml(post.body_html || '');
             setCoverImage(post.cover_image_url || '');
+            setVideo({
+              url: post.video_url || '',
+              caption: post.video_caption || '',
+              poster: post.video_poster_url || '',
+            });
             setPostId(post.id);
             setPostStatus(post.status || 'draft');
             setScheduledAt(post.scheduled_at || null);
@@ -115,30 +122,34 @@ export default function ComposePage() {
         body_html: bodyHtml,
         body_text: stripHtml(bodyHtml),
         cover_image_url: coverImage || null,
+        video_url: video.url,
+        video_caption: video.caption,
+        video_poster_url: video.poster,
       };
 
-      if (postId) {
-        await fetch(`/api/admin/posts/${postId}`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body),
-        });
-        return postId;
-      } else {
-        const res = await fetch('/api/admin/posts', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body),
-        });
-        const data = await res.json();
+      const res = await fetch(postId ? `/api/admin/posts/${postId}` : '/api/admin/posts', {
+        method: postId ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      // Returning null stops a send, which would otherwise email the last saved version.
+      if (!res.ok) {
+        alert(`Not saved. ${data.message}`);
+        return null;
+      }
+      if (!postId) {
         setPostId(data.id);
         navigate(`/admin/compose/${data.id}`, { replace: true });
-        return data.id;
       }
+      return data.id;
+    } catch {
+      alert('Not saved. Check your connection and try again.');
+      return null;
     } finally {
       setSaving(false);
     }
-  }, [postId, subject, bodyHtml, coverImage, navigate]);
+  }, [postId, subject, bodyHtml, coverImage, video, navigate]);
 
   async function sendNewsletter() {
     if (!subject.trim()) {
@@ -393,6 +404,8 @@ export default function ComposePage() {
         )}
       </div>
 
+      <VideoFields video={video} onChange={setVideo} />
+
       <TipTapEditor
         content={bodyHtml}
         onUpdate={setBodyHtml}
@@ -404,6 +417,7 @@ export default function ComposePage() {
           subject={subject}
           bodyHtml={bodyHtml}
           coverImage={coverImage}
+          video={video}
           firstName="Tarun"
           onClose={() => setShowPreview(false)}
         />

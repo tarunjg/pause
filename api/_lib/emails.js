@@ -1,6 +1,7 @@
 // Pure string templates. The admin preview imports this file in the browser, so
 // keep it free of Node and SDK imports.
 import { decodeEntities, escapeHtml, excerpt, formatDate } from './text.js';
+import { parseVideo } from './video.js';
 
 const SERIF = "'Instrument Serif', Georgia, 'Times New Roman', serif";
 const SANS = "Satoshi, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
@@ -128,20 +129,50 @@ function layout({ subject, preheader, headerLink = '', content, closing = '', fo
 </html>`;
 }
 
+// Email clients can't play video, so this links to the issue page. It is a plain
+// image above a bar, not a play button laid over the image, because Outlook drops
+// background images and positioning.
+function videoCard({ href, caption, image }) {
+  const url = escapeHtml(href);
+  // &#9658; rather than &#9654;, which phones replace with a colored emoji.
+  const play = '<span style="font-family:Arial,sans-serif;">&#9658;</span>';
+  const ring = `<span style="display:inline-block;width:64px;height:64px;margin:0 0 16px;border:1px solid ${C.ivory};border-radius:50%;font-size:24px;line-height:64px;text-indent:4px;">${play}</span>`;
+  const label = `font-family:${SANS};font-size:16px;line-height:24px;font-weight:500;color:${C.ivory};text-decoration:none;`;
+  const bar = image
+    ? `<a href="${url}" style="display:block;padding:16px 20px;${label}">${play}&nbsp;&nbsp;Watch the video</a>`
+    : `<a href="${url}" style="display:block;padding:72px 20px;text-align:center;${label}">${ring}<br>Watch the video</a>`;
+  return `
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 ${caption ? '12px' : '36px'};">
+                ${image ? `<tr><td style="font-size:0;line-height:0;"><a href="${url}"><img src="${escapeHtml(image)}" alt="Watch the video" width="536" style="display:block;width:100%;max-width:100%;height:auto;border:0;"></a></td></tr>` : ''}
+                <tr><td align="${image ? 'left' : 'center'}" bgcolor="${C.olive}" style="background:${C.olive};">${bar}</td></tr>
+              </table>
+              ${caption ? `<p style="margin:0 0 36px;font-family:${SANS};font-size:14px;line-height:1.6;color:${C.earth};">${escapeHtml(caption)}</p>` : ''}`;
+}
+
 /**
  * One newsletter issue. `title` defaults to the subject and only differs for test
- * sends; without `issueUrl` the "Read on pauselab.org" links are left out.
+ * sends; without `issueUrl` the "Read on pauselab.org" links are left out. A video
+ * takes the cover's place, with the cover as its thumbnail unless a poster is set.
  */
 export function newsletterEmail({
   subject, title = subject, bodyHtml, firstName, coverImageUrl, issueUrl, sentAt, unsubscribeUrl,
+  videoUrl, videoCaption, videoPosterUrl,
 }) {
+  const hasVideo = Boolean(issueUrl && parseVideo(videoUrl));
   const greeting = firstName ? `Hey ${firstName},` : 'Hey,';
   const date = formatDate(sentAt);
+
+  const cover = coverImageUrl
+    ? `<img src="${escapeHtml(coverImageUrl)}" alt="" width="536" style="${BODY_STYLES.img}margin:0 0 36px;">`
+    : '';
+  const lead = hasVideo
+    ? videoCard({ href: issueUrl, caption: videoCaption, image: videoPosterUrl || coverImageUrl })
+    : cover;
 
   const content = `
               ${date ? `<p style="margin:52px 0 0;font-family:${SANS};font-size:13px;line-height:1.6;color:${C.earth};">${date}</p>` : ''}
               <h1 class="title" style="margin:${date ? '10px' : '52px'} 0 32px;font-family:${SERIF};font-size:42px;line-height:1.1;font-weight:400;letter-spacing:-0.5px;color:${C.olive};">${escapeHtml(title)}</h1>
-              ${coverImageUrl ? `<img src="${escapeHtml(coverImageUrl)}" alt="" width="536" style="${BODY_STYLES.img}margin:0 0 36px;">` : ''}
+              ${lead}
               ${paragraph(escapeHtml(greeting))}
               ${inlineBodyStyles(bodyHtml)}
               <p style="${BODY_STYLES.p}margin:36px 0 0;">Warmly,<br>Tarun</p>`;
@@ -157,6 +188,7 @@ export function newsletterEmail({
 
   const text = [
     title,
+    hasVideo && [`Watch the video: ${issueUrl}`, videoCaption].filter(Boolean).join('\n'),
     greeting,
     htmlToText(bodyHtml),
     'Warmly,\nTarun',

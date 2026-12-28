@@ -15,6 +15,13 @@ const issue = (slug, title, sent_at, cover_image_url, body_html = SAMPLE_BODY) =
   slug, title, sent_at, cover_image_url, body_html, body_text: text(body_html), status: 'sent',
 });
 
+// The video is Blender's openly licensed Big Buck Bunny, standing in for a reflection.
+export const SAMPLE_VIDEO_ISSUE = {
+  ...issue('one-minute-to-arrive', 'One minute to arrive', '2026-12-22T15:00:00Z', '/art/ink/pause-breath.jpg', '<p>I recorded this one instead of writing it. It is the minute I take in the car before I walk into the office.</p><p>Try it once this week, before a meeting you already know will be hard.</p>'),
+  video_url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
+  video_caption: 'One minute, recorded in the car before work.',
+};
+
 export const SAMPLE_ISSUES = [
   issue('the-breath-before-the-meeting', 'The breath before the meeting', '2026-12-15T15:00:00Z', '/art/ink/lead-yourself.jpg'),
   issue('why-your-team-mirrors-your-stress', 'Why your team mirrors your stress', '2026-11-17T15:00:00Z', '/art/ink/lead-others.jpg', '<p>I was tense in a planning meeting and said nothing about it. By the end, everyone else was tense too. Michael would call that a very ordinary piece of neuroscience: people in a conversation fall into step with each other, for better and for worse.</p>'),

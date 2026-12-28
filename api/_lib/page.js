@@ -24,6 +24,12 @@ main { flex:1; width:min(680px,calc(100% - 48px)); margin-inline:auto; padding:5
 h1 { margin:0; font-family:var(--serif); font-weight:400; font-size:clamp(2.5rem,7vw,3.9rem); line-height:1.06; letter-spacing:-.02em; color:var(--olive); text-wrap:balance; overflow-wrap:break-word; }
 .meta { margin:0 0 18px; color:var(--earth); font-size:15px; }
 .cover { display:block; width:100%; height:auto; margin:40px 0 0; border-radius:2px; }
+.video { margin:40px 0 0; }
+.video iframe,.video video { display:block; width:100%; border:0; border-radius:2px; }
+.video iframe { aspect-ratio:16/9; background:var(--olive-deep); }
+.video iframe.portrait { aspect-ratio:9/16; max-width:340px; margin-inline:auto; }
+.video video { height:auto; max-height:80vh; aspect-ratio:16/9; }
+.video figcaption { margin-top:14px; color:var(--earth); font-size:15px; line-height:1.55; text-wrap:pretty; overflow-wrap:break-word; }
 .body { margin-top:40px; font-size:1.125rem; line-height:1.75; overflow-wrap:break-word; }
 .body p { margin:0 0 1.35em; text-wrap:pretty; }
 .body h2,.body h3 { font-family:var(--serif); font-weight:400; color:var(--olive); line-height:1.2; }

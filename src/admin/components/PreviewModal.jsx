@@ -1,11 +1,14 @@
 import { newsletterEmail } from '../../../api/_lib/emails';
 
-export default function PreviewModal({ subject, bodyHtml, coverImage, firstName, onClose }) {
+export default function PreviewModal({ subject, bodyHtml, coverImage, video, firstName, onClose }) {
   const { html } = newsletterEmail({
     subject,
     bodyHtml,
     firstName,
     coverImageUrl: coverImage,
+    videoUrl: video.url,
+    videoCaption: video.caption,
+    videoPosterUrl: video.poster,
     issueUrl: 'https://www.pauselab.org/newsletter',
     sentAt: new Date().toISOString(),
     unsubscribeUrl: '#',

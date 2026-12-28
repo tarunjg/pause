@@ -1,16 +1,18 @@
 import { after, beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { call, startFakes } from './support/fake-services.mjs';
-import { SAMPLE_BODY, SAMPLE_ISSUES } from './support/sample-issues.mjs';
+import { SAMPLE_BODY, SAMPLE_ISSUES, SAMPLE_VIDEO_ISSUE } from './support/sample-issues.mjs';
 
 const fakes = await startFakes();
 const load = async (path) => (await import(`../api/${path}.js`)).default;
-const [posts, rss, subscribe, issue, unsubscribe, connect, send, testSend, cron, legacySend] = await Promise.all([
+const [posts, rss, subscribe, issue, unsubscribe, connect, send, testSend, cron, legacySend, importContacts, adminPosts, adminPost] = await Promise.all([
   'blog/posts', 'blog/rss', 'newsletter/subscribe', 'newsletter/issue', 'unsubscribe', 'connect',
   'admin/posts/[id]/send', 'admin/posts/[id]/test-send', 'cron/send-scheduled', 'send-newsletter',
+  'import-contacts', 'admin/posts', 'admin/posts/[id]',
 ].map(load));
 const { publishPost, sendIssue } = await import('../api/_lib/deliver.js');
 const { newsletterEmail, welcomeEmail, inlineBodyStyles } = await import('../api/_lib/emails.js');
+const { parseVideo } = await import('../api/_lib/video.js');
 const { excerpt, isValidEmail, slugify } = await import('../api/_lib/text.js');
 const { setSessionCookie } = await import('../api/_lib/auth.js');
 
@@ -357,4 +359,123 @@ test('text helpers', () => {
 
 test('sendIssue with no contacts sends nothing', async () => {
   assert.deepEqual(await sendIssue({ issue: {}, contacts: [], key: 'k' }), { sent: 0, failed: 0 });
+});
+
+const FILE_URL = 'https://abc.supabase.co/storage/v1/object/public/videos/arrive.mp4';
+
+test('video links: recognizes each provider and file type', () => {
+  const embed = (url) => parseVideo(url)?.embedUrl;
+  const yt = 'https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?rel=0&playsinline=1';
+  for (const url of [
+    'https://www.youtube.com/watch?v=aqz-KE-bpKQ&list=x', ' https://youtu.be/aqz-KE-bpKQ?si=abc ',
+    'https://m.youtube.com/watch?v=aqz-KE-bpKQ', 'https://www.youtube.com/embed/aqz-KE-bpKQ', 'https://youtube.com/live/aqz-KE-bpKQ',
+  ]) assert.equal(embed(url), yt, url);
+  assert.equal(embed('https://youtu.be/aqz-KE-bpKQ?t=42s'), `${yt}&start=42`);
+  assert.equal(parseVideo('https://youtube.com/shorts/aqz-KE-bpKQ').portrait, true);
+
+  assert.equal(embed('https://vimeo.com/76979871'), 'https://player.vimeo.com/video/76979871?dnt=1');
+  assert.equal(embed('https://vimeo.com/channels/staffpicks/76979871'), 'https://player.vimeo.com/video/76979871?dnt=1');
+  for (const url of ['https://vimeo.com/76979871/8272103f6e', 'https://player.vimeo.com/video/76979871?h=8272103f6e']) {
+    assert.equal(embed(url), 'https://player.vimeo.com/video/76979871?dnt=1&h=8272103f6e', url);
+  }
+
+  const id = '0123456789abcdef0123456789abcdef';
+  for (const kind of ['share', 'embed']) assert.equal(embed(`https://www.loom.com/${kind}/${id}?sid=1`), `https://www.loom.com/embed/${id}`);
+
+  assert.deepEqual(parseVideo(FILE_URL), { provider: 'File', src: FILE_URL, type: 'video/mp4' });
+  assert.equal(parseVideo('https://x.test/a.WEBM?token=1').type, 'video/webm');
+});
+
+test('video links: refuses anything that would not play', () => {
+  for (const url of [
+    '', null, undefined, 'nope', 'javascript:alert(1)//a.mp4', 'http://x.test/a.mp4', 'https://x.test/a.mov', 'https://x.test/page',
+    'https://youtube.com/@pauselab', 'https://youtube.com.evil.test/watch?v=aqz-KE-bpKQ', 'https://vimeo.com/about',
+    'https://loom.com/share/short', 'https://youtu.be/aqz-KE-bpKQ"onload="x',
+  ]) assert.equal(parseVideo(url), null, String(url));
+});
+
+const issueHtml = async (extra) => {
+  fakes.add('pause_posts', { ...SAMPLE_VIDEO_ISSUE, ...extra });
+  const { status, body } = await call(issue, { query: { slug: SAMPLE_VIDEO_ISSUE.slug } });
+  assert.equal(status, 200);
+  return body;
+};
+
+test('issue page: embeds a hosted video with its caption in place of the cover', async () => {
+  const body = await issueHtml({ video_caption: 'Calm "<b>&' });
+  assert.match(body, /<iframe src="https:\/\/www\.youtube-nocookie\.com\/embed\/aqz-KE-bpKQ\?rel=0&amp;playsinline=1" title="Calm &quot;&lt;b&gt;&amp;"/);
+  assert.match(body, /referrerpolicy="strict-origin-when-cross-origin"/);
+  assert.match(body, /<figcaption>Calm &quot;&lt;b&gt;&amp;<\/figcaption>/);
+  assert.doesNotMatch(body, /<img class="cover"|<video/);
+});
+
+test('issue page: plays a video file natively, with the poster or else the cover', async () => {
+  const body = await issueHtml({ video_url: FILE_URL, video_caption: null });
+  assert.match(body, /<video controls playsinline preload="metadata"[^>]* poster="\/art\/ink\/pause-breath\.jpg" aria-label="Video">/);
+  assert.ok(body.includes(`<source src="${FILE_URL}" type="video/mp4">`));
+  assert.doesNotMatch(body, /<iframe|<figcaption>/);
+
+  fakes.reset();
+  assert.match(await issueHtml({ video_url: FILE_URL, video_poster_url: 'https://x.test/p.jpg?a=1&b=2' }), /poster="https:\/\/x\.test\/p\.jpg\?a=1&amp;b=2"/);
+});
+
+test('issue page: without a usable video it shows the cover', async () => {
+  const body = await issueHtml({ video_url: 'https://x.test/page' });
+  assert.match(body, /<img class="cover"/);
+  assert.doesNotMatch(body, /<figure|<iframe|<video/);
+});
+
+const videoEmail = (extra) => newsletterEmail({
+  subject: 'Arrive', bodyHtml: '<p>Hi.</p>', issueUrl: 'https://www.pauselab.org/newsletter/arrive', unsubscribeUrl: 'https://x.test/u',
+  coverImageUrl: 'https://x.test/cover.jpg', videoUrl: FILE_URL, videoCaption: 'Calm <b>&', ...extra,
+});
+
+test('video email: links a thumbnail card to the issue page and embeds nothing', () => {
+  const { html, text } = videoEmail({ videoPosterUrl: 'https://x.test/poster.jpg' });
+  assert.match(html, /<a href="https:\/\/www\.pauselab\.org\/newsletter\/arrive"><img src="https:\/\/x\.test\/poster\.jpg" alt="Watch the video"/);
+  assert.match(html, /<a href="https:\/\/www\.pauselab\.org\/newsletter\/arrive"[^>]*>.*&#9658;.*Watch the video<\/a>/);
+  assert.match(html, />Calm &lt;b&gt;&amp;<\/p>/);
+  assert.doesNotMatch(html, /<video|<iframe|arrive\.mp4|cover\.jpg/);
+  assert.match(text, /Watch the video: https:\/\/www\.pauselab\.org\/newsletter\/arrive\nCalm <b>&\n/);
+});
+
+test('video email: falls back to the cover, then to a card with no image', () => {
+  assert.match(videoEmail().html, /<img src="https:\/\/x\.test\/cover\.jpg" alt="Watch the video"/);
+  const bare = videoEmail({ coverImageUrl: null, videoCaption: null }).html;
+  assert.doesNotMatch(bare, /<img|undefined|null/);
+  assert.match(bare, /&#9658;.*Watch the video<\/a>/);
+});
+
+test('video email: no card without a playable video or a page to link to', () => {
+  for (const extra of [{ videoUrl: 'nope' }, { videoUrl: null }, { issueUrl: undefined }]) {
+    const { html, text } = videoEmail(extra);
+    assert.doesNotMatch(html + text, /Watch the video/);
+    assert.match(html, /cover\.jpg/);
+  }
+});
+
+test('admin: saves, clears and validates the video, and the send includes it', async () => {
+  fakes.add('contacts', { email: 'ok@example.com' });
+  const headers = adminHeaders();
+  const fields = { title: 'Arrive', body_html: '<p>Hi.</p>', cover_image_url: 'https://x.test/c.jpg' };
+  const refused = await call(adminPosts, { method: 'POST', headers, body: { ...fields, video_url: 'https://x.test/page' } });
+  assert.equal(refused.status, 400);
+  assert.match(refused.body.message, /YouTube, Vimeo or Loom/);
+  assert.equal(fakes.db.pause_posts.length, 0);
+
+  const { status, body: post } = await call(adminPosts, { method: 'POST', headers, body: { ...fields, video_url: ` ${FILE_URL} `, video_caption: '', video_poster_url: '' } });
+  assert.equal(status, 201);
+  assert.deepEqual([post.video_url, post.video_caption, post.video_poster_url], [FILE_URL, null, null]);
+
+  const save = (body) => call(adminPost, { method: 'PUT', query: { id: post.id }, headers, body });
+  assert.equal((await save({ video_url: 'nope' })).status, 400);
+  assert.equal((await save({ title: 'Arrive now' })).body.video_url, FILE_URL);
+  assert.equal((await save({ video_url: '' })).body.video_url, null);
+  await save({ video_url: FILE_URL, video_caption: 'One minute.' });
+
+  const request = { method: 'POST', query: { id: post.id }, headers };
+  assert.equal((await call(testSend, request)).status, 200);
+  assert.equal((await call(send, request)).status, 200);
+  assert.equal(fakes.emails.length, 2);
+  for (const { html } of fakes.emails) assert.match(html, /Watch the video[^]*One minute\./);
 });

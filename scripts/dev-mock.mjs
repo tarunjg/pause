@@ -4,13 +4,14 @@
 //   npm run dev:mock                 sample issues
 //   npm run dev:mock -- --empty      no issues published
 //   npm run dev:mock -- --db-down    every query fails
-// http://localhost:4173/__email previews the newsletter, /__email/welcome the welcome.
+// http://localhost:4173/__email previews the newsletter, /__email/video one with a video,
+// and /__email/welcome the welcome.
 import { existsSync } from 'node:fs';
 import { createServer as createHttpServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
 import { createServer as createViteServer } from 'vite';
 import { startFakes } from '../tests/support/fake-services.mjs';
-import { SAMPLE_BODY, SAMPLE_ISSUES } from '../tests/support/sample-issues.mjs';
+import { SAMPLE_ISSUES, SAMPLE_VIDEO_ISSUE } from '../tests/support/sample-issues.mjs';
 
 const flags = new Set(process.argv.slice(2));
 const port = Number(process.env.PORT || 4173);
@@ -18,7 +19,7 @@ const root = new URL('..', import.meta.url).pathname;
 
 const fakes = await startFakes();
 process.env.SITE_URL = `http://localhost:${port}`;
-if (!flags.has('--empty')) SAMPLE_ISSUES.forEach((issue) => fakes.add('pause_posts', issue));
+if (!flags.has('--empty')) [SAMPLE_VIDEO_ISSUE, ...SAMPLE_ISSUES].forEach((issue) => fakes.add('pause_posts', issue));
 fakes.add('contacts', { email: 'already@example.com', first_name: 'Sam' });
 if (flags.has('--db-down')) ['contacts', 'pause_posts'].forEach((table) => fakes.failTables.add(table));
 
@@ -43,13 +44,16 @@ function route(url) {
 function emailPreview(pathname) {
   const unsubscribeUrl = `${process.env.SITE_URL}/api/unsubscribe?token=preview`;
   if (pathname === '/__email/welcome') return welcomeEmail('Maya', ['newsletter'], unsubscribeUrl).html;
+  const issue = pathname === '/__email/video' ? SAMPLE_VIDEO_ISSUE : SAMPLE_ISSUES[0];
   return newsletterEmail({
-    subject: SAMPLE_ISSUES[0].title,
-    bodyHtml: SAMPLE_BODY,
+    subject: issue.title,
+    bodyHtml: issue.body_html,
     firstName: 'Maya',
-    coverImageUrl: SAMPLE_ISSUES[0].cover_image_url,
-    issueUrl: `${process.env.SITE_URL}/newsletter/${SAMPLE_ISSUES[0].slug}`,
-    sentAt: SAMPLE_ISSUES[0].sent_at,
+    coverImageUrl: issue.cover_image_url,
+    videoUrl: issue.video_url,
+    videoCaption: issue.video_caption,
+    issueUrl: `${process.env.SITE_URL}/newsletter/${issue.slug}`,
+    sentAt: issue.sent_at,
     unsubscribeUrl,
   }).html;
 }
