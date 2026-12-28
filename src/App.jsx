@@ -27,64 +27,71 @@ const LOGOS = [
 
 const WORKSHOPS = [
   {
-    id: "self",
+    id: "lead-yourself",
     name: "Lead yourself",
     time: "1-hour workshop",
-    promise: "Steady the one you can control.",
-    tools: [
-      ["Box breathing", "4 seconds in, hold, out, hold."],
-      ["Cyclic sigh", "Two quick inhales, one long exhale."],
-      ["Name it", "Put a precise word on the feeling."],
-      ["Inner coach", "Answer your inner critic the way a wise friend would."],
+    from: "Reactive under pressure",
+    to: "Steady and clear-headed",
+    copy: [
+      "This is the foundation. If you cannot regulate your own nervous system, you cannot lead other people. Leaders move from reacting under pressure to staying steady and clear-headed.",
+      "They practice breathing resets, name what they feel, and answer the inner critic the way a wise friend would. A slow exhale brings the body out of alarm, and naming the feeling quiets the brain’s threat response. Custom role-plays put those tools into the moments they actually face at work.",
     ],
-    research: [
-      ["Five minutes of structured breathing a day was enough to slow breathing, reduce anxiety and improve mood.", "Balban et al., Cell Reports Medicine, 2023."],
-      ["Naming an emotion quiets the brain’s threat alarm.", "Lieberman et al., Psychological Science, 2007."],
-      ["Self-kindness doesn’t make you soft; it makes you try again.", "Breines & Chen, Personality and Social Psychology Bulletin, 2012."],
-    ],
-    walk: "Two breathing resets, a way to name emotions, the inner coach, and a “When I pause” commitment.",
-    outcome: "A shared language for stress, and a reset leaders can use before the next meeting. Balban et al., 2023; Lieberman et al., 2007.",
+    cite: "Balban et al., Cell Reports Medicine, 2023; Lieberman et al., Psychological Science, 2007; Breines & Chen, 2012.",
   },
   {
-    id: "others",
+    id: "lead-others",
     name: "Lead others",
     time: "3-hour workshop",
-    promise: "Let them borrow your calm.",
-    includes: "The 1-hour workshop, and the practice of leading others.",
-    tools: [
-      ["Listen, play it back, ask", "Reflect what you heard before you respond."],
-      ["Affirm more than you correct", "Make appreciation specific, credible and frequent."],
-      ["Check the story", "Notice the story your brain made about someone."],
-      ["Don’t lead alone", "Bring a real challenge to a peer-coaching circle."],
+    includes: "Includes Lead yourself.",
+    from: "Tense or guarded conversations",
+    to: "Listening, adapting, and feedback people can use",
+    copy: [
+      "Leaders keep regulating their own nervous system, then learn to listen, adapt, and give people feedback. They move from tense or guarded conversations to exchanges where people feel heard and can change course.",
+      "They play back what they heard, check the story their brain wrote, and make appreciation specific. In conversation, people’s physiology falls into step, so a calm listener gives the other person something steadier to meet. Custom role-plays use the real conversations their teams are having.",
     ],
-    research: [
-      ["When people’s heartbeats fall into step in conversation, the group thinks better.", "Sharika, Thaikkandi, Nivedita & Platt, PNAS, 2024."],
-      ["We feel criticism more than praise.", "Baumeister, Bratslavsky, Finkenauer & Vohs, Review of General Psychology, 2001."],
-    ],
-    walk: "Everything in the hour, plus listen, play it back, ask, and a hard conversation practiced in pairs.",
-    outcome: "Better conversations, practiced, not just discussed. Sharika et al., PNAS, 2024; Baumeister et al., 2001.",
+    cite: "Sharika, Thaikkandi, Nivedita & Platt, PNAS, 2024; Baumeister, Bratslavsky, Finkenauer & Vohs, 2001.",
   },
   {
-    id: "accept",
-    name: "Accept",
+    id: "lead-through-change",
+    alias: "accept",
+    name: "Lead through change",
     time: "6-hour workshop",
-    promise: "Meet what is, then choose.",
-    includes: "The 3-hour workshop, and the practice of leading through change.",
-    tools: [
-      ["Second arrow", "Separate what happened from the story you add."],
-      ["Circle of influence", "Sort what you can change from what you can’t."],
-      ["Reality audit", "Ask the team what’s working and what isn’t."],
-      ["Pre-mortem", "Imagine the plan failed. Name why before it launches."],
+    includes: "Includes Lead yourself and Lead others.",
+    from: "Unsteady amid uncertainty and ambiguity",
+    to: "Steady and clear when the ground keeps moving",
+    copy: [
+      "Leaders learn to handle uncertainty and ambiguity with steadiness and clarity. They move from being pulled around by constant shifts to staying grounded enough to choose.",
+      "They separate what happened from the story they add, sort what they can influence, and ask the team what is working. Allowing a hard feeling lowers the body’s stress response, so they can stay with reality long enough to decide. Custom scenarios use the actual changes their organization is living through.",
     ],
-    research: [
-      ["Learning to allow a feeling lowers the body’s stress response.", "Lindsay, Young, Smyth, Brown & Creswell, Psychoneuroendocrinology, 2018."],
-      ["Under stress, people stay with a failing option for far too long.", "Lenow, Constantino, Daw & Phelps, Journal of Neuroscience, 2017."],
-      ["Replaying a bad outcome doesn’t help; it makes solving the problem harder.", "Nolen-Hoeksema, Wisco & Lyubomirsky, Perspectives on Psychological Science, 2008."],
-    ],
-    walk: "Everything in the three hours, plus the second arrow, the circle of influence, a reality audit, and a 30-day practice plan.",
-    outcome: "Leaders who can steady themselves, their people and their team through change. Lindsay et al., 2018; Lenow et al., 2017.",
+    cite: "Lindsay, Young, Smyth, Brown & Creswell, 2018; Lenow, Constantino, Daw & Phelps, 2017; Nolen-Hoeksema, Wisco & Lyubomirsky, 2008.",
   },
 ];
+
+function WorkshopPath() {
+  return (
+    <figure className="path">
+      <div className="path__layer path__layer--change">
+        <svg className="path__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.4" />
+          <circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" strokeWidth="1.4" />
+          <circle cx="12" cy="12" r="1.8" fill="currentColor" />
+        </svg>
+        <p className="path__meta">6 hours · Includes both earlier workshops</p>
+        <p className="path__title">Lead through change</p>
+        <div className="path__layer path__layer--others">
+          <p className="path__meta">3 hours · Includes Lead yourself</p>
+          <p className="path__title">Lead others</p>
+          <div className="path__layer path__layer--self">
+            <p className="path__meta">1 hour</p>
+            <p className="path__title">Lead yourself</p>
+            <p className="path__note">The foundation every later workshop keeps</p>
+          </div>
+        </div>
+      </div>
+      <figcaption className="path__caption">Three lengths of the same practice: regulate yourself, then lead other people, then stay steady when the ground moves.</figcaption>
+    </figure>
+  );
+}
 
 function Logos() {
   return (
@@ -162,45 +169,26 @@ export default function PauseLab() {
           <div className="wrap reveal">
             <p className="label">Workshops</p>
             <h2 className="h2">One hour. Three hours. Six hours.</h2>
-            <p className="lede">Each length includes the one before it. Virtual or in person.</p>
+            <p className="lede">Each workshop is built around a clear shift, practiced with neuroscience-based tools. Virtual or in person.</p>
+            <p className="workshop-custom">Every workshop uses custom role-playing and custom content, tailored to your organization’s culture, context, and the real challenges your leaders are navigating right now.</p>
+            <WorkshopPath />
             <div className="workshops">
               {WORKSHOPS.map((item) => (
-                <article key={item.id} className="workshop" id={item.id === "self" ? "lead-yourself" : item.id === "others" ? "lead-others" : "accept"}>
+                <article key={item.id} className="workshop" id={item.id}>
+                  {item.alias ? <span id={item.alias} className="sr-only">{item.name}</span> : null}
                   <div className="workshop__head">
                     <h3>{item.name}</h3>
                     <p className="span">{item.time}</p>
-                    <p className="workshop__promise">{item.promise}</p>
+                    {item.includes ? <p className="workshop__includes">{item.includes}</p> : <p className="workshop__includes">The foundation: regulate yourself first.</p>}
                   </div>
                   <div className="workshop__body">
-                    {item.includes ? <p className="workshop__includes">{item.includes}</p> : null}
-                    <div className="workshop__cols">
-                      <div>
-                        <span className="kicker">Tools</span>
-                        <ul className="tools">
-                          {item.tools.map(([name, line]) => (
-                            <li key={name}><strong>{name}.</strong> {line}</li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div>
-                        <span className="kicker">Research</span>
-                        <div className="research">
-                          {item.research.map(([claim, cite]) => (
-                            <p key={cite}>{claim} <cite>{cite}</cite></p>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                    <dl>
-                      <div>
-                        <dt>Walk away with</dt>
-                        <dd>{item.walk}</dd>
-                      </div>
-                      <div>
-                        <dt>Outcome</dt>
-                        <dd>{item.outcome}</dd>
-                      </div>
-                    </dl>
+                    <p className="workshop__shift">
+                      <span><span className="workshop__shift-k">From</span> {item.from}</span>
+                      <span className="workshop__arrow" aria-hidden="true">→</span>
+                      <span><span className="workshop__shift-k">To</span> {item.to}</span>
+                    </p>
+                    {item.copy.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                    <p className="workshop__cite">{item.cite}</p>
                   </div>
                 </article>
               ))}
@@ -239,7 +227,7 @@ export default function PauseLab() {
                 </div>
                 <h3 className="founder__name">Tarun Galagali</h3>
                 <p className="cred__role">CEO</p>
-                <p>Tarun spent years powering through before learning to pause. He and Dr. Michael Platt are writing <em>PAUSE</em> together, forthcoming from Basic Books (Hachette). Coming 2028.</p>
+                <p>Tarun is an exited founder and commercial product leader who helped scale Google Workspace from zero to 5 million paying businesses and built Talkspace’s B2B enterprise engine through its 2021 IPO. He founded Mandala, bootstrapped it to $900K in revenue, and sold its AI product to Lattice in 2026. A Forbes contributor, he is co-authoring <em>PAUSE</em> (Basic Books, 2028) with Dr. Michael Platt.</p>
               </article>
               <article className="founder">
                 <div className="founder__frame">
@@ -247,7 +235,7 @@ export default function PauseLab() {
                 </div>
                 <h3 className="founder__name">Dr. Michael Platt</h3>
                 <p className="cred__role">Chief Science Officer</p>
-                <p>Michael is a neuroscientist who directs the Wharton Neuroscience Initiative. He and Tarun are writing <em>PAUSE</em> together.</p>
+                <p>Michael is Director of the Wharton Neuroscience Initiative and James S. Riepe University Professor at Penn, holding appointments across Wharton, Medicine, and Psychology. Author of <em>The Leader’s Brain</em> and over 300 articles, he pioneered neuroeconomics and advises global companies, NASA, and NFL and NBA teams on decision-making under pressure. He and Tarun are co-authoring <em>PAUSE</em> (Basic Books, 2028).</p>
               </article>
               <article className="founder">
                 <div className="founder__frame">
@@ -255,7 +243,7 @@ export default function PauseLab() {
                 </div>
                 <h3 className="founder__name">Angeli Patel, J.D.</h3>
                 <p className="cred__role">Chief Strategy Officer</p>
-                <p>Angeli is a lawyer who heads the Berkeley Center for Law and Business at UC Berkeley. She advises Pause Lab on strategy, institutional partnerships, and executive leadership programs across business and law.</p>
+                <p>Angeli is Executive Director of the Berkeley Center for Law and Business at UC Berkeley Law, where she leads work on corporate strategy, governance, and AI. A practicing attorney formerly at Paul, Weiss and Jones Day, she previously advised the White House Office of Management and Budget, HHS, and the UN Global Compact. She leads strategy and institutional partnerships at Pause Lab.</p>
               </article>
               <article className="founder">
                 <div className="founder__frame">
