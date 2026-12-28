@@ -1,0 +1,79 @@
+#!/usr/bin/env node
+// Runs the whole site locally, API included, against in-memory Supabase and Resend.
+// Real credentials are never read, and emails are kept in memory:
+//   npm run dev:mock                 sample issues
+//   npm run dev:mock -- --empty      no issues published
+//   npm run dev:mock -- --db-down    every query fails
+// http://localhost:4173/__email previews the newsletter, /__email/welcome the welcome.
+import { existsSync } from 'node:fs';
+import { createServer as createHttpServer } from 'node:http';
+import { pathToFileURL } from 'node:url';
+import { createServer as createViteServer } from 'vite';
+import { startFakes } from '../tests/support/fake-services.mjs';
+import { SAMPLE_BODY, SAMPLE_ISSUES } from '../tests/support/sample-issues.mjs';
+
+const flags = new Set(process.argv.slice(2));
+const port = Number(process.env.PORT || 4173);
+const root = new URL('..', import.meta.url).pathname;
+
+const fakes = await startFakes();
+process.env.SITE_URL = `http://localhost:${port}`;
+if (!flags.has('--empty')) SAMPLE_ISSUES.forEach((issue) => fakes.add('pause_posts', issue));
+fakes.add('contacts', { email: 'already@example.com', first_name: 'Sam' });
+if (flags.has('--db-down')) ['contacts', 'pause_posts'].forEach((table) => fakes.failTables.add(table));
+
+const { newsletterEmail, welcomeEmail } = await import('../api/_lib/emails.js');
+const vite = await createViteServer({ root, server: { middlewareMode: true }, appType: 'spa' });
+
+// Mirrors the redirects and rewrites in vercel.json.
+function route(url) {
+  const { pathname, searchParams } = url;
+  const issue = /^\/newsletter\/([^/]+)$/.exec(pathname);
+  if (pathname === '/blog/rss.xml') return { file: 'api/blog/rss.js', query: {} };
+  if (issue) return { file: 'api/newsletter/issue.js', query: { slug: decodeURIComponent(issue[1]) } };
+  if (!pathname.startsWith('/api/') || pathname.includes('_lib')) return null;
+  const query = Object.fromEntries(searchParams);
+  const direct = `${pathname.slice(1)}.js`;
+  if (existsSync(root + direct)) return { file: direct, query };
+  const [, base, id, action] = /^(\/api\/admin\/\w+)\/([^/]+)(\/[\w-]+)?$/.exec(pathname) || [];
+  const dynamic = base && `${base.slice(1)}/[id]${action || ''}.js`;
+  return dynamic && existsSync(root + dynamic) ? { file: dynamic, query: { ...query, id } } : { missing: true };
+}
+
+function emailPreview(pathname) {
+  const unsubscribeUrl = `${process.env.SITE_URL}/api/unsubscribe?token=preview`;
+  if (pathname === '/__email/welcome') return welcomeEmail('Maya', ['newsletter'], unsubscribeUrl).html;
+  return newsletterEmail({
+    subject: SAMPLE_ISSUES[0].title,
+    bodyHtml: SAMPLE_BODY,
+    firstName: 'Maya',
+    coverImageUrl: SAMPLE_ISSUES[0].cover_image_url,
+    issueUrl: `${process.env.SITE_URL}/newsletter/${SAMPLE_ISSUES[0].slug}`,
+    sentAt: SAMPLE_ISSUES[0].sent_at,
+    unsubscribeUrl,
+  }).html;
+}
+
+createHttpServer(async (req, res) => {
+  const url = new URL(req.url, `http://localhost:${port}`);
+  if (url.pathname.startsWith('/__email')) {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    return res.end(emailPreview(url.pathname));
+  }
+  const oldIssue = /^\/blog\/(?!rss\.xml$)([^/]+)$/.exec(url.pathname);
+  if (oldIssue) return res.writeHead(308, { Location: `/newsletter/${oldIssue[1]}` }).end();
+
+  const match = route(url);
+  if (!match) return vite.middlewares(req, res);
+  res.status = (code) => { res.statusCode = code; return res; };
+  res.json = (value) => { res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.end(JSON.stringify(value)); return res; };
+  res.send = (value) => { res.end(value); return res; };
+  if (match.missing) return res.status(404).send('Not found');
+
+  let raw = '';
+  for await (const chunk of req) raw += chunk;
+  try { req.body = JSON.parse(raw); } catch { req.body = raw; }
+  req.query = match.query;
+  const { default: handler } = await import(pathToFileURL(root + match.file));
+  return handler(req, res);
+}).listen(port, () => console.log(`Mock site on http://localhost:${port} (no real data, no real email)`));

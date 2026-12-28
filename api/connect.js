@@ -2,6 +2,7 @@ import { supabase } from './_lib/supabase.js';
 import { resend, FROM_EMAIL } from './_lib/resend.js';
 import { welcomeEmail } from './_lib/emails.js';
 import { rateLimit } from './_lib/rate-limit.js';
+import { unsubscribeHeaders, unsubscribeUrl } from './_lib/site.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -51,22 +52,16 @@ export default async function handler(req, res) {
       });
     }
 
-    const welcome = welcomeEmail(firstName, ['newsletter', ...(interests || [])]);
-    const unsubscribeUrl = `${process.env.SITE_URL || 'https://www.pauselab.org'}/api/unsubscribe?token=${contact.unsubscribe_token}`;
+    const url = unsubscribeUrl(contact.unsubscribe_token);
+    const welcome = welcomeEmail(firstName, ['newsletter', ...(interests || [])], url);
 
-    try {
-      await resend.emails.send({
-        from: FROM_EMAIL,
-        to: email,
-        subject: welcome.subject,
-        html: welcome.html.replace('{{unsubscribe_url}}', unsubscribeUrl),
-        headers: {
-          'List-Unsubscribe': `<${unsubscribeUrl}>`,
-        },
-      });
-    } catch (emailErr) {
-      console.error('Welcome email failed:', emailErr);
-    }
+    const { error: emailError } = await resend.emails.send({
+      from: FROM_EMAIL,
+      to: email,
+      ...welcome,
+      headers: unsubscribeHeaders(url),
+    });
+    if (emailError) console.error('Welcome email failed:', emailError);
 
     return res.status(200).json({
       message: 'Successfully submitted!',

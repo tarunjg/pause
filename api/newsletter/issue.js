@@ -1,0 +1,138 @@
+import { supabase } from '../_lib/supabase.js';
+import { escapeHtml, excerpt, formatDate } from '../_lib/text.js';
+import { SITE_URL, issueUrl } from '../_lib/site.js';
+import { notePage, page } from '../_lib/page.js';
+
+// JSON inside a <script> must not be able to close it.
+const scriptJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
+
+const pageScript = (slug) => `<script>
+(function () {
+  var form = document.getElementById('subscribe');
+  var status = form.querySelector('.status');
+  var button = form.querySelector('button');
+  var email = form.elements.email;
+  function show(kind, message) { status.className = 'status ' + kind; status.textContent = message; }
+  function invalid(message) { email.setAttribute('aria-invalid', 'true'); show('error', message); email.focus(); }
+  email.addEventListener('input', function () { email.removeAttribute('aria-invalid'); show('', ''); });
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!email.value.trim() || !email.checkValidity()) return invalid('Please enter a valid email address.');
+    button.disabled = true;
+    button.textContent = 'Subscribing…';
+    fetch('/api/newsletter/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email.value, firstName: form.elements.firstName.value })
+    }).then(function (response) {
+      return response.json().catch(function () { return {}; }).then(function (body) {
+        if (response.ok) { form.querySelector('.row').remove(); return show('done', body.message); }
+        if (body.field === 'email') return invalid(body.message);
+        throw new Error(body.message);
+      });
+    }).catch(function (error) {
+      show('error', error instanceof TypeError || !error.message ? 'Something went wrong. Please try again.' : error.message);
+    }).then(function () { button.disabled = false; button.textContent = 'Subscribe'; });
+  });
+
+  var start = Date.now();
+  window.addEventListener('pagehide', function () {
+    navigator.sendBeacon('/api/blog/track', JSON.stringify({
+      slug: ${scriptJson(slug)}, readTimeSeconds: Math.round((Date.now() - start) / 1000)
+    }));
+  }, { once: true });
+})();
+</script>`;
+
+export default async function handler(req, res) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    return res.status(405).json({ message: 'Method not allowed' });
+  }
+
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  const { slug } = req.query;
+
+  // 'sending' is included because the email links here before the send finishes.
+  const { data: post, error } = await supabase
+    .from('pause_posts')
+    .select('slug, title, body_html, body_text, cover_image_url, sent_at')
+    .eq('slug', slug)
+    .in('status', ['sent', 'sending'])
+    .maybeSingle()
+    .retry(false);
+
+  if (error) {
+    console.error('Issue query failed:', error);
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(503).send(notePage({
+      title: 'This issue isn’t loading.',
+      message: 'Please try again in a moment.',
+      action: '<a class="btn" href="">Try again</a>',
+    }));
+  }
+
+  if (!post) {
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(404).send(notePage({
+      title: 'We can’t find that issue.',
+      message: 'The link may be mistyped, or the issue may have moved.',
+      action: '<a class="btn" href="/newsletter">See all issues</a>',
+    }));
+  }
+
+  const url = issueUrl(post.slug);
+  const description = excerpt(post.body_text, 155);
+  const image = post.cover_image_url || `${SITE_URL}/og-image.png`;
+  const meta = {
+    title: escapeHtml(post.title),
+    description: escapeHtml(description),
+    image: escapeHtml(image),
+    url: escapeHtml(url),
+  };
+
+  const head = `<meta name="description" content="${meta.description}">
+  <link rel="canonical" href="${meta.url}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Pause Lab">
+  <meta property="og:title" content="${meta.title}">
+  <meta property="og:description" content="${meta.description}">
+  <meta property="og:image" content="${meta.image}">
+  <meta property="og:url" content="${meta.url}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" title="Pause Lab" href="/blog/rss.xml">
+  <script type="application/ld+json">${scriptJson({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description,
+    image,
+    datePublished: post.sent_at || undefined,
+    author: { '@type': 'Person', name: 'Tarun Galagali' },
+    publisher: { '@type': 'Organization', name: 'Pause Lab', url: SITE_URL },
+  })}</script>`;
+
+  const byline = ['Tarun Galagali', formatDate(post.sent_at)].filter(Boolean).join(' · ');
+  const main = `
+    <article>
+      <p class="meta">${byline}</p>
+      <h1>${meta.title}</h1>
+      ${post.cover_image_url ? `<img class="cover" src="${meta.image}" alt="">` : ''}
+      <div class="body">${post.body_html}</div>
+    </article>
+    <section class="cta" aria-labelledby="cta-title">
+      <h2 id="cta-title">Get the next one by email.</h2>
+      <form id="subscribe" novalidate>
+        <div class="row">
+          <label><span class="sr">First name, optional</span><input name="firstName" autocomplete="given-name" placeholder="First name (optional)" maxlength="80"></label>
+          <label><span class="sr">Email</span><input type="email" name="email" autocomplete="email" placeholder="Email" required aria-describedby="subscribe-status"></label>
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <p class="status" id="subscribe-status" role="status"></p>
+      </form>
+    </section>`;
+
+  res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
+  return res.status(200).send(page({
+    title: `${post.title} — Pause Lab`, head, main, script: pageScript(post.slug),
+  }));
+}

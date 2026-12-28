@@ -1,38 +1,38 @@
 import { supabase } from '../_lib/supabase.js';
-
-function escapeXml(str) {
-  return (str || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
-}
+import { escapeHtml, excerpt } from '../_lib/text.js';
+import { SITE_URL, issueUrl } from '../_lib/site.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
     return res.status(405).json({ message: 'Method not allowed' });
   }
 
-  const siteUrl = process.env.SITE_URL || 'https://www.pauselab.org';
-
-  const { data: posts } = await supabase
+  const { data: posts, error } = await supabase
     .from('pause_posts')
     .select('slug, title, body_text, sent_at')
     .eq('status', 'sent')
+    .not('slug', 'is', null)
     .order('sent_at', { ascending: false })
-    .limit(20);
+    .limit(20)
+    .retry(false);
 
-  const items = (posts || []).map(post => {
-    const pubDate = post.sent_at ? new Date(post.sent_at).toUTCString() : '';
-    const excerpt = (post.body_text || '').slice(0, 300);
+  // An empty 200 would tell feed readers that every issue was deleted.
+  if (error) {
+    console.error('RSS query failed:', error);
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    return res.status(503).send('Feed is unavailable right now');
+  }
+
+  const items = posts.map((post) => {
+    const url = escapeHtml(issueUrl(post.slug));
     return `
     <item>
-      <title>${escapeXml(post.title)}</title>
-      <link>${siteUrl}/blog/${post.slug}</link>
-      <guid>${siteUrl}/blog/${post.slug}</guid>
-      <pubDate>${pubDate}</pubDate>
-      <description><![CDATA[${excerpt}]]></description>
+      <title>${escapeHtml(post.title)}</title>
+      <link>${url}</link>
+      <guid isPermaLink="true">${url}</guid>${post.sent_at ? `
+      <pubDate>${new Date(post.sent_at).toUTCString()}</pubDate>` : ''}
+      <description>${escapeHtml(excerpt(post.body_text, 300))}</description>
     </item>`;
   }).join('');
 
@@ -40,11 +40,10 @@ export default async function handler(req, res) {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Pause Lab</title>
-    <link>${siteUrl}/blog</link>
+    <link>${escapeHtml(SITE_URL)}/newsletter</link>
     <description>Reflections on pausing, neuroscience, and leadership from Tarun Galagali.</description>
     <language>en</language>
-    <atom:link href="${siteUrl}/blog/rss.xml" rel="self" type="application/rss+xml"/>
-    ${items}
+    <atom:link href="${escapeHtml(SITE_URL)}/blog/rss.xml" rel="self" type="application/rss+xml"/>${items}
   </channel>
 </rss>`;
 
