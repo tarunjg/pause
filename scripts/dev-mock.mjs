@@ -41,6 +41,9 @@ function route(url) {
   return dynamic && existsSync(root + dynamic) ? { file: dynamic, query: { ...query, id } } : { missing: true };
 }
 
+// Emails load the logo from production; show the local file instead.
+const localLogo = (html) => html.replaceAll('https://www.pauselab.org/brand/', '/brand/');
+
 function emailPreview(pathname) {
   const unsubscribeUrl = `${process.env.SITE_URL}/api/unsubscribe?token=preview`;
   if (pathname === '/__email/welcome') return welcomeEmail('Maya', ['newsletter'], unsubscribeUrl).html;
@@ -62,7 +65,7 @@ createHttpServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${port}`);
   if (url.pathname.startsWith('/__email')) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    return res.end(emailPreview(url.pathname));
+    return res.end(localLogo(emailPreview(url.pathname)));
   }
   const oldIssue = /^\/blog\/(?!rss\.xml$)([^/]+)$/.exec(url.pathname);
   if (oldIssue) return res.writeHead(308, { Location: `/newsletter/${oldIssue[1]}` }).end();
