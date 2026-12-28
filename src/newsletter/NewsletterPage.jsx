@@ -13,6 +13,7 @@ export default function NewsletterPage() {
       <main id="main">
         <section className="wrap letter">
           <div className="letter__copy">
+            <img className="letter__crest" src="/brand/pause-lab-stacked-light-480.png" alt="" width="480" height="497" />
             <h1 className="h1">The Pause newsletter.</h1>
             <p className="lede">Neuroscience, stories from the leaders we train, and news of the book. Written by Tarun Galagali.</p>
             <SubscribeForm />

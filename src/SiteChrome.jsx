@@ -32,8 +32,7 @@ export function Header() {
     <header className={`header${scrolled ? " header--scrolled" : ""}`}>
       <div className="header__bar">
         <a className="logo" href="/">
-          <span className="logo__mark" aria-hidden="true" />
-          Pause
+          <img src="/brand/pause-lab-horizontal-light-720.png" alt="Pause Lab" width="720" height="174" />
         </a>
         <nav className="nav" aria-label="Primary">
           {LINKS.map(([id, label]) => (
@@ -68,7 +67,9 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footer__inner">
-        <span>Pause Lab</span>
+        <a className="logo logo--small" href="/">
+          <img src="/brand/pause-lab-horizontal-light-720.png" alt="Pause Lab" width="720" height="174" />
+        </a>
         <a href="mailto:hello@pauselab.org">hello@pauselab.org</a>
         <a href="/newsletter">Newsletter</a>
         <span>© {new Date().getFullYear()} Pause LLC</span>

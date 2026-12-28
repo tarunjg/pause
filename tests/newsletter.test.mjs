@@ -1,5 +1,6 @@
 import { after, beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { access, readFile } from 'node:fs/promises';
 import { call, startFakes } from './support/fake-services.mjs';
 import { SAMPLE_BODY, SAMPLE_ISSUES, SAMPLE_VIDEO_ISSUE } from './support/sample-issues.mjs';
 
@@ -349,6 +350,24 @@ test('welcome email: greets by name and links to unsubscribe', () => {
   assert.match(text, /token=abc/);
 });
 
+// Emails and function-rendered pages reference these by URL, so the build can't catch a missing one.
+test('branding: emails and pages show the logo, and every brand file they use exists', async () => {
+  const newsletter = newsletterEmail({ subject: 'Hi', bodyHtml: '<p>Hi.</p>', unsubscribeUrl: 'https://x.test/u' }).html;
+  const welcome = welcomeEmail('Maya', [], 'https://x.test/u').html;
+  for (const html of [newsletter, welcome]) {
+    assert.match(html, /<img src="https:\/\/www\.pauselab\.org\/brand\/[\w-]+\.png" alt="PAUSE LAB" width="\d+" height="\d+"/);
+  }
+
+  fakes.add('pause_posts', SAMPLE_ISSUES[0]);
+  const { body } = await call(issue, { query: { slug: SAMPLE_ISSUES[0].slug } });
+  assert.match(body, /<a class="logo" href="\/"><img [^>]*alt="Pause Lab"/);
+  assert.match(body, /rel="apple-touch-icon"/);
+
+  const home = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const used = [newsletter, welcome, body, home].join().match(/\/(?:brand\/[\w-]+\.png|favicon\.\w+|apple-touch-icon\.png)/g);
+  for (const path of new Set(used)) await access(new URL(`../public${path}`, import.meta.url));
+});
+
 test('text helpers', () => {
   assert.equal(excerpt('one two three four', 9), 'one two…');
   assert.equal(excerpt('Tom &amp; Jo&#39;s'), "Tom & Jo's");
@@ -442,7 +461,8 @@ test('video email: links a thumbnail card to the issue page and embeds nothing',
 test('video email: falls back to the cover, then to a card with no image', () => {
   assert.match(videoEmail().html, /<img src="https:\/\/x\.test\/cover\.jpg" alt="Watch the video"/);
   const bare = videoEmail({ coverImageUrl: null, videoCaption: null }).html;
-  assert.doesNotMatch(bare, /<img|undefined|null/);
+  assert.equal(bare.match(/<img/g).length, 1, 'only the logo');
+  assert.doesNotMatch(bare, /undefined|null/);
   assert.match(bare, /&#9658;.*Watch the video<\/a>/);
 });
 
