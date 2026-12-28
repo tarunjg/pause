@@ -4,6 +4,7 @@ import { Footer, Header, useReveal } from "./SiteChrome";
 import InquireForm from "./InquireForm";
 import Testimonials from "./Testimonials";
 import SubscribeForm from "./newsletter/SubscribeForm";
+import { PyramidModel, SpotConflict, SpotNervous, SpotReorg } from "./WorkshopArt";
 
 const LOGOS = [
   ["/logos/google.svg", "Google", "google"],
@@ -29,69 +30,47 @@ const WORKSHOPS = [
   {
     id: "lead-yourself",
     name: "Lead yourself",
-    time: "1-hour workshop",
+    time: "1 hour",
+    includes: "Regulate yourself first. The foundation.",
     from: "Reactive under pressure",
     to: "Steady and clear-headed",
     copy: [
-      "This is the foundation. If you cannot regulate your own nervous system, you cannot lead other people. Leaders move from reacting under pressure to staying steady and clear-headed.",
-      "They practice breathing resets, name what they feel, and answer the inner critic the way a wise friend would. A slow exhale brings the body out of alarm, and naming the feeling quiets the brain’s threat response. Custom role-plays put those tools into the moments they actually face at work.",
+      "This is the foundation. Under pressure the brain’s threat response fires first, narrowing attention and shortening patience. Leaders learn to stay steady and clear-headed.",
+      "A slow exhale brings the body out of alarm. Naming the feeling quiets the threat response. Answering the inner critic as a wise friend would restores judgment. Practice uses the moments your leaders actually face.",
     ],
     cite: "Balban et al., Cell Reports Medicine, 2023; Lieberman et al., Psychological Science, 2007; Breines & Chen, 2012.",
+    Spot: SpotNervous,
   },
   {
     id: "lead-others",
     name: "Lead others",
-    time: "3-hour workshop",
-    includes: "Includes Lead yourself.",
+    time: "3 hours",
+    includes: "Builds on Lead yourself.",
     from: "Tense or guarded conversations",
     to: "Listening, adapting, and feedback people can use",
     copy: [
-      "Leaders keep regulating their own nervous system, then learn to listen, adapt, and give people feedback. They move from tense or guarded conversations to exchanges where people feel heard and can change course.",
-      "They play back what they heard, check the story their brain wrote, and make appreciation specific. In conversation, people’s physiology falls into step, so a calm listener gives the other person something steadier to meet. Custom role-plays use the real conversations their teams are having.",
+      "Leaders keep regulating their own nervous system, then listen, adapt, and give feedback. Guarded conversations become ones where people feel heard.",
+      "In conversation, physiology falls into step, so a calm listener steadies the other person. They play back what they heard, check the story the brain wrote, and make appreciation specific. The talks are the ones your teams are actually having.",
     ],
     cite: "Sharika, Thaikkandi, Nivedita & Platt, PNAS, 2024; Baumeister, Bratslavsky, Finkenauer & Vohs, 2001.",
+    Spot: SpotConflict,
   },
   {
     id: "lead-through-change",
     alias: "accept",
     name: "Lead through change",
-    time: "6-hour workshop",
-    includes: "Includes Lead yourself and Lead others.",
+    time: "6 hours",
+    includes: "Builds on Lead yourself and Lead others.",
     from: "Unsteady amid uncertainty and ambiguity",
     to: "Steady and clear when the ground keeps moving",
     copy: [
-      "Leaders learn to handle uncertainty and ambiguity with steadiness and clarity. They move from being pulled around by constant shifts to staying grounded enough to choose.",
-      "They separate what happened from the story they add, sort what they can influence, and ask the team what is working. Allowing a hard feeling lowers the body’s stress response, so they can stay with reality long enough to decide. Custom scenarios use the actual changes their organization is living through.",
+      "Uncertainty hijacks attention and pulls leaders off course. They learn to stay grounded enough to choose when the ground keeps moving.",
+      "Allowing a hard feeling lowers the body’s stress response. They separate what happened from the story they add, sort what they can influence, and ask what is working. Scenarios follow the changes your organization is living through.",
     ],
     cite: "Lindsay, Young, Smyth, Brown & Creswell, 2018; Lenow, Constantino, Daw & Phelps, 2017; Nolen-Hoeksema, Wisco & Lyubomirsky, 2008.",
+    Spot: SpotReorg,
   },
 ];
-
-function WorkshopPath() {
-  return (
-    <figure className="path">
-      <div className="path__layer path__layer--change">
-        <svg className="path__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.4" />
-          <circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" strokeWidth="1.4" />
-          <circle cx="12" cy="12" r="1.8" fill="currentColor" />
-        </svg>
-        <p className="path__meta">6 hours · Includes both earlier workshops</p>
-        <p className="path__title">Lead through change</p>
-        <div className="path__layer path__layer--others">
-          <p className="path__meta">3 hours · Includes Lead yourself</p>
-          <p className="path__title">Lead others</p>
-          <div className="path__layer path__layer--self">
-            <p className="path__meta">1 hour</p>
-            <p className="path__title">Lead yourself</p>
-            <p className="path__note">The foundation every later workshop keeps</p>
-          </div>
-        </div>
-      </div>
-      <figcaption className="path__caption">Three lengths of the same practice: regulate yourself, then lead other people, then stay steady when the ground moves.</figcaption>
-    </figure>
-  );
-}
 
 function Logos() {
   return (
@@ -168,10 +147,20 @@ export default function PauseLab() {
         <section className="section section--sand" id="workshops">
           <div className="wrap reveal">
             <p className="label">Workshops</p>
-            <h2 className="h2">One hour. Three hours. Six hours.</h2>
-            <p className="lede">Each workshop is built around a clear shift, practiced with neuroscience-based tools. Virtual or in person.</p>
-            <p className="workshop-custom">Every workshop uses custom role-playing and custom content, tailored to your organization’s culture, context, and the real challenges your leaders are navigating right now.</p>
-            <WorkshopPath />
+            <h2 className="h2">Lead yourself. Lead others. Lead through change.</h2>
+            <p className="lede">Neuroscience powers the curriculum. Under pressure the threat response fires first; leaders learn to pause, regulate, and choose. Virtual or in person.</p>
+            <p className="workshop-custom">The differentiator is customization of the content itself: your company’s real challenges, decisions, and culture.</p>
+            <aside className="workshop-when" aria-labelledby="workshop-when-label">
+              <p className="label" id="workshop-when-label">When teams bring us in</p>
+              <p className="workshop-when__line">Most useful in moments of transition.</p>
+              <ul className="workshop-when__list">
+                <li>Reorgs &amp; AI shifts</li>
+                <li>Post-M&amp;A integration</li>
+                <li>Scaling the manager bench</li>
+                <li>Strategy pivots</li>
+              </ul>
+            </aside>
+            <PyramidModel />
             <div className="workshops">
               {WORKSHOPS.map((item) => (
                 <article key={item.id} className="workshop" id={item.id}>
@@ -179,7 +168,8 @@ export default function PauseLab() {
                   <div className="workshop__head">
                     <h3>{item.name}</h3>
                     <p className="span">{item.time}</p>
-                    {item.includes ? <p className="workshop__includes">{item.includes}</p> : <p className="workshop__includes">The foundation: regulate yourself first.</p>}
+                    <p className="workshop__includes">{item.includes}</p>
+                    <item.Spot />
                   </div>
                   <div className="workshop__body">
                     <p className="workshop__shift">
