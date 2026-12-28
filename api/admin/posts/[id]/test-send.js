@@ -2,6 +2,8 @@ import { supabase } from '../../../_lib/supabase.js';
 import { resend, FROM_EMAIL } from '../../../_lib/resend.js';
 import { newsletterEmail } from '../../../_lib/emails.js';
 import { isAuthenticated } from '../../../_lib/auth.js';
+import { issueUrl, unsubscribeHeaders, unsubscribeUrl } from '../../../_lib/site.js';
+import { slugify } from '../../../_lib/text.js';
 
 const TEST_RECIPIENT = 'tarun@pauselab.org';
 
@@ -29,37 +31,33 @@ export default async function handler(req, res) {
     return res.status(400).json({ message: 'Post must have a subject line' });
   }
 
-  const siteUrl = process.env.SITE_URL || 'https://www.pauselab.org';
-
-  const greeting = `<p>Hey Tarun,</p>`;
-  const coverImageHtml = post.cover_image_url
-    ? `<p><img src="${post.cover_image_url}" alt="" style="width:100%;border-radius:12px;display:block;margin:16px 0;" /></p>`
-    : '';
-  const personalizedHtml = greeting + coverImageHtml + post.body_html;
-
-  const email = newsletterEmail({
-    subject: `[TEST] ${post.title}`,
-    bodyHtml: personalizedHtml,
+  const url = unsubscribeUrl('test');
+  const { error } = await resend.emails.send({
+    from: FROM_EMAIL,
+    to: TEST_RECIPIENT,
+    ...newsletterEmail({
+      subject: `[TEST] ${post.title}`,
+      title: post.title,
+      bodyHtml: post.body_html,
+      firstName: 'Tarun',
+      coverImageUrl: post.cover_image_url,
+      videoUrl: post.video_url,
+      videoCaption: post.video_caption,
+      videoPosterUrl: post.video_poster_url,
+      issueUrl: issueUrl(post.slug || slugify(post.title)),
+      sentAt: new Date().toISOString(),
+      unsubscribeUrl: url,
+    }),
+    headers: unsubscribeHeaders(url),
   });
 
-  const unsubscribeUrl = `${siteUrl}/api/unsubscribe?token=test`;
-  const html = email.html.replace('{{unsubscribe_url}}', unsubscribeUrl);
-
-  try {
-    await resend.emails.send({
-      from: FROM_EMAIL,
-      to: TEST_RECIPIENT,
-      subject: email.subject,
-      html,
-      headers: { 'List-Unsubscribe': `<${unsubscribeUrl}>` },
-    });
-
-    return res.status(200).json({
-      message: `Test sent to ${TEST_RECIPIENT}`,
-      recipient: TEST_RECIPIENT,
-    });
-  } catch (err) {
-    console.error('Test send error:', err);
-    return res.status(500).json({ message: 'Test send failed: ' + err.message });
+  if (error) {
+    console.error('Test send error:', error);
+    return res.status(502).json({ message: 'Test send failed: ' + error.message });
   }
+
+  return res.status(200).json({
+    message: `Test sent to ${TEST_RECIPIENT}`,
+    recipient: TEST_RECIPIENT,
+  });
 }

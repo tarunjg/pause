@@ -1,137 +1,252 @@
-// Email templates as simple HTML strings
+// Pure string templates. The admin preview imports this file in the browser, so
+// keep it free of Node and SDK imports.
+import { decodeEntities, escapeHtml, excerpt, formatDate } from './text.js';
+import { parseVideo } from './video.js';
 
-export function welcomeEmail(firstName, interests = []) {
-  const greeting = firstName ? `Hey ${firstName},` : 'Hey there,';
+const SERIF = "'Instrument Serif', Georgia, 'Times New Roman', serif";
+const SANS = "Satoshi, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
+const C = {
+  ivory: '#f6f4ee', ink: '#1c1b19', olive: '#344740', earth: '#5c5852', blue: '#1b4895', line: '#d9d8d6',
+};
 
-  const hasOrg = interests.includes('org');
-  const hasAmbassador = interests.includes('ambassador');
-  const hasWhatsapp = interests.includes('whatsapp');
+// Some clients drop <style>, so every element the editor can produce is styled inline.
+const BODY_STYLES = {
+  p: `margin:0 0 22px;font-family:${SANS};font-size:17px;line-height:1.7;color:${C.ink};`,
+  h2: `margin:40px 0 14px;font-family:${SERIF};font-size:28px;line-height:1.2;font-weight:400;color:${C.olive};`,
+  h3: `margin:32px 0 10px;font-family:${SERIF};font-size:22px;line-height:1.3;font-weight:400;color:${C.olive};`,
+  ul: `margin:0 0 22px;padding:0 0 0 22px;font-family:${SANS};font-size:17px;line-height:1.7;color:${C.ink};`,
+  ol: `margin:0 0 22px;padding:0 0 0 22px;font-family:${SANS};font-size:17px;line-height:1.7;color:${C.ink};`,
+  li: 'margin:0 0 8px;',
+  blockquote: `margin:32px 0;padding:2px 0 2px 22px;border-left:1px solid ${C.blue};`,
+  a: `color:${C.blue};text-decoration:underline;`,
+  img: 'display:block;width:100%;max-width:100%;height:auto;border:0;margin:32px 0;',
+  hr: `margin:40px 0;border:0;border-top:1px solid ${C.line};height:0;`,
+};
+const LI_P = 'margin:0;font-size:17px;line-height:1.7;';
+const QUOTE_P = `margin:0;font-family:${SERIF};font-style:italic;font-size:23px;line-height:1.4;color:${C.olive};`;
 
-  // Newsletter line is always included
-  const parts = [
-    `<p>You're on the newsletter! Expect insights from neuroscience, stories from the leaders we train, and updates as the book gets closer.</p>`
-  ];
+function addStyle(tag, attrs, style) {
+  const existing = /\sstyle="([^"]*)"/i.exec(attrs);
+  if (existing) return `<${tag}${attrs.replace(existing[0], ` style="${style}${existing[1]}"`)}>`;
+  return `<${tag}${attrs.replace(/\s*\/$/, '')} style="${style}">`;
+}
 
-  // Add copy for additional interests
-  if (hasOrg && hasAmbassador) {
-    parts.push(`<p>We'd love to bring Pause to your org — what did you have in mind? Reply and let us know. We'll also get you plugged into our ambassador community. Lots to come.</p>`);
-  } else if (hasOrg) {
-    parts.push(`<p>We'd love to bring Pause to your org. What did you have in mind? Reply and let us know — whether it's a workshop, a lunch-and-learn, or something else entirely, we'll make it happen.</p>`);
-  } else if (hasAmbassador) {
-    parts.push(`<p>We're excited you want to be a Pause Ambassador. We're building something special with our ambassador community and we'll be in touch soon.</p>`);
-  }
+export function inlineBodyStyles(html) {
+  const open = [];
+  return String(html || '').replace(
+    /<(\/?)(p|h2|h3|ul|ol|li|blockquote|a|img|hr)((?:\s(?:[^>"]|"[^"]*")*)?)>/gi,
+    (match, closing, rawTag, attrs) => {
+      const tag = rawTag.toLowerCase();
+      if (closing) {
+        if (tag === 'li' || tag === 'blockquote') open.pop();
+        return match;
+      }
+      let style = BODY_STYLES[tag];
+      if (tag === 'p' && open.at(-1) === 'li') style = LI_P;
+      if (tag === 'p' && open.at(-1) === 'blockquote') style = QUOTE_P;
+      if (tag === 'li' || tag === 'blockquote') open.push(tag);
+      return addStyle(tag, attrs, style);
+    }
+  );
+}
 
-  if (hasWhatsapp) {
-    parts.push(`<p>Here's the link to join our WhatsApp group: <a href="https://chat.whatsapp.com/LQLjDYQ6CgsA1adf0zTPM3" style="color: #b85c38;">Join the Pause WhatsApp Group</a></p>`);
-  }
+function htmlToText(html) {
+  return decodeEntities(
+    String(html || '')
+      .replace(/<a\s[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/gis, '$2 ($1)')
+      .replace(/<li[^>]*>(?:\s*<p[^>]*>)?/gi, '- ')
+      .replace(/<br\s*\/?>|(?:<\/p>\s*)?<\/li>/gi, '\n')
+      .replace(/<\/(p|h[1-6]|blockquote|ul|ol)>/gi, '\n\n')
+      .replace(/<[^>]*>/g, '')
+  ).replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
 
-  const interestParagraphs = parts.join('\n    ');
+const paragraph = (html) => `<p style="${BODY_STYLES.p}">${html}</p>`;
+const link = (href, label) => `<a href="${escapeHtml(href)}" style="${BODY_STYLES.a}">${label}</a>`;
 
-  return {
-    subject: "Welcome to the Pause movement",
-    html: `
-<!DOCTYPE html>
-<html>
+function layout({ subject, preheader, headerLink = '', content, closing = '', footerNote, unsubscribeUrl }) {
+  const small = `font-family:${SANS};font-size:13px;line-height:1.6;color:${C.earth};`;
+  return `<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+  <title>${escapeHtml(subject)}</title>
+  <!--[if !mso]><!-->
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <!--<![endif]-->
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #2a2520; line-height: 1.7; margin: 0; padding: 0; background: #faf8f5; }
-    .container { max-width: 560px; margin: 0 auto; padding: 40px 24px; }
-    .logo { font-weight: 600; font-size: 15px; letter-spacing: 0.14em; color: #141210; margin-bottom: 32px; }
-    .logo-mark { color: #b85c38; }
-    p { font-size: 16px; margin-bottom: 16px; }
-    .signature { margin-top: 28px; color: #2a2520; font-size: 16px; }
-    .signature a { color: #b85c38; text-decoration: none; }
-    .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #e8e3dc; font-size: 12px; color: #a89d91; }
-    .footer a { color: #b85c38; text-decoration: none; }
-    .banner { margin-top: 40px; text-align: center; }
-    .banner img { width: 80%; border-radius: 12px; display: block; margin: 0 auto; }
-    .banner-buttons { text-align: center; margin-top: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
-    .banner-btn { display: inline-block; padding: 10px 32px; margin: 6px 12px; font-size: 14px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 500; border-radius: 100px; text-decoration: none; background: transparent; color: #a89d91; border: 1px solid #e8e3dc; }
+    body { margin: 0; padding: 0; -webkit-text-size-adjust: 100%; }
+    @media (max-width: 520px) {
+      .shell { padding: 28px 22px 40px !important; }
+      .title { font-size: 34px !important; }
+    }
   </style>
 </head>
-<body>
-  <div class="container">
-    <div class="logo"><span class="logo-mark">&#9673;</span> PAUSE</div>
-
-    <p>${greeting}</p>
-
-    <p>Thanks for joining the Pause movement.</p>
-
-    ${interestParagraphs}
-
-    <p>Feel free to reply to this email anytime, it comes straight to us. We'd love to hear what's on your mind.</p>
-
-    <div class="signature">
-      <p>Warmly,</p>
-      <p>Tarun &amp; Michael<br>
-      <a href="https://www.pauselab.org">www.pauselab.org</a></p>
-    </div>
-
-    <div class="banner">
-      <a href="https://www.pauselab.org/#book"><img src="https://www.pauselab.org/pause-book.jpeg" alt="Pause — A book by Dr. Michael Platt and Tarun Galagali, Coming 2028 from Hachette" /></a>
-      <div class="banner-buttons">
-        <a href="https://www.pauselab.org/#book" class="banner-btn">Learn More</a>
-        <a href="{{unsubscribe_url}}" class="banner-btn">Unsubscribe</a>
-      </div>
-    </div>
-  </div>
+<body style="margin:0;padding:0;background:${C.ivory};">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(preheader)}${'&#8199;&#847; '.repeat(40)}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.ivory}" style="background:${C.ivory};">
+    <tr>
+      <td align="center">
+        <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
+          <tr>
+            <td class="shell" align="left" style="padding:44px 32px 56px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="left" style="font-family:${SANS};font-size:13px;line-height:20px;font-weight:500;letter-spacing:2px;color:${C.ink};">
+                    <a href="https://www.pauselab.org" style="color:${C.ink};text-decoration:none;"><span style="color:${C.olive};font-size:16px;">&#9673;</span>&nbsp; PAUSE LAB</a>
+                  </td>
+                  <td align="right" style="${small}line-height:20px;">${headerLink}</td>
+                </tr>
+              </table>
+              ${content}
+              ${closing}
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:48px;border-top:1px solid ${C.line};">
+                <tr>
+                  <td style="padding-top:24px;${small}">
+                    <a href="https://www.pauselab.org/#book" style="color:${C.earth};text-decoration:none;"><em>PAUSE</em>, a book by Tarun Galagali &amp; Dr. Michael Platt. Coming 2028.</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding-top:12px;${small}">
+                    ${footerNote}
+                    <a href="${escapeHtml(unsubscribeUrl)}" style="color:${C.earth};text-decoration:underline;">Unsubscribe</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
 </body>
-</html>
-    `.trim()
+</html>`;
+}
+
+// Email clients can't play video, so this links to the issue page. It is a plain
+// image above a bar, not a play button laid over the image, because Outlook drops
+// background images and positioning.
+function videoCard({ href, caption, image }) {
+  const url = escapeHtml(href);
+  // &#9658; rather than &#9654;, which phones replace with a colored emoji.
+  const play = '<span style="font-family:Arial,sans-serif;">&#9658;</span>';
+  const ring = `<span style="display:inline-block;width:64px;height:64px;margin:0 0 16px;border:1px solid ${C.ivory};border-radius:50%;font-size:24px;line-height:64px;text-indent:4px;">${play}</span>`;
+  const label = `font-family:${SANS};font-size:16px;line-height:24px;font-weight:500;color:${C.ivory};text-decoration:none;`;
+  const bar = image
+    ? `<a href="${url}" style="display:block;padding:16px 20px;${label}">${play}&nbsp;&nbsp;Watch the video</a>`
+    : `<a href="${url}" style="display:block;padding:72px 20px;text-align:center;${label}">${ring}<br>Watch the video</a>`;
+  return `
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 ${caption ? '12px' : '36px'};">
+                ${image ? `<tr><td style="font-size:0;line-height:0;"><a href="${url}"><img src="${escapeHtml(image)}" alt="Watch the video" width="536" style="display:block;width:100%;max-width:100%;height:auto;border:0;"></a></td></tr>` : ''}
+                <tr><td align="${image ? 'left' : 'center'}" bgcolor="${C.olive}" style="background:${C.olive};">${bar}</td></tr>
+              </table>
+              ${caption ? `<p style="margin:0 0 36px;font-family:${SANS};font-size:14px;line-height:1.6;color:${C.earth};">${escapeHtml(caption)}</p>` : ''}`;
+}
+
+/**
+ * One newsletter issue. `title` defaults to the subject and only differs for test
+ * sends; without `issueUrl` the "Read on pauselab.org" links are left out. A video
+ * takes the cover's place, with the cover as its thumbnail unless a poster is set.
+ */
+export function newsletterEmail({
+  subject, title = subject, bodyHtml, firstName, coverImageUrl, issueUrl, sentAt, unsubscribeUrl,
+  videoUrl, videoCaption, videoPosterUrl,
+}) {
+  const hasVideo = Boolean(issueUrl && parseVideo(videoUrl));
+  const greeting = firstName ? `Hey ${firstName},` : 'Hey,';
+  const date = formatDate(sentAt);
+
+  const cover = coverImageUrl
+    ? `<img src="${escapeHtml(coverImageUrl)}" alt="" width="536" style="${BODY_STYLES.img}margin:0 0 36px;">`
+    : '';
+  const lead = hasVideo
+    ? videoCard({ href: issueUrl, caption: videoCaption, image: videoPosterUrl || coverImageUrl })
+    : cover;
+
+  const content = `
+              ${date ? `<p style="margin:52px 0 0;font-family:${SANS};font-size:13px;line-height:1.6;color:${C.earth};">${date}</p>` : ''}
+              <h1 class="title" style="margin:${date ? '10px' : '52px'} 0 32px;font-family:${SERIF};font-size:42px;line-height:1.1;font-weight:400;letter-spacing:-0.5px;color:${C.olive};">${escapeHtml(title)}</h1>
+              ${lead}
+              ${paragraph(escapeHtml(greeting))}
+              ${inlineBodyStyles(bodyHtml)}
+              <p style="${BODY_STYLES.p}margin:36px 0 0;">Warmly,<br>Tarun</p>`;
+
+  const closing = issueUrl ? `
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:40px;">
+                <tr>
+                  <td style="border:1px solid ${C.olive};border-radius:999px;">
+                    <a href="${escapeHtml(issueUrl)}" style="display:inline-block;padding:12px 24px;font-family:${SANS};font-size:15px;line-height:20px;font-weight:500;color:${C.olive};text-decoration:none;">Read on pauselab.org</a>
+                  </td>
+                </tr>
+              </table>` : '';
+
+  const text = [
+    title,
+    hasVideo && [`Watch the video: ${issueUrl}`, videoCaption].filter(Boolean).join('\n'),
+    greeting,
+    htmlToText(bodyHtml),
+    'Warmly,\nTarun',
+    issueUrl && `Read on pauselab.org: ${issueUrl}`,
+    `You subscribed at pauselab.org. Unsubscribe: ${unsubscribeUrl}`,
+  ].filter(Boolean).join('\n\n');
+
+  return {
+    subject,
+    html: layout({
+      subject,
+      preheader: excerpt(htmlToText(bodyHtml), 120),
+      headerLink: issueUrl
+        ? `<a href="${escapeHtml(issueUrl)}" style="color:${C.earth};text-decoration:underline;">Read online</a>`
+        : '',
+      content,
+      closing,
+      footerNote: 'You’re getting this because you subscribed at pauselab.org.',
+      unsubscribeUrl,
+    }),
+    text,
   };
 }
 
-export function newsletterEmail({ subject, bodyHtml }) {
+export function welcomeEmail(firstName, interests = [], unsubscribeUrl) {
+  const parts = [
+    firstName ? `Hey ${escapeHtml(firstName)},` : 'Hey there,',
+    'Thanks for joining the Pause movement.',
+    'You’re on the newsletter! Expect insights from neuroscience, stories from the leaders we train, and updates as the book gets closer.',
+  ];
+
+  const hasOrg = interests.includes('org');
+  const hasAmbassador = interests.includes('ambassador');
+  if (hasOrg && hasAmbassador) {
+    parts.push('We’d love to bring Pause to your org. What did you have in mind? Reply and let us know. We’ll also get you plugged into our ambassador community. Lots to come.');
+  } else if (hasOrg) {
+    parts.push('We’d love to bring Pause to your org. What did you have in mind? Reply and let us know. Whether it’s a workshop, a lunch-and-learn, or something else entirely, we’ll make it happen.');
+  } else if (hasAmbassador) {
+    parts.push('We’re excited you want to be a Pause Ambassador. We’re building something special with our ambassador community and we’ll be in touch soon.');
+  }
+  if (interests.includes('whatsapp')) {
+    parts.push(`Here’s the link to join our WhatsApp group: ${link('https://chat.whatsapp.com/LQLjDYQ6CgsA1adf0zTPM3', 'Join the Pause WhatsApp Group')}`);
+  }
+  parts.push('Feel free to reply to this email anytime, it comes straight to us. We’d love to hear what’s on your mind.');
+  parts.push(`Warmly,<br>Tarun &amp; Michael`);
+
+  const subject = 'Welcome to the Pause movement';
+  const body = parts.map(paragraph).join('\n              ');
+
   return {
     subject,
-    html: `
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #2a2520; line-height: 1.7; margin: 0; padding: 0; background: #faf8f5; }
-    .container { max-width: 560px; margin: 0 auto; padding: 40px 24px; }
-    .logo { font-weight: 600; font-size: 15px; letter-spacing: 0.14em; color: #141210; margin-bottom: 32px; }
-    .logo-mark { color: #b85c38; }
-    h1 { font-size: 24px; font-weight: 400; color: #141210; margin-bottom: 24px; }
-    h2 { font-size: 20px; font-weight: 600; color: #141210; margin-top: 32px; margin-bottom: 12px; }
-    p { font-size: 16px; margin-bottom: 16px; }
-    a { color: #b85c38; }
-    blockquote { border-left: 3px solid #b85c38; padding-left: 16px; margin: 24px 0; color: #6d6259; font-style: italic; }
-    .signature { margin-top: 28px; color: #2a2520; font-size: 16px; }
-    .signature a { color: #b85c38; text-decoration: none; }
-    .banner { margin-top: 40px; text-align: center; }
-    .banner img { width: 80%; border-radius: 12px; display: block; margin: 0 auto; }
-    .banner-buttons { text-align: center; margin-top: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
-    .banner-btn { display: inline-block; padding: 10px 32px; margin: 6px 12px; font-size: 14px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 500; border-radius: 100px; text-decoration: none; background: transparent; color: #a89d91; border: 1px solid #e8e3dc; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="logo"><span class="logo-mark">&#9673;</span> PAUSE</div>
-
-    ${bodyHtml}
-
-    <div class="signature">
-      <p>Warmly,</p>
-      <p>Tarun</p>
-    </div>
-
-    <div class="banner">
-      <a href="https://www.pauselab.org/#book"><img src="https://www.pauselab.org/pause-book.jpeg" alt="Pause — A book by Dr. Michael Platt and Tarun Galagali, Coming 2028 from Hachette" /></a>
-      <div class="banner-buttons">
-        <a href="https://www.pauselab.org/#book" class="banner-btn">Learn More</a>
-        <a href="https://www.pauselab.org/connect" class="banner-btn">Subscribe</a>
-        <a href="{{unsubscribe_url}}" class="banner-btn">Unsubscribe</a>
-      </div>
-    </div>
-  </div>
-</body>
-</html>
-    `.trim()
+    html: layout({
+      subject,
+      preheader: 'You’re on the Pause Lab newsletter.',
+      content: `<div style="margin-top:52px;">${body}</div>`,
+      footerNote: 'You’re getting this because you signed up at pauselab.org.',
+      unsubscribeUrl,
+    }),
+    text: `${htmlToText(body)}\n\nUnsubscribe: ${unsubscribeUrl}`,
   };
 }

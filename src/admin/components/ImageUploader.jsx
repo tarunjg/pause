@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-export default function ImageUploader({ onSelect, onClose }) {
+export default function ImageUploader({ title = 'Choose Cover Image', onSelect, onClose }) {
   const [tab, setTab] = useState('library');
   const [libraryImages, setLibraryImages] = useState([]);
   const [unsplashResults, setUnsplashResults] = useState([]);
@@ -78,7 +78,7 @@ export default function ImageUploader({ onSelect, onClose }) {
     <div style={styles.overlay} onClick={onClose}>
       <div style={styles.modal} onClick={e => e.stopPropagation()}>
         <div style={styles.header}>
-          <h3 style={styles.modalTitle}>Choose Cover Image</h3>
+          <h3 style={styles.modalTitle}>{title}</h3>
           <button onClick={onClose} style={styles.closeBtn}>Close</button>
         </div>
 

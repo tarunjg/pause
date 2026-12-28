@@ -1,6 +1,6 @@
+import { createHash } from 'crypto';
 import { supabase } from './_lib/supabase.js';
-import { resend, FROM_EMAIL } from './_lib/resend.js';
-import { newsletterEmail } from './_lib/emails.js';
+import { fetchSubscribers, sendIssue } from './_lib/deliver.js';
 
 // Protected endpoint for sending newsletters
 // Call with: POST /api/send-newsletter
@@ -27,68 +27,20 @@ export default async function handler(req, res) {
   }
 
   try {
-    const PAGE_SIZE = 500;
-    let contacts = [];
-    let from = 0;
-
-    while (true) {
-      const { data, error } = await supabase
-        .from('contacts')
-        .select('email, first_name, unsubscribe_token')
-        .eq('subscribed', true)
-        .range(from, from + PAGE_SIZE - 1);
-
-      if (error) {
-        console.error('Supabase error:', error);
-        return res.status(500).json({ message: 'Failed to fetch contacts' });
-      }
-      if (!data || data.length === 0) break;
-      contacts = contacts.concat(data);
-      if (data.length < PAGE_SIZE) break;
-      from += PAGE_SIZE;
-    }
+    const contacts = await fetchSubscribers();
 
     if (contacts.length === 0) {
       return res.status(200).json({ message: 'No subscribed contacts', sent: 0 });
     }
 
-    const siteUrl = process.env.SITE_URL || 'https://www.pauselab.org';
-    const email = newsletterEmail({ subject, bodyHtml });
-
-    const batchSize = 10;
-    const BATCH_DELAY_MS = 1000;
-    let sent = 0;
-    let failed = 0;
-
-    for (let i = 0; i < contacts.length; i += batchSize) {
-      const batch = contacts.slice(i, i + batchSize);
-
-      const sends = batch.map(async (contact) => {
-        const unsubscribeUrl = `${siteUrl}/api/unsubscribe?token=${contact.unsubscribe_token}`;
-        const html = email.html.replace('{{unsubscribe_url}}', unsubscribeUrl);
-
-        try {
-          await resend.emails.send({
-            from: FROM_EMAIL,
-            to: contact.email,
-            subject: email.subject,
-            html,
-            headers: {
-              'List-Unsubscribe': `<${unsubscribeUrl}>`,
-            },
-          });
-          sent++;
-        } catch (err) {
-          console.error(`Failed to send to ${contact.email}:`, err);
-          failed++;
-        }
-      });
-
-      await Promise.all(sends);
-
-      if (i + batchSize < contacts.length) {
-        await new Promise((r) => setTimeout(r, BATCH_DELAY_MS));
-      }
+    const key = createHash('sha256').update(`${subject}\n${bodyHtml}`).digest('hex').slice(0, 32);
+    const { sent, failed } = await sendIssue({
+      issue: { subject, bodyHtml },
+      contacts,
+      key: `newsletter-${key}`,
+    });
+    if (sent === 0) {
+      return res.status(502).json({ message: 'No emails could be sent', sent, failed });
     }
 
     await supabase.from('newsletter_sends').insert({

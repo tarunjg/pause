@@ -1,5 +1,6 @@
 import { supabase } from '../../_lib/supabase.js';
 import { isAuthenticated } from '../../_lib/auth.js';
+import { videoUpdates } from '../../_lib/video.js';
 
 export default async function handler(req, res) {
   if (!isAuthenticated(req)) {
@@ -22,7 +23,8 @@ export default async function handler(req, res) {
   }
 
   if (req.method === 'PUT') {
-    const updates = {};
+    const { updates, error: videoError } = videoUpdates(req.body);
+    if (videoError) return res.status(400).json({ message: videoError });
     const allowed = ['title', 'body_html', 'body_text', 'cover_image_url', 'slug', 'status'];
     for (const key of allowed) {
       if (req.body[key] !== undefined) {

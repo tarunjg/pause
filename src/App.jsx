@@ -3,6 +3,7 @@ import "./site.css";
 import { Footer, Header, useReveal } from "./SiteChrome";
 import InquireForm from "./InquireForm";
 import Testimonials from "./Testimonials";
+import SubscribeForm from "./newsletter/SubscribeForm";
 
 const LOGOS = [
   ["/logos/google.svg", "Google", "google"],
@@ -356,6 +357,17 @@ export default function PauseLab() {
               <blockquote className="pull">A pause can give the present more of a say.</blockquote>
               <p className="book-spread__credit">A book by Tarun Galagali &amp; Dr. Michael Platt · Basic Books (Hachette) · Coming 2028</p>
             </div>
+          </div>
+        </section>
+
+        <section className="section section--sand" id="newsletter">
+          <div className="wrap signup reveal">
+            <div>
+              <h2 className="h2">The Pause newsletter.</h2>
+              <p className="lede">Neuroscience, stories from the leaders we train, and news of the book.</p>
+              <p className="signup__archive"><a href="/newsletter">See the newsletter page</a></p>
+            </div>
+            <SubscribeForm />
           </div>
         </section>
 

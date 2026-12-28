@@ -4,6 +4,10 @@ import { supabase } from './_lib/supabase.js';
 // Call with: POST /api/import-contacts
 // Headers: Authorization: Bearer <ADMIN_SECRET>
 // Body: { contacts: [{ email, firstName, lastName, org }] }
+//
+// `subscribed` is left out of the upsert on purpose. New rows get the column default
+// (true) and existing rows keep their value, so an import never re-subscribes someone
+// who opted out, even if they unsubscribe while it runs.
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -30,19 +34,19 @@ export default async function handler(req, res) {
       last_name: c.lastName || null,
       org: c.org || null,
       interests: c.interests || ['newsletter'],
-      subscribed: true,
       source: 'import',
     }));
 
     const CHUNK_SIZE = 200;
     let imported = 0;
+    let optedOut = 0;
 
     for (let i = 0; i < rows.length; i += CHUNK_SIZE) {
       const chunk = rows.slice(i, i + CHUNK_SIZE);
       const { data, error } = await supabase
         .from('contacts')
         .upsert(chunk, { onConflict: 'email', ignoreDuplicates: false })
-        .select('email');
+        .select('email, subscribed');
 
       if (error) {
         console.error(`Import chunk error (rows ${i}-${i + chunk.length}):`, error);
@@ -53,11 +57,13 @@ export default async function handler(req, res) {
         });
       }
       imported += data.length;
+      optedOut += data.filter((row) => row.subscribed === false).length;
     }
 
     return res.status(200).json({
-      message: `Imported ${imported} contacts`,
+      message: `Imported ${imported} contacts${optedOut ? `. ${optedOut} had unsubscribed and will not be emailed` : ''}`,
       count: imported,
+      optedOut,
     });
   } catch (error) {
     console.error('Import error:', error);

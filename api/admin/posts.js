@@ -1,5 +1,6 @@
 import { supabase } from '../_lib/supabase.js';
 import { isAuthenticated } from '../_lib/auth.js';
+import { videoUpdates } from '../_lib/video.js';
 
 export default async function handler(req, res) {
   if (!isAuthenticated(req)) {
@@ -21,6 +22,8 @@ export default async function handler(req, res) {
 
   if (req.method === 'POST') {
     const { title, body_html, body_text, cover_image_url, slug } = req.body || {};
+    const video = videoUpdates(req.body);
+    if (video.error) return res.status(400).json({ message: video.error });
 
     const { data, error } = await supabase
       .from('pause_posts')
@@ -29,6 +32,7 @@ export default async function handler(req, res) {
         body_html: body_html || '',
         body_text: body_text || '',
         cover_image_url: cover_image_url || null,
+        ...video.updates,
         slug: slug || null,
         status: 'draft',
       })

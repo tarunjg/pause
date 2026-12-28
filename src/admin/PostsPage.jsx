@@ -16,7 +16,7 @@ export default function PostsPage() {
 
   const drafts = posts.filter(p => p.status === 'draft');
   const scheduled = posts.filter(p => p.status === 'scheduled');
-  const sent = posts.filter(p => p.status === 'sent');
+  const sent = posts.filter(p => p.status === 'sent' || p.status === 'sending');
 
   return (
     <div>
@@ -71,7 +71,7 @@ export default function PostsPage() {
               <div>
                 <div style={styles.postTitle}>{post.title}</div>
                 <div style={styles.postMeta}>
-                  {post.sent_at ? new Date(post.sent_at).toLocaleDateString() : ''}
+                  {post.sent_at ? new Date(post.sent_at).toLocaleDateString() : 'Sending'}
                   {' · '}{post.recipients_count} delivered
                   {post.bounced_count > 0 && ` · ${post.bounced_count} bounced`}
                   {post.open_rate != null && ` · ${Math.round(post.open_rate * 100)}% opened`}
@@ -80,7 +80,7 @@ export default function PostsPage() {
               </div>
               <div style={styles.postActions}>
                 {post.slug && (
-                  <a href={`/blog/${post.slug}`} target="_blank" rel="noopener noreferrer" style={styles.viewLink}>
+                  <a href={`/newsletter/${post.slug}`} target="_blank" rel="noopener noreferrer" style={styles.viewLink}>
                     View →
                   </a>
                 )}

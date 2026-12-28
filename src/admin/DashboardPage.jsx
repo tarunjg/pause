@@ -47,7 +47,7 @@ export default function DashboardPage() {
               </div>
               {post.slug && (
                 <a
-                  href={`/blog/${post.slug}`}
+                  href={`/newsletter/${post.slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   style={styles.viewLink}

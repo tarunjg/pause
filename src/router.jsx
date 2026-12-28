@@ -8,11 +8,13 @@ import PostsPage from './admin/PostsPage';
 import ContactsPage from './admin/ContactsPage';
 import ImagesPage from './admin/ImagesPage';
 import BlogIndexPage from './blog/BlogIndexPage';
+import NewsletterPage from './newsletter/NewsletterPage';
 
 const router = createBrowserRouter([
   { path: '/', element: <App /> },
   { path: '/connect', element: <ConnectPage /> },
   { path: '/blog', element: <BlogIndexPage /> },
+  { path: '/newsletter', element: <NewsletterPage /> },
   {
     path: '/admin',
     element: <AdminLayout />,
