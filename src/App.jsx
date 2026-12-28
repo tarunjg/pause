@@ -34,10 +34,7 @@ const WORKSHOPS = [
     includes: "Regulate yourself first. The foundation.",
     from: "Reactive under pressure",
     to: "Steady and clear-headed",
-    copy: [
-      "This is the foundation. Under pressure the brain’s threat response fires first, narrowing attention and shortening patience. Leaders learn to stay steady and clear-headed.",
-      "A slow exhale brings the body out of alarm. Naming the feeling quiets the threat response. Answering the inner critic as a wise friend would restores judgment. Practice uses the moments your leaders actually face.",
-    ],
+    copy: "Under pressure the threat response fires first, narrowing attention. A slow exhale, naming the feeling, and answering the inner critic as a wise friend would restore judgment, practiced on the moments leaders actually face.",
     cite: "Balban et al., Cell Reports Medicine, 2023; Lieberman et al., Psychological Science, 2007; Breines & Chen, 2012.",
     Spot: SpotNervous,
   },
@@ -48,10 +45,7 @@ const WORKSHOPS = [
     includes: "Builds on Lead yourself.",
     from: "Tense or guarded conversations",
     to: "Listening, adapting, and feedback people can use",
-    copy: [
-      "Leaders keep regulating their own nervous system, then listen, adapt, and give feedback. Guarded conversations become ones where people feel heard.",
-      "In conversation, physiology falls into step, so a calm listener steadies the other person. They play back what they heard, check the story the brain wrote, and make appreciation specific. The talks are the ones your teams are actually having.",
-    ],
+    copy: "Leaders keep regulating themselves, then listen, adapt, and give feedback. Physiology falls into step in conversation, so a calm listener steadies the other person. They play back what they heard, check the story, and make appreciation specific.",
     cite: "Sharika, Thaikkandi, Nivedita & Platt, PNAS, 2024; Baumeister, Bratslavsky, Finkenauer & Vohs, 2001.",
     Spot: SpotConflict,
   },
@@ -63,10 +57,7 @@ const WORKSHOPS = [
     includes: "Builds on Lead yourself and Lead others.",
     from: "Unsteady amid uncertainty and ambiguity",
     to: "Steady and clear when the ground keeps moving",
-    copy: [
-      "Uncertainty hijacks attention and pulls leaders off course. They learn to stay grounded enough to choose when the ground keeps moving.",
-      "Allowing a hard feeling lowers the body’s stress response. They separate what happened from the story they add, sort what they can influence, and ask what is working. Scenarios follow the changes your organization is living through.",
-    ],
+    copy: "Uncertainty hijacks attention. Allowing a hard feeling lowers the body’s stress response, so leaders separate what happened from the story they add, sort what they can influence, and ask what is working.",
     cite: "Lindsay, Young, Smyth, Brown & Creswell, 2018; Lenow, Constantino, Daw & Phelps, 2017; Nolen-Hoeksema, Wisco & Lyubomirsky, 2008.",
     Spot: SpotReorg,
   },
@@ -147,19 +138,9 @@ export default function PauseLab() {
         <section className="section section--sand" id="workshops">
           <div className="wrap reveal">
             <p className="label">Workshops</p>
-            <h2 className="h2">Lead yourself. Lead others. Lead through change.</h2>
-            <p className="lede">Neuroscience powers the curriculum. Under pressure the threat response fires first; leaders learn to pause, regulate, and choose. Virtual or in person.</p>
-            <p className="workshop-custom">The differentiator is customization of the content itself: your company’s real challenges, decisions, and culture.</p>
-            <aside className="workshop-when" aria-labelledby="workshop-when-label">
-              <p className="label" id="workshop-when-label">When teams bring us in</p>
-              <p className="workshop-when__line">Most useful in moments of transition.</p>
-              <ul className="workshop-when__list">
-                <li>Reorgs &amp; AI shifts</li>
-                <li>Post-M&amp;A integration</li>
-                <li>Scaling the manager bench</li>
-                <li>Strategy pivots</li>
-              </ul>
-            </aside>
+            <h2 className="h2">What we do</h2>
+            <p className="lede workshops-intro">Our brains are wired for fear, and in organizations the only constant is change. Reorgs, AI-driven restructuring, M&amp;A integrations, rapid scaling, and strategy pivots put leaders in a sympathetic nervous system state, narrowing judgment and keeping them from acting in their own or their team’s best interest. There is an alternative path: pause within, between, and across organizations to cultivate sounder judgment and long-term resilience.</p>
+            <p className="workshop-custom">Every engagement is built around your company’s real challenges, decisions, and culture — virtual or in person.</p>
             <PyramidModel />
             <div className="workshops">
               {WORKSHOPS.map((item) => (
@@ -177,7 +158,7 @@ export default function PauseLab() {
                       <span className="workshop__arrow" aria-hidden="true">→</span>
                       <span><span className="workshop__shift-k">To</span> {item.to}</span>
                     </p>
-                    {item.copy.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                    <p>{item.copy}</p>
                     <p className="workshop__cite">{item.cite}</p>
                   </div>
                 </article>
