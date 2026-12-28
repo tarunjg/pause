@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Pause Lab — Neuroscience of leadership workshops</title>
-    <meta name="description" content="Pause Lab trains leaders with workshops grounded in the neuroscience of leadership. One-hour, three-hour, and six-hour programs for leading yourself, leading others, and accepting change." />
+    <meta name="description" content="Pause Lab trains leaders with customized workshops grounded in the neuroscience of leadership. One-hour, three-hour, and six-hour programs for leading yourself, leading others, and leading through change." />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#f6f4ee" />
     <link rel="canonical" href="https://www.pauselab.org/" />
@@ -19,14 +19,14 @@
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://www.pauselab.org/" />
     <meta property="og:title" content="Pause Lab — Neuroscience of leadership workshops" />
-    <meta property="og:description" content="Pause Lab trains leaders with workshops grounded in the neuroscience of leadership. One-hour, three-hour, and six-hour programs for leading yourself, leading others, and accepting change." />
+    <meta property="og:description" content="Pause Lab trains leaders with customized workshops grounded in the neuroscience of leadership. One-hour, three-hour, and six-hour programs for leading yourself, leading others, and leading through change." />
     <meta property="og:image" content="https://www.pauselab.org/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Pause Lab — Better leaders start with a pause." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Pause Lab — Neuroscience of leadership workshops" />
-    <meta name="twitter:description" content="Pause Lab trains leaders with workshops grounded in the neuroscience of leadership. One-hour, three-hour, and six-hour programs for leading yourself, leading others, and accepting change." />
+    <meta name="twitter:description" content="Pause Lab trains leaders with customized workshops grounded in the neuroscience of leadership. One-hour, three-hour, and six-hour programs for leading yourself, leading others, and leading through change." />
     <meta name="twitter:image" content="https://www.pauselab.org/og-image.png" />
     <meta name="twitter:image:alt" content="Pause Lab — Better leaders start with a pause." />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
@@ -66,34 +66,39 @@
             "@type": ["Course", "Service"],
             "@id": "https://www.pauselab.org/#lead-yourself",
             "name": "Lead yourself",
-            "description": "A 1-hour Pause Lab leadership workshop. Leaders practice box breathing, the cyclic sigh, naming emotions, and the inner coach.",
+            "description": "A customized 1-hour Pause Lab workshop with custom role-playing and content. Leaders move from reacting under pressure to staying steady and clear-headed by regulating their own nervous system with neuroscience-based tools.",
             "provider": { "@id": "https://www.pauselab.org/#organization" },
             "timeRequired": "PT1H",
             "educationalLevel": "Professional",
-            "teaches": "Self-awareness, emotional regulation, and a reset leaders can use before the next meeting.",
-            "url": "https://www.pauselab.org/#workshops"
+            "teaches": "How leaders move from reacting under pressure to staying steady and clear-headed.",
+            "url": "https://www.pauselab.org/#lead-yourself"
           },
           {
             "@type": ["Course", "Service"],
             "@id": "https://www.pauselab.org/#lead-others",
             "name": "Lead others",
-            "description": "A 3-hour Pause Lab leadership workshop. Includes Lead yourself, plus listening, specific appreciation, checking the story, and peer coaching.",
+            "description": "A customized 3-hour Pause Lab workshop with custom role-playing and content. Leaders keep regulating their own nervous system, then move from tense or guarded conversations to listening, adapting, and giving feedback people can use. Includes Lead yourself.",
             "provider": { "@id": "https://www.pauselab.org/#organization" },
             "timeRequired": "PT3H",
             "educationalLevel": "Professional",
-            "teaches": "Interpersonal skill for leading others, practiced in conversation.",
-            "url": "https://www.pauselab.org/#workshops"
+            "teaches": "How leaders move from tense or guarded conversations to listening, adapting, and giving feedback people can use.",
+            "coursePrerequisites": { "@id": "https://www.pauselab.org/#lead-yourself" },
+            "url": "https://www.pauselab.org/#lead-others"
           },
           {
             "@type": ["Course", "Service"],
-            "@id": "https://www.pauselab.org/#accept",
-            "name": "Accept",
-            "description": "A 6-hour Pause Lab leadership workshop. Includes Lead others, plus the second arrow, the circle of influence, a reality audit, and a 30-day practice plan.",
+            "@id": "https://www.pauselab.org/#lead-through-change",
+            "name": "Lead through change",
+            "description": "A customized 6-hour Pause Lab workshop with custom role-playing and content. Leaders move from feeling unsteady amid uncertainty and ambiguity to staying steady and clear when the ground keeps moving. Includes Lead yourself and Lead others.",
             "provider": { "@id": "https://www.pauselab.org/#organization" },
             "timeRequired": "PT6H",
             "educationalLevel": "Professional",
-            "teaches": "How leaders meet what is, then choose, and steady a team through change.",
-            "url": "https://www.pauselab.org/#workshops"
+            "teaches": "How leaders move from feeling unsteady amid uncertainty and ambiguity to staying steady and clear when the ground keeps moving.",
+            "coursePrerequisites": [
+              { "@id": "https://www.pauselab.org/#lead-yourself" },
+              { "@id": "https://www.pauselab.org/#lead-others" }
+            ],
+            "url": "https://www.pauselab.org/#lead-through-change"
           },
           {
             "@type": "Person",
@@ -102,6 +107,7 @@
             "jobTitle": "CEO",
             "image": "https://www.pauselab.org/art/tarun-portrait.jpg",
             "worksFor": { "@id": "https://www.pauselab.org/#organization" },
+            "description": "Tarun is an exited founder and commercial product leader who helped scale Google Workspace from zero to 5 million paying businesses and built Talkspace’s B2B enterprise engine through its 2021 IPO. He founded Mandala, bootstrapped it to $900K in revenue, and sold its AI product to Lattice in 2026. A Forbes contributor, he is co-authoring PAUSE (Basic Books, 2028) with Dr. Michael Platt.",
             "url": "https://www.pauselab.org/#who"
           },
           {
@@ -111,6 +117,7 @@
             "jobTitle": "Chief Science Officer",
             "image": "https://www.pauselab.org/art/michael-portrait.jpg",
             "worksFor": { "@id": "https://www.pauselab.org/#organization" },
+            "description": "Michael is Director of the Wharton Neuroscience Initiative and James S. Riepe University Professor at Penn, holding appointments across Wharton, Medicine, and Psychology. Author of The Leader’s Brain and over 300 articles, he pioneered neuroeconomics and advises global companies, NASA, and NFL and NBA teams on decision-making under pressure. He and Tarun are co-authoring PAUSE (Basic Books, 2028).",
             "url": "https://www.pauselab.org/#who"
           },
           {
@@ -121,6 +128,7 @@
             "jobTitle": "Chief Strategy Officer",
             "image": "https://www.pauselab.org/art/angeli-portrait.jpg",
             "worksFor": { "@id": "https://www.pauselab.org/#organization" },
+            "description": "Angeli is Executive Director of the Berkeley Center for Law and Business at UC Berkeley Law, where she leads work on corporate strategy, governance, and AI. A practicing attorney formerly at Paul, Weiss and Jones Day, she previously advised the White House Office of Management and Budget, HHS, and the UN Global Compact. She leads strategy and institutional partnerships at Pause Lab.",
             "url": "https://www.pauselab.org/#who"
           },
           {
@@ -135,7 +143,7 @@
               { "@type": "CollegeOrUniversity", "name": "Harvard University" },
               { "@type": "CollegeOrUniversity", "name": "The University of Texas at Austin" }
             ],
-            "description": "Dr. Brendan Chan is Head of Curriculum at Pause Lab. He earned his Doctorate in Education Leadership from Harvard after nearly a decade at Google, where he served as Strategy Lead for global computer science education including CS First.",
+            "description": "Brendan earned his Doctorate in Education Leadership from Harvard after nearly a decade on business and education teams at Google, where he served as Strategy Lead for global computer science education including CS First, reaching over 4 million students and 70,000 teachers worldwide. He began his career as a high school math teacher and leads curriculum design for Pause Lab’s leadership programs.",
             "url": "https://www.pauselab.org/#who"
           },
           {
