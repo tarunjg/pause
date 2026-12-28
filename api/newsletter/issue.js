@@ -123,7 +123,10 @@ export default async function handler(req, res) {
     image,
     datePublished: post.sent_at || undefined,
     author: { '@type': 'Person', name: 'Tarun Galagali' },
-    publisher: { '@type': 'Organization', name: 'Pause Lab', url: SITE_URL },
+    publisher: {
+      '@type': 'Organization', name: 'Pause Lab', url: SITE_URL,
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/brand/pause-lab-horizontal-light.png` },
+    },
   })}</script>`;
 
   const byline = ['Tarun Galagali', formatDate(post.sent_at)].filter(Boolean).join(' · ');

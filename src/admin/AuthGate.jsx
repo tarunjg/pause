@@ -44,7 +44,7 @@ export default function AuthGate({ children }) {
     return (
       <div style={styles.center}>
         <form onSubmit={handleSubmit} style={styles.form}>
-          <div style={styles.logo}><span style={styles.logoMark}>&#9673;</span> PAUSE</div>
+          <img src="/brand/pause-lab-stacked-dark-480.png" alt="Pause Lab" width="480" height="497" style={styles.logo} />
           <p style={styles.text}>Admin access</p>
           <input
             type="password"
@@ -77,11 +77,7 @@ const styles = {
     display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16,
     maxWidth: 320, width: '100%',
   },
-  logo: {
-    fontWeight: 600, fontSize: 15, letterSpacing: '0.14em', color: '#fff',
-    marginBottom: 8,
-  },
-  logoMark: { color: '#b85c38' },
+  logo: { display: 'block', width: 180, height: 'auto', marginBottom: 8 },
   text: { color: '#a89d91', fontSize: 14, margin: 0 },
   input: {
     width: '100%', padding: '12px 16px', fontSize: 16, border: '1px solid #2a2520',
