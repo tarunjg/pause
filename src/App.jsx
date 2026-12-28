@@ -323,7 +323,7 @@ export default function PauseLab() {
                 </div>
                 <h2 className="h2">Tarun Galagali</h2>
                 <p className="cred__role">Founder, entrepreneur and product leader</p>
-                <p>Tarun is a founder, entrepreneur and product leader who spent years powering through before learning to pause. He and Dr. Michael Platt are writing <em>PAUSE</em> together, forthcoming from Basic Books (Hachette) in 2027.</p>
+                <p>Tarun is a founder, entrepreneur and product leader who spent years powering through before learning to pause. He and Dr. Michael Platt are writing <em>PAUSE</em> together, forthcoming from Basic Books (Hachette). Coming 2028.</p>
               </article>
               <article className="founder">
                 <div className="founder__frame">
@@ -348,13 +348,13 @@ export default function PauseLab() {
         <section className="book-spread" id="book">
           <p className="book-spread__ghost" aria-hidden="true">PAUSE</p>
           <div className="wrap book-spread__layout reveal">
-            <img className="book-spread__cover" src="/art/pause-announcement.jpg" alt="PAUSE, the book Tarun Galagali and Dr. Michael Platt are writing. Basic Books and Hachette, 2027." />
+            <img className="book-spread__cover" src="/art/pause-announcement.jpg" alt="PAUSE, the book Tarun Galagali and Dr. Michael Platt are writing. Founder and CEO of Pause Lab, Tarun Galagali. Basic Books and Hachette. Coming 2028." />
             <div>
               <p className="label">We’re writing a book</p>
-              <h2 className="h2">Coming 2027.</h2>
+              <h2 className="h2">Coming 2028.</h2>
               <div className="book-spread__rule" />
               <blockquote className="pull">A pause can give the present more of a say.</blockquote>
-              <p className="book-spread__credit">A book by Tarun Galagali &amp; Dr. Michael Platt · Basic Books (Hachette) · 2027</p>
+              <p className="book-spread__credit">A book by Tarun Galagali &amp; Dr. Michael Platt · Basic Books (Hachette) · Coming 2028</p>
             </div>
           </div>
         </section>

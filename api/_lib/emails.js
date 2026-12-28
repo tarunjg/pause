@@ -70,7 +70,7 @@ export function welcomeEmail(firstName, interests = []) {
     </div>
 
     <div class="banner">
-      <a href="https://www.pauselab.org/#book"><img src="https://www.pauselab.org/pause-book.jpeg" alt="Pause — A book by Dr. Michael Platt and Tarun Galagali, coming 2027 from Hachette" /></a>
+      <a href="https://www.pauselab.org/#book"><img src="https://www.pauselab.org/pause-book.jpeg" alt="Pause — A book by Dr. Michael Platt and Tarun Galagali, Coming 2028 from Hachette" /></a>
       <div class="banner-buttons">
         <a href="https://www.pauselab.org/#book" class="banner-btn">Learn More</a>
         <a href="{{unsubscribe_url}}" class="banner-btn">Unsubscribe</a>
@@ -122,7 +122,7 @@ export function newsletterEmail({ subject, bodyHtml }) {
     </div>
 
     <div class="banner">
-      <a href="https://www.pauselab.org/#book"><img src="https://www.pauselab.org/pause-book.jpeg" alt="Pause — A book by Dr. Michael Platt and Tarun Galagali, coming 2027 from Hachette" /></a>
+      <a href="https://www.pauselab.org/#book"><img src="https://www.pauselab.org/pause-book.jpeg" alt="Pause — A book by Dr. Michael Platt and Tarun Galagali, Coming 2028 from Hachette" /></a>
       <div class="banner-buttons">
         <a href="https://www.pauselab.org/#book" class="banner-btn">Learn More</a>
         <a href="https://www.pauselab.org/connect" class="banner-btn">Subscribe</a>
