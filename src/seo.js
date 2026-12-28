@@ -1,0 +1,66 @@
+import { OG_IMAGE, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, canonicalUrl, pageForPath } from "./seo-data";
+
+function upsertMeta(selector, attributes) {
+  let node = document.head.querySelector(selector);
+  if (!node) {
+    node = document.createElement("meta");
+    document.head.appendChild(node);
+  }
+  Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
+}
+
+function upsertLink(rel, href) {
+  let node = document.head.querySelector(`link[rel="${rel}"]`);
+  if (!node) {
+    node = document.createElement("link");
+    node.setAttribute("rel", rel);
+    document.head.appendChild(node);
+  }
+  node.setAttribute("href", href);
+}
+
+function upsertJsonLd(data) {
+  const id = "pause-jsonld";
+  let node = document.getElementById(id);
+  if (!data) {
+    node?.remove();
+    return;
+  }
+  if (!node) {
+    node = document.createElement("script");
+    node.type = "application/ld+json";
+    node.id = id;
+    document.head.appendChild(node);
+  }
+  node.textContent = JSON.stringify(data);
+}
+
+export function applyPageSeo(pathname) {
+  const page = pageForPath(pathname);
+  const url = canonicalUrl(page.path.startsWith("/admin") ? pathname : page.path);
+  const robots = page.robots || "index, follow";
+
+  document.title = page.title;
+  upsertMeta('meta[name="description"]', { name: "description", content: page.description });
+  upsertMeta('meta[name="robots"]', { name: "robots", content: robots });
+  upsertLink("canonical", url);
+
+  upsertMeta('meta[property="og:type"]', { property: "og:type", content: "website" });
+  upsertMeta('meta[property="og:site_name"]', { property: "og:site_name", content: "Pause Lab" });
+  upsertMeta('meta[property="og:locale"]', { property: "og:locale", content: "en_US" });
+  upsertMeta('meta[property="og:url"]', { property: "og:url", content: url });
+  upsertMeta('meta[property="og:title"]', { property: "og:title", content: page.title });
+  upsertMeta('meta[property="og:description"]', { property: "og:description", content: page.description });
+  upsertMeta('meta[property="og:image"]', { property: "og:image", content: OG_IMAGE });
+  upsertMeta('meta[property="og:image:width"]', { property: "og:image:width", content: String(OG_IMAGE_WIDTH) });
+  upsertMeta('meta[property="og:image:height"]', { property: "og:image:height", content: String(OG_IMAGE_HEIGHT) });
+  upsertMeta('meta[property="og:image:alt"]', { property: "og:image:alt", content: "Pause Lab — Better leaders start with a pause." });
+
+  upsertMeta('meta[name="twitter:card"]', { name: "twitter:card", content: "summary_large_image" });
+  upsertMeta('meta[name="twitter:title"]', { name: "twitter:title", content: page.title });
+  upsertMeta('meta[name="twitter:description"]', { name: "twitter:description", content: page.description });
+  upsertMeta('meta[name="twitter:image"]', { name: "twitter:image", content: OG_IMAGE });
+  upsertMeta('meta[name="twitter:image:alt"]', { name: "twitter:image:alt", content: "Pause Lab — Better leaders start with a pause." });
+
+  upsertJsonLd(page.jsonLd);
+}

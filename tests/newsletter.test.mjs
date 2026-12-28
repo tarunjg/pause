@@ -6,10 +6,10 @@ import { SAMPLE_BODY, SAMPLE_ISSUES, SAMPLE_VIDEO_ISSUE } from './support/sample
 
 const fakes = await startFakes();
 const load = async (path) => (await import(`../api/${path}.js`)).default;
-const [posts, rss, subscribe, issue, unsubscribe, connect, send, testSend, cron, legacySend, importContacts, adminPosts, adminPost] = await Promise.all([
+const [posts, rss, subscribe, issue, unsubscribe, connect, send, testSend, cron, legacySend, importContacts, adminPosts, adminPost, sitemap] = await Promise.all([
   'blog/posts', 'blog/rss', 'newsletter/subscribe', 'newsletter/issue', 'unsubscribe', 'connect',
   'admin/posts/[id]/send', 'admin/posts/[id]/test-send', 'cron/send-scheduled', 'send-newsletter',
-  'import-contacts', 'admin/posts', 'admin/posts/[id]',
+  'import-contacts', 'admin/posts', 'admin/posts/[id]', 'sitemap',
 ].map(load));
 const { publishPost, sendIssue } = await import('../api/_lib/deliver.js');
 const { newsletterEmail, welcomeEmail, inlineBodyStyles } = await import('../api/_lib/emails.js');
@@ -181,9 +181,40 @@ test('issue page: renders a shareable article with a subscribe form', async () =
   assert.match(body, /<h1>Calm &lt;\/script&gt;&lt;b&gt;&amp;<\/h1>/);
   assert.match(body, /<link rel="canonical" href="https:\/\/www\.pauselab\.org\/newsletter\/the-breath-before-the-meeting">/);
   assert.match(body, /property="og:title"/);
+  assert.match(body, /name="twitter:title"/);
+  assert.match(body, /name="twitter:image"/);
   assert.match(body, /id="subscribe"/);
   const [, jsonLd] = /ld\+json">(.*?)<\/script>/s.exec(body);
   assert.equal(JSON.parse(jsonLd).headline, 'Calm </script><b>&');
+});
+
+test('sitemap: lists public routes and published issues', async () => {
+  fakes.add('pause_posts', SAMPLE_ISSUES[0]);
+  draft({ slug: 'secret-draft' });
+  const { status, headers, body } = await call(sitemap);
+  assert.equal(status, 200);
+  assert.match(headers['content-type'], /xml/);
+  assert.match(body, /<loc>https:\/\/www\.pauselab\.org\/<\/loc>/);
+  assert.match(body, /<loc>https:\/\/www\.pauselab\.org\/connect<\/loc>/);
+  assert.match(body, /<loc>https:\/\/www\.pauselab\.org\/newsletter<\/loc>/);
+  assert.match(body, /<loc>https:\/\/www\.pauselab\.org\/blog<\/loc>/);
+  assert.match(body, /<loc>https:\/\/www\.pauselab\.org\/newsletter\/the-breath-before-the-meeting<\/loc>/);
+  assert.doesNotMatch(body, /secret-draft|\/admin/);
+});
+
+test('sitemap: still lists public routes when issues cannot load', async () => {
+  fakes.failTables.add('pause_posts');
+  const { status, headers, body } = await call(sitemap);
+  assert.equal(status, 200);
+  assert.equal(headers['cache-control'], 'no-store');
+  assert.match(body, /<loc>https:\/\/www\.pauselab\.org\/<\/loc>/);
+  assert.equal(logged.length, 1);
+});
+
+test('robots.txt disallows admin and points at the sitemap', async () => {
+  const robots = await readFile(new URL('../public/robots.txt', import.meta.url), 'utf8');
+  assert.match(robots, /Disallow: \/admin/);
+  assert.match(robots, /Sitemap: https:\/\/www\.pauselab\.org\/sitemap\.xml/);
 });
 
 test('issue page: 404 for drafts and unknown slugs, 503 when the database fails', async () => {

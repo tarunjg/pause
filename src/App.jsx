@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import "./site.css";
 import { Footer, Header, useReveal } from "./SiteChrome";
 import InquireForm from "./InquireForm";
@@ -25,13 +25,12 @@ const LOGOS = [
   ["/logos/flatiron.svg", "Flatiron Health", "flatiron"],
 ];
 
-const LEVELS = [
+const WORKSHOPS = [
   {
     id: "self",
-    beam: "Breathe · Metta",
     name: "Lead yourself",
+    time: "1-hour workshop",
     promise: "Steady the one you can control.",
-    art: "/art/ink/lead-yourself.jpg",
     tools: [
       ["Box breathing", "4 seconds in, hold, out, hold."],
       ["Cyclic sigh", "Two quick inhales, one long exhale."],
@@ -43,13 +42,15 @@ const LEVELS = [
       ["Naming an emotion quiets the brain’s threat alarm.", "Lieberman et al., Psychological Science, 2007."],
       ["Self-kindness doesn’t make you soft; it makes you try again.", "Breines & Chen, Personality and Social Psychology Bulletin, 2012."],
     ],
+    walk: "Two breathing resets, a way to name emotions, the inner coach, and a “When I pause” commitment.",
+    outcome: "A shared language for stress, and a reset leaders can use before the next meeting. Balban et al., 2023; Lieberman et al., 2007.",
   },
   {
     id: "others",
-    beam: "Engage",
     name: "Lead others",
+    time: "3-hour workshop",
     promise: "Let them borrow your calm.",
-    art: "/art/ink/lead-others.jpg",
+    includes: "The 1-hour workshop, and the practice of leading others.",
     tools: [
       ["Listen, play it back, ask", "Reflect what you heard before you respond."],
       ["Affirm more than you correct", "Make appreciation specific, credible and frequent."],
@@ -60,13 +61,15 @@ const LEVELS = [
       ["When people’s heartbeats fall into step in conversation, the group thinks better.", "Sharika, Thaikkandi, Nivedita & Platt, PNAS, 2024."],
       ["We feel criticism more than praise.", "Baumeister, Bratslavsky, Finkenauer & Vohs, Review of General Psychology, 2001."],
     ],
+    walk: "Everything in the hour, plus listen, play it back, ask, and a hard conversation practiced in pairs.",
+    outcome: "Better conversations, practiced, not just discussed. Sharika et al., PNAS, 2024; Baumeister et al., 2001.",
   },
   {
-    id: "change",
-    beam: "Accept",
-    name: "Lead through change",
+    id: "accept",
+    name: "Accept",
+    time: "6-hour workshop",
     promise: "Meet what is, then choose.",
-    art: "/art/ink/lead-change.jpg",
+    includes: "The 3-hour workshop, and the practice of leading through change.",
     tools: [
       ["Second arrow", "Separate what happened from the story you add."],
       ["Circle of influence", "Sort what you can change from what you can’t."],
@@ -78,106 +81,10 @@ const LEVELS = [
       ["Under stress, people stay with a failing option for far too long.", "Lenow, Constantino, Daw & Phelps, Journal of Neuroscience, 2017."],
       ["Replaying a bad outcome doesn’t help; it makes solving the problem harder.", "Nolen-Hoeksema, Wisco & Lyubomirsky, Perspectives on Psychological Science, 2008."],
     ],
-  },
-];
-
-const WORKSHOPS = [
-  {
-    time: "1 hour",
-    name: "Managing Ourselves",
-    includes: "Lead yourself.",
-    walk: "Two breathing resets, a way to name emotions, the inner coach, and a “When I pause” commitment.",
-    outcome: "A shared language for stress, and a reset leaders can use before the next meeting. Balban et al., 2023; Lieberman et al., 2007.",
-  },
-  {
-    time: "3 hours",
-    name: "Managing Ourselves & Others",
-    includes: "The hour, and Lead others.",
-    walk: "Everything above, plus listen, play it back, ask, and a hard conversation practiced in pairs.",
-    outcome: "Better conversations, practiced, not just discussed. Sharika et al., PNAS, 2024; Baumeister et al., 2001.",
-  },
-  {
-    time: "Full day",
-    name: "Managing Ourselves, Others & the World Around Us",
-    includes: "The half day, and Lead through change.",
-    walk: "Everything above, plus the second arrow, the circle of influence, a reality audit, and a 30-day practice plan.",
+    walk: "Everything in the three hours, plus the second arrow, the circle of influence, a reality audit, and a 30-day practice plan.",
     outcome: "Leaders who can steady themselves, their people and their team through change. Lindsay et al., 2018; Lenow et al., 2017.",
   },
 ];
-
-function canHover() {
-  return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-}
-
-function Level({ level }) {
-  const [pinned, setPinned] = useState(false);
-  const [hot, setHot] = useState(false);
-  const open = pinned || hot;
-  const ref = useRef(null);
-  const fromPointer = useRef(false);
-  const panelId = `level-${level.id}`;
-  return (
-    <article
-      ref={ref}
-      className={open ? "level is-open" : "level"}
-      onPointerEnter={(event) => { if (event.pointerType === "mouse") setHot(true); }}
-      onPointerLeave={(event) => {
-        if (event.pointerType !== "mouse") return;
-        const current = document.activeElement;
-        if (current?.matches(":focus-visible") && ref.current?.contains(current)) return;
-        setHot(false);
-      }}
-    >
-      <h3>
-        <button
-          type="button"
-          className="level__btn"
-          aria-expanded={open}
-          aria-controls={panelId}
-          onPointerDown={() => { fromPointer.current = true; }}
-          onFocus={(event) => {
-            if (fromPointer.current) { fromPointer.current = false; return; }
-            if (event.currentTarget.matches(":focus-visible")) setHot(true);
-          }}
-          onBlur={() => setHot(false)}
-          onClick={() => { if (!canHover()) setPinned((value) => !value); }}
-        >
-          <span className="level__mark">
-            <img src={level.art} alt="" width="760" height="760" loading="lazy" decoding="async" />
-          </span>
-          <span className="level__text">
-            <span className="beam-letters">{level.beam}</span>
-            <span className="level__name">{level.name}</span>
-            <span className="level__promise">{level.promise}</span>
-          </span>
-          <span className="level__plus" aria-hidden="true">{open ? "–" : "+"}</span>
-        </button>
-      </h3>
-      <div className="level__panel" id={panelId} role="region" aria-label={level.name} aria-hidden={!open}>
-        <div>
-          <div className="level__copy">
-            <div>
-              <span className="kicker">Tools</span>
-              <ul className="tools">
-                {level.tools.map(([name, line]) => (
-                  <li key={name}><strong>{name}.</strong> {line}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <span className="kicker">Research</span>
-              <div className="research">
-                {level.research.map(([claim, cite]) => (
-                  <p key={cite}>{claim} <cite>{cite}</cite></p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-  );
-}
 
 function Logos() {
   return (
@@ -186,10 +93,10 @@ function Logos() {
       <div className="marquee__viewport">
         <div className="marquee__track">
           <div className="marquee__group">
-            {LOGOS.map(([src, alt, name]) => <img key={name} src={src} alt={alt} data-logo={name} />)}
+            {LOGOS.map(([src, alt, name]) => <img key={name} src={src} alt={alt} data-logo={name} loading="lazy" decoding="async" />)}
           </div>
           <div className="marquee__group" aria-hidden="true">
-            {LOGOS.map(([src, , name]) => <img key={`${name}-2`} src={src} alt="" data-logo={name} />)}
+            {LOGOS.map(([src, , name]) => <img key={`${name}-2`} src={src} alt="" data-logo={name} loading="lazy" decoding="async" />)}
           </div>
         </div>
       </div>
@@ -200,7 +107,6 @@ function Logos() {
 export default function PauseLab() {
   useReveal();
   useEffect(() => {
-    document.title = "Pause Lab — Better leaders start with a pause";
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduce) document.querySelector(".hero")?.classList.add("is-live");
   }, []);
@@ -218,10 +124,10 @@ export default function PauseLab() {
               <p className="lede">Pause Lab brings neuroscience to leadership, helping leaders build the calm, judgment and presence that great teams follow.</p>
               <div className="btn-row">
                 <a className="btn btn--fill" href="#inquire">Inquire</a>
-                <a className="btn btn--line" href="#work">See the work</a>
+                <a className="btn btn--line" href="#workshops">See the work</a>
               </div>
             </div>
-            <img className="hero__art" src="/art/pause-figures.png" alt="Ink drawings of Dr. Michael Platt and Tarun Galagali" />
+            <img className="hero__art" src="/art/pause-figures.png" alt="Ink drawings of Dr. Michael Platt and Tarun Galagali" width="620" height="360" fetchPriority="high" decoding="async" />
           </div>
         </section>
 
@@ -252,41 +158,50 @@ export default function PauseLab() {
           </div>
         </section>
 
-        <section className="section" id="work">
-          <div className="wrap reveal">
-            <p className="label">What we do</p>
-            <h2 className="h2">Each one starts with you.</h2>
-            <p className="lede">From you, to your team, to the institution.</p>
-            <div className="levels">
-              {LEVELS.map((level) => <Level key={level.id} level={level} />)}
-            </div>
-          </div>
-        </section>
-
         <section className="section section--sand" id="workshops">
           <div className="wrap reveal">
             <p className="label">Workshops</p>
-            <h2 className="h2">One hour. Three hours. A full day.</h2>
+            <h2 className="h2">One hour. Three hours. Six hours.</h2>
             <p className="lede">Each length includes the one before it. Virtual or in person.</p>
             <div className="workshops">
               {WORKSHOPS.map((item) => (
-                <article key={item.time} className="workshop">
-                  <h3>{item.time}</h3>
-                  <p className="span">{item.name}</p>
-                  <dl>
-                    <div>
-                      <dt>Includes</dt>
-                      <dd>{item.includes}</dd>
+                <article key={item.id} className="workshop" id={item.id === "self" ? "lead-yourself" : item.id === "others" ? "lead-others" : "accept"}>
+                  <div className="workshop__head">
+                    <h3>{item.name}</h3>
+                    <p className="span">{item.time}</p>
+                    <p className="workshop__promise">{item.promise}</p>
+                  </div>
+                  <div className="workshop__body">
+                    {item.includes ? <p className="workshop__includes">{item.includes}</p> : null}
+                    <div className="workshop__cols">
+                      <div>
+                        <span className="kicker">Tools</span>
+                        <ul className="tools">
+                          {item.tools.map(([name, line]) => (
+                            <li key={name}><strong>{name}.</strong> {line}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <span className="kicker">Research</span>
+                        <div className="research">
+                          {item.research.map(([claim, cite]) => (
+                            <p key={cite}>{claim} <cite>{cite}</cite></p>
+                          ))}
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                      <dt>Walk away with</dt>
-                      <dd>{item.walk}</dd>
-                    </div>
-                    <div>
-                      <dt>Outcome</dt>
-                      <dd>{item.outcome}</dd>
-                    </div>
-                  </dl>
+                    <dl>
+                      <div>
+                        <dt>Walk away with</dt>
+                        <dd>{item.walk}</dd>
+                      </div>
+                      <div>
+                        <dt>Outcome</dt>
+                        <dd>{item.outcome}</dd>
+                      </div>
+                    </dl>
+                  </div>
                 </article>
               ))}
             </div>
@@ -295,7 +210,7 @@ export default function PauseLab() {
 
         <section className="section section--sand" id="proof">
           <div className="wrap reveal">
-            <p className="label">From the programs</p>
+            <h2 className="label">From the programs</h2>
             <Testimonials />
           </div>
           <Logos />
@@ -316,31 +231,39 @@ export default function PauseLab() {
 
         <section className="section" id="who">
           <div className="wrap reveal">
-            <p className="label">Who we are</p>
+            <h2 className="label">Who we are</h2>
             <div className="founders">
               <article className="founder">
                 <div className="founder__frame">
-                  <img className="founder__photo" src="/art/tarun-portrait.jpg" alt="Tarun Galagali" width="200" height="316" />
+                  <img className="founder__photo" src="/art/tarun-portrait.jpg" alt="Tarun Galagali, CEO of Pause Lab" width="200" height="316" loading="lazy" decoding="async" />
                 </div>
-                <h2 className="h2">Tarun Galagali</h2>
-                <p className="cred__role">Founder, entrepreneur and product leader</p>
-                <p>Tarun is a founder, entrepreneur and product leader who spent years powering through before learning to pause. He and Dr. Michael Platt are writing <em>PAUSE</em> together, forthcoming from Basic Books (Hachette). Coming 2028.</p>
+                <h3 className="founder__name">Tarun Galagali</h3>
+                <p className="cred__role">CEO</p>
+                <p>Tarun spent years powering through before learning to pause. He and Dr. Michael Platt are writing <em>PAUSE</em> together, forthcoming from Basic Books (Hachette). Coming 2028.</p>
               </article>
               <article className="founder">
                 <div className="founder__frame">
-                  <img className="founder__photo" src="/art/michael-portrait.jpg" alt="Dr. Michael Platt" width="640" height="569" />
+                  <img className="founder__photo" src="/art/michael-portrait.jpg" alt="Dr. Michael Platt, Chief Science Officer of Pause Lab" width="640" height="569" loading="lazy" decoding="async" />
                 </div>
-                <h2 className="h2">Dr. Michael Platt</h2>
+                <h3 className="founder__name">Dr. Michael Platt</h3>
                 <p className="cred__role">Chief Science Officer</p>
                 <p>Michael is a neuroscientist who directs the Wharton Neuroscience Initiative. He and Tarun are writing <em>PAUSE</em> together.</p>
               </article>
               <article className="founder">
                 <div className="founder__frame">
-                  <img className="founder__photo" src="/art/angeli-portrait.jpg" alt="Angeli Patel" width="660" height="960" />
+                  <img className="founder__photo" src="/art/angeli-portrait.jpg" alt="Angeli Patel, Chief Strategy Officer of Pause Lab" width="660" height="960" loading="lazy" decoding="async" />
                 </div>
-                <h2 className="h2">Angeli Patel, J.D.</h2>
+                <h3 className="founder__name">Angeli Patel, J.D.</h3>
                 <p className="cred__role">Chief Strategy Officer</p>
                 <p>Angeli is a lawyer who heads the Berkeley Center for Law and Business at UC Berkeley. She advises Pause Lab on strategy, institutional partnerships, and executive leadership programs across business and law.</p>
+              </article>
+              <article className="founder">
+                <div className="founder__frame">
+                  <img className="founder__photo" src="/art/brendan-portrait.jpg" alt="Dr. Brendan Chan, Head of Curriculum at Pause Lab" width="660" height="664" loading="lazy" decoding="async" />
+                </div>
+                <h3 className="founder__name">Dr. Brendan Chan</h3>
+                <p className="cred__role">Head of Curriculum</p>
+                <p>Brendan earned his Doctorate in Education Leadership from Harvard after nearly a decade on business and education teams at Google, where he served as Strategy Lead for global computer science education including CS First, reaching over 4 million students and 70,000 teachers worldwide. He began his career as a high school math teacher and leads curriculum design for Pause Lab’s leadership programs.</p>
               </article>
             </div>
           </div>
@@ -349,7 +272,7 @@ export default function PauseLab() {
         <section className="book-spread" id="book">
           <p className="book-spread__ghost" aria-hidden="true">PAUSE</p>
           <div className="wrap book-spread__layout reveal">
-            <img className="book-spread__cover" src="/art/pause-announcement.jpg" alt="PAUSE, the book Tarun Galagali and Dr. Michael Platt are writing. Founder and CEO of Pause Lab, Tarun Galagali. Basic Books and Hachette. Coming 2028." />
+            <img className="book-spread__cover" src="/art/pause-announcement.jpg" alt="PAUSE, the book Tarun Galagali and Dr. Michael Platt are writing. Basic Books and Hachette. Coming 2028." width="2100" height="2937" loading="lazy" decoding="async" />
             <div>
               <p className="label">We’re writing a book</p>
               <h2 className="h2">Coming 2028.</h2>
@@ -379,7 +302,7 @@ export default function PauseLab() {
           <div className="wrap">
             <p className="label">Let’s connect</p>
             <h2 className="h2">We’d love to hear from you.</h2>
-            <p className="lede">Whether you’re curious about the newsletter or want to bring the Power of Pause workshop to your leaders, we’ll follow up.</p>
+            <p className="lede">Whether you’re curious about the newsletter or want to bring a Pause Lab leadership workshop to your leaders, we’ll follow up.</p>
             <InquireForm />
           </div>
         </section>
