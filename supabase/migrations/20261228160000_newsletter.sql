@@ -45,7 +45,7 @@ create table if not exists pause_posts (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
--- scripts/generate-bootstrap-sql.mjs creates pause_posts without this column.
+-- Databases set up from an older bootstrap script lack this column.
 alter table pause_posts add column if not exists scheduled_at timestamptz;
 create index if not exists idx_pause_posts_status on pause_posts(status);
 create index if not exists idx_pause_posts_sent_at on pause_posts(sent_at desc);

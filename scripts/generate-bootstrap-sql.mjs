@@ -166,6 +166,7 @@ function generateSql() {
   body_text text not null default '',
   cover_image_url text,
   status text not null default 'draft',
+  scheduled_at timestamptz,
   sent_at timestamptz,
   recipients_count int not null default 0,
   bounced_count int not null default 0,
