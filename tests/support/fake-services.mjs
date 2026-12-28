@@ -31,13 +31,14 @@ function predicate(column, expression) {
 }
 
 export async function startFakes() {
-  const db = { contacts: [], pause_posts: [], newsletter_sends: [] };
+  const db = { contacts: [], pause_posts: [], newsletter_sends: [], pause_post_ideas: [] };
   const state = { db, emails: [], batchCalls: [], failTables: new Set(), resendErrors: [], onQuery: null };
 
   const defaults = {
     contacts: () => ({ subscribed: true, unsubscribe_token: randomUUID(), created_at: new Date().toISOString() }),
-    pause_posts: () => ({ status: 'draft', slug: null }),
+    pause_posts: () => ({ status: 'draft', slug: null, created_at: new Date().toISOString() }),
     newsletter_sends: () => ({}),
+    pause_post_ideas: () => ({ used: false }),
   };
   state.add = (table, row) => {
     const full = { id: randomUUID(), ...defaults[table](), ...row };
@@ -49,8 +50,9 @@ export async function startFakes() {
     const url = new URL(req.url, 'http://x');
     const table = url.pathname.replace('/rest/v1/', '');
     const body = await readJson(req);
+    let total = 0;
     const send = (status, payload) => {
-      res.writeHead(status, { 'content-type': 'application/json' });
+      res.writeHead(status, { 'content-type': 'application/json', 'content-range': `*/${total}` });
       res.end(req.method === 'HEAD' ? undefined : JSON.stringify(payload));
     };
     state.onQuery?.(req.method, table);
@@ -74,6 +76,7 @@ export async function startFakes() {
         rows.push(existing ? Object.assign(existing, item) : state.add(table, item));
       }
     }
+    total = rows.length;
     if (req.method === 'PATCH') rows.forEach((row) => Object.assign(row, body));
 
     for (const key of (url.searchParams.get('order') || '').split(',').filter(Boolean).reverse()) {
