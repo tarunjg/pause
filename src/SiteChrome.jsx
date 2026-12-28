@@ -39,6 +39,7 @@ export function Header() {
           {LINKS.map(([id, label]) => (
             <a key={id} href={href(id)}>{label}</a>
           ))}
+          <a href="/newsletter" aria-current={pathname === "/newsletter" ? "page" : undefined}>Newsletter</a>
           <a className="btn btn--fill" href={href("inquire")}>Inquire</a>
         </nav>
         <button
@@ -56,6 +57,7 @@ export function Header() {
         {LINKS.map(([id, label]) => (
           <a key={id} href={href(id)} onClick={() => setOpen(false)}>{label}</a>
         ))}
+        <a href="/newsletter" onClick={() => setOpen(false)}>Newsletter</a>
         <a href={href("inquire")} onClick={() => setOpen(false)}>Inquire</a>
       </nav>
     </header>
@@ -68,7 +70,7 @@ export function Footer() {
       <div className="wrap footer__inner">
         <span>Pause Lab</span>
         <a href="mailto:hello@pauselab.org">hello@pauselab.org</a>
-        <a href="/blog">Notes</a>
+        <a href="/newsletter">Newsletter</a>
         <span>© {new Date().getFullYear()} Pause LLC</span>
       </div>
     </footer>

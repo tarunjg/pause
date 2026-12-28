@@ -356,7 +356,7 @@ export default function ComposePage() {
       {sendResult && (
         <div style={sendResult.sent != null ? styles.successBanner : styles.errorBanner}>
           {sendResult.sent != null
-            ? `✓ Sent to ${sendResult.sent} subscribers${sendResult.failed ? ` · ${sendResult.failed} failed` : ''}. Published at /blog/${sendResult.slug}`
+            ? `✓ Sent to ${sendResult.sent} subscribers${sendResult.failed ? ` · ${sendResult.failed} failed` : ''}. Published at /newsletter/${sendResult.slug}`
             : sendResult.message}
         </div>
       )}
