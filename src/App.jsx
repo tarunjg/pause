@@ -372,7 +372,7 @@ export default function PauseLab() {
         </section>
 
         <section className="statement" id="statement">
-          <p>The one job AI can’t replace is your nervous system.</p>
+          <p>The one job AI can’t do for you is regulating your nervous system.</p>
         </section>
 
         <section className="section inquire-band" id="inquire">
