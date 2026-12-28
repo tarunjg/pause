@@ -2,7 +2,10 @@ import { useEffect } from "react";
 import "./site.css";
 import { Footer, Header } from "./SiteChrome";
 
+// Prospects hold links to this path, so replace the file in place and keep its name.
 const PDF = "/pause-lab-one-hour-session.pdf";
+// Page one of the PDF as an image. Re-export it whenever the PDF changes.
+const PREVIEW = "/art/one-hour-session.png";
 
 // Phones and tablets show a framed PDF blank or stuck on its first screen, even
 // where pdfViewerEnabled is true, so only desktop browsers get the viewer.
@@ -27,7 +30,7 @@ export default function OverviewPage() {
           <iframe className="overview__doc" src={`${PDF}#toolbar=0&navpanes=0&view=Fit`} title="The One-Hour Session (PDF)" />
         ) : (
           <a className="overview__doc" href={PDF} target="_blank" rel="noopener">
-            <img src="/art/one-hour-session.png" alt="Open The One-Hour Session PDF" width="1224" height="1584" />
+            <img src={PREVIEW} alt="Open The One-Hour Session PDF" width="1224" height="1584" />
           </a>
         )}
       </main>
