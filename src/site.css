@@ -201,8 +201,8 @@ h2.label { margin: 0 0 16px; font-family: var(--sans); font-size: 11px; font-wei
 .tools { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
 .tools li { color: var(--ink); font-size: 16px; line-height: 1.5; }
 .tools strong { font-weight: 500; color: var(--ink); }
-.research { display: grid; gap: 14px; margin-top: 8px; }
-.research p { color: var(--ink); font-size: 16px; line-height: 1.5; }
+.research { display: grid; gap: 14px; margin-top: 8px; align-content: start; }
+.research p { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.5; }
 .research cite { display: block; margin-top: 3px; font-style: normal; font-size: 13px; color: var(--earth); }
 .kicker { display: block; margin-bottom: 4px; font-family: var(--sans); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-blue); }
 .placeholder { font-style: italic; }
@@ -217,7 +217,7 @@ h2.label { margin: 0 0 16px; font-family: var(--sans); font-size: 11px; font-wei
 .workshop .span { margin: 4px 0 0; color: var(--earth); font-size: 15px; line-height: 1.4; }
 .workshop__promise { margin: 10px 0 0; max-width: 18rem; font-family: var(--serif); font-style: italic; font-size: 1.2rem; line-height: 1.35; color: var(--earth); }
 .workshop__includes { margin: 0 0 20px; color: var(--ink); }
-.workshop__cols { display: grid; gap: 22px; }
+.workshop__cols { display: grid; gap: 22px; align-items: start; }
 .workshop dl { margin: 24px 0 0; display: grid; gap: 16px; }
 .workshop dt { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-blue); }
 .workshop dd { margin: 4px 0 0; max-width: 40rem; color: var(--ink); }
