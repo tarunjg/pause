@@ -1,36 +1,52 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { OG_IMAGE, canonicalUrl, pageForPath } from './src/seo-data.js'
 
-const HOME = {
-  title: 'Pause Lab — Better leaders start with a pause',
-  url: 'https://www.pauselab.org/"',
-}
-const NEWSLETTER = {
-  title: 'The Pause newsletter — Pause Lab',
-  url: 'https://www.pauselab.org/newsletter"',
-  description: 'Neuroscience, stories from the leaders we train, and news of the book. Written by Tarun Galagali.',
+const escapeAttr = (value) => String(value)
+  .replace(/&/g, '&amp;')
+  .replace(/"/g, '&quot;')
+  .replace(/</g, '&lt;')
+
+function applyHead(html, page) {
+  const url = canonicalUrl(page.path)
+  const title = escapeAttr(page.title)
+  const description = escapeAttr(page.description)
+  const json = JSON.stringify(page.jsonLd).replace(/</g, '\\u003c')
+  return html
+    .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+    .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${description}" />`)
+    .replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`)
+    .replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`)
+    .replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${title}" />`)
+    .replace(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${description}" />`)
+    .replace(/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${OG_IMAGE}" />`)
+    .replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${title}" />`)
+    .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${description}" />`)
+    .replace(/<script type="application\/ld\+json" id="pause-jsonld">[\s\S]*?<\/script>/, `<script type="application/ld+json" id="pause-jsonld">${json}</script>`)
 }
 
-// Link previews don't run JavaScript, so /newsletter needs its own static head.
-// vercel.json serves dist/newsletter.html at that path.
-function newsletterHtml() {
+// Link previews don't run JavaScript, so public routes need their own static heads.
+function staticRouteHtml() {
   let root
   return {
-    name: 'newsletter-html',
+    name: 'static-route-html',
     apply: 'build',
     configResolved(config) { root = `${config.root}/${config.build.outDir}` },
     async closeBundle() {
       const html = await readFile(`${root}/index.html`, 'utf8')
-      const page = html
-        .replaceAll(HOME.title, NEWSLETTER.title)
-        .replaceAll(HOME.url, NEWSLETTER.url)
-        .replace(/((?:name|property)="(?:og:|twitter:)?description" content=")[^"]*/g, `$1${NEWSLETTER.description}`)
-      await writeFile(`${root}/newsletter.html`, page)
+      const routes = [
+        ['/newsletter', 'newsletter.html'],
+        ['/connect', 'connect.html'],
+        ['/blog', 'blog.html'],
+      ]
+      await Promise.all(routes.map(([path, file]) => (
+        writeFile(`${root}/${file}`, applyHead(html, pageForPath(path)))
+      )))
     },
   }
 }
 
 export default defineConfig({
-  plugins: [react(), newsletterHtml()],
+  plugins: [react(), staticRouteHtml()],
 })

@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
+import { applyPageSeo } from '../seo';
 import AuthGate from './AuthGate';
 import './editor.css';
 
@@ -12,6 +14,7 @@ const NAV_ITEMS = [
 
 export default function AdminLayout() {
   const location = useLocation();
+  useEffect(() => { applyPageSeo(location.pathname); }, [location.pathname]);
 
   return (
     <AuthGate>

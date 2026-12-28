@@ -92,7 +92,7 @@ export function page({ title, head = '', nav = '<a class="back" href="/newslette
   </header>
   <main id="main">${main}</main>
   <footer class="foot">
-    ${LOGO}
+    <a class="logo" href="/"><img src="/brand/pause-lab-horizontal-light-720.png" alt="Pause Lab" width="720" height="174"></a>
     <a href="mailto:hello@pauselab.org">hello@pauselab.org</a>
     <a href="/newsletter">Newsletter</a>
     <span>© ${new Date().getFullYear()} Pause LLC</span>

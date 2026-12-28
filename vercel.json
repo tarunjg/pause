@@ -7,7 +7,10 @@
   ],
   "rewrites": [
     { "source": "/blog/rss.xml", "destination": "/api/blog/rss" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
     { "source": "/newsletter", "destination": "/newsletter.html" },
+    { "source": "/connect", "destination": "/connect.html" },
+    { "source": "/blog", "destination": "/blog.html" },
     { "source": "/newsletter/:slug", "destination": "/api/newsletter/issue?slug=:slug" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { applyPageSeo } from "./seo";
 
 const LINKS = [
-  ["work", "The work"],
+  ["workshops", "The work"],
   ["book", "The book"],
 ];
 
@@ -11,6 +12,8 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const href = (id) => (pathname === "/" ? `#${id}` : `/#${id}`);
+
+  useEffect(() => { applyPageSeo(pathname); }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
