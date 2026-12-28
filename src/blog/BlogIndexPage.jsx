@@ -13,7 +13,7 @@ export default function BlogIndexPage() {
         <div className="wrap">
           <p className="label">Notes</p>
           <h1 className="h1">From the practice.</h1>
-          <p className="lede">These go out by email first. <a href="/newsletter">Subscribe to the newsletter</a></p>
+          <p className="lede">Each one also goes out by email. <a href="/newsletter">Subscribe to the newsletter</a></p>
           <IssueList empty="No notes yet. The first one is on its way." />
         </div>
       </main>

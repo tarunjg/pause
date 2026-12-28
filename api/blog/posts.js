@@ -24,6 +24,6 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
   return res.status(200).json(data.map(({ body_text, ...post }) => ({
     ...post,
-    excerpt: excerpt(body_text),
+    excerpt: excerpt(body_text, 160),
   })));
 }

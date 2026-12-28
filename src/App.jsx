@@ -365,7 +365,7 @@ export default function PauseLab() {
             <div>
               <h2 className="h2">The Pause newsletter.</h2>
               <p className="lede">Neuroscience, stories from the leaders we train, and news of the book.</p>
-              <p className="signup__archive"><a href="/newsletter">Read past issues</a></p>
+              <p className="signup__archive"><a href="/newsletter">See the newsletter page</a></p>
             </div>
             <SubscribeForm />
           </div>

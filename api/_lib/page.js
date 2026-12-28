@@ -39,8 +39,8 @@ h1 { margin:0; font-family:var(--serif); font-weight:400; font-size:clamp(2.5rem
 .cta { margin-top:72px; padding-top:40px; border-top:1px solid var(--line); }
 .cta h2 { margin:0; font-family:var(--serif); font-weight:400; font-size:2rem; line-height:1.15; color:var(--olive); }
 .cta p { margin:10px 0 0; color:var(--earth); }
-.row { display:grid; gap:12px; margin-top:24px; }
-input { width:100%; min-height:50px; padding:12px 16px; border:1px solid var(--line); border-radius:2px; background:#fff; color:var(--ink); font:inherit; font-size:16px; }
+.row { display:grid; gap:12px; margin-top:24px; justify-items:start; } .row label { width:100%; }
+input { width:100%; min-height:50px; padding:12px 16px; border:1px solid rgba(27,72,149,.5); border-radius:2px; background:#fff; color:var(--ink); font:inherit; font-size:16px; }
 input::placeholder { color:#757068; }
 input[aria-invalid="true"] { border-color:#a2352b; }
 .btn { display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:0 26px; border:0; border-radius:999px; background:var(--olive); color:var(--ivory); font:inherit; font-size:15px; font-weight:500; text-decoration:none; cursor:pointer; }
