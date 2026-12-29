@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { pageForPath } from '../src/seo-data.js';
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url));
 const PDF = '/pause-lab-one-hour-session.pdf';
@@ -15,6 +16,7 @@ test('overview: /overview has its own head and /one-hour redirects to it', async
   assert.deepEqual(redirects.find((r) => r.source === '/one-hour'), { source: '/one-hour', destination: '/overview', permanent: true });
   const at = (source) => rewrites.findIndex((r) => r.source === source);
   assert.equal(rewrites[at('/overview')].destination, '/overview.html');
+  assert.equal(pageForPath('/overview').path, '/overview');
   assert.ok(at('/overview') < at('/((?!api/).*)'));
   assert.match(headers.find((h) => h.source === PDF).headers[0].value, /^public, max-age=/);
 });

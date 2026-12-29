@@ -6,8 +6,12 @@ import { parseVideo } from './video.js';
 const SERIF = "'Instrument Serif', Georgia, 'Times New Roman', serif";
 const SANS = "Satoshi, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
 const C = {
-  ivory: '#f6f4ee', ink: '#1c1b19', olive: '#344740', earth: '#5c5852', blue: '#1b4895', line: '#d9d8d6',
+  ivory: '#f6f4ee', navy: '#0d2656', ink: '#1c1b19', olive: '#344740', earth: '#5c5852', blue: '#1b4895', line: '#d9d8d6',
 };
+
+// Flattened onto the email's ivory: with a transparent background the navy type
+// would vanish in clients that force dark mode.
+const LOGO_URL = 'https://www.pauselab.org/brand/pause-lab-email-480.png';
 
 // Some clients drop <style>, so every element the editor can produce is styled inline.
 const BODY_STYLES = {
@@ -97,10 +101,10 @@ function layout({ subject, preheader, headerLink = '', content, closing = '', fo
             <td class="shell" align="left" style="padding:44px 32px 56px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td align="left" style="font-family:${SANS};font-size:13px;line-height:20px;font-weight:500;letter-spacing:2px;color:${C.ink};">
-                    <a href="https://www.pauselab.org" style="color:${C.ink};text-decoration:none;"><span style="color:${C.olive};font-size:16px;">&#9673;</span>&nbsp; PAUSE LAB</a>
+                  <td align="left" valign="top">
+                    <a href="https://www.pauselab.org" style="color:${C.navy};text-decoration:none;"><img src="${LOGO_URL}" alt="PAUSE LAB" width="152" height="157" style="display:block;width:152px;height:157px;margin:0 0 0 -7px;border:0;font-family:${SERIF};font-size:20px;letter-spacing:4px;color:${C.navy};"></a>
                   </td>
-                  <td align="right" style="${small}line-height:20px;">${headerLink}</td>
+                  <td align="right" valign="top" style="${small}line-height:20px;">${headerLink}</td>
                 </tr>
               </table>
               ${content}

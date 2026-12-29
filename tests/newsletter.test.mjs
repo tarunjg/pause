@@ -1,14 +1,15 @@
 import { after, beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { access, readFile } from 'node:fs/promises';
 import { call, startFakes } from './support/fake-services.mjs';
 import { SAMPLE_BODY, SAMPLE_ISSUES, SAMPLE_VIDEO_ISSUE } from './support/sample-issues.mjs';
 
 const fakes = await startFakes();
 const load = async (path) => (await import(`../api/${path}.js`)).default;
-const [posts, rss, subscribe, issue, unsubscribe, connect, send, testSend, cron, legacySend, importContacts, adminPosts, adminPost] = await Promise.all([
+const [posts, rss, subscribe, issue, unsubscribe, connect, send, testSend, cron, legacySend, importContacts, adminPosts, adminPost, sitemap] = await Promise.all([
   'blog/posts', 'blog/rss', 'newsletter/subscribe', 'newsletter/issue', 'unsubscribe', 'connect',
   'admin/posts/[id]/send', 'admin/posts/[id]/test-send', 'cron/send-scheduled', 'send-newsletter',
-  'import-contacts', 'admin/posts', 'admin/posts/[id]',
+  'import-contacts', 'admin/posts', 'admin/posts/[id]', 'sitemap',
 ].map(load));
 const { publishPost, sendIssue } = await import('../api/_lib/deliver.js');
 const { newsletterEmail, welcomeEmail, inlineBodyStyles } = await import('../api/_lib/emails.js');
@@ -180,9 +181,40 @@ test('issue page: renders a shareable article with a subscribe form', async () =
   assert.match(body, /<h1>Calm &lt;\/script&gt;&lt;b&gt;&amp;<\/h1>/);
   assert.match(body, /<link rel="canonical" href="https:\/\/www\.pauselab\.org\/newsletter\/the-breath-before-the-meeting">/);
   assert.match(body, /property="og:title"/);
+  assert.match(body, /name="twitter:title"/);
+  assert.match(body, /name="twitter:image"/);
   assert.match(body, /id="subscribe"/);
   const [, jsonLd] = /ld\+json">(.*?)<\/script>/s.exec(body);
   assert.equal(JSON.parse(jsonLd).headline, 'Calm </script><b>&');
+});
+
+test('sitemap: lists public routes and published issues', async () => {
+  fakes.add('pause_posts', SAMPLE_ISSUES[0]);
+  draft({ slug: 'secret-draft' });
+  const { status, headers, body } = await call(sitemap);
+  assert.equal(status, 200);
+  assert.match(headers['content-type'], /xml/);
+  assert.match(body, /<loc>https:\/\/www\.pauselab\.org\/<\/loc>/);
+  assert.match(body, /<loc>https:\/\/www\.pauselab\.org\/connect<\/loc>/);
+  assert.match(body, /<loc>https:\/\/www\.pauselab\.org\/newsletter<\/loc>/);
+  assert.match(body, /<loc>https:\/\/www\.pauselab\.org\/blog<\/loc>/);
+  assert.match(body, /<loc>https:\/\/www\.pauselab\.org\/newsletter\/the-breath-before-the-meeting<\/loc>/);
+  assert.doesNotMatch(body, /secret-draft|\/admin/);
+});
+
+test('sitemap: still lists public routes when issues cannot load', async () => {
+  fakes.failTables.add('pause_posts');
+  const { status, headers, body } = await call(sitemap);
+  assert.equal(status, 200);
+  assert.equal(headers['cache-control'], 'no-store');
+  assert.match(body, /<loc>https:\/\/www\.pauselab\.org\/<\/loc>/);
+  assert.equal(logged.length, 1);
+});
+
+test('robots.txt disallows admin and points at the sitemap', async () => {
+  const robots = await readFile(new URL('../public/robots.txt', import.meta.url), 'utf8');
+  assert.match(robots, /Disallow: \/admin/);
+  assert.match(robots, /Sitemap: https:\/\/www\.pauselab\.org\/sitemap\.xml/);
 });
 
 test('issue page: 404 for drafts and unknown slugs, 503 when the database fails', async () => {
@@ -349,6 +381,24 @@ test('welcome email: greets by name and links to unsubscribe', () => {
   assert.match(text, /token=abc/);
 });
 
+// Emails and function-rendered pages reference these by URL, so the build can't catch a missing one.
+test('branding: emails and pages show the logo, and every brand file they use exists', async () => {
+  const newsletter = newsletterEmail({ subject: 'Hi', bodyHtml: '<p>Hi.</p>', unsubscribeUrl: 'https://x.test/u' }).html;
+  const welcome = welcomeEmail('Maya', [], 'https://x.test/u').html;
+  for (const html of [newsletter, welcome]) {
+    assert.match(html, /<img src="https:\/\/www\.pauselab\.org\/brand\/[\w-]+\.png" alt="PAUSE LAB" width="\d+" height="\d+"/);
+  }
+
+  fakes.add('pause_posts', SAMPLE_ISSUES[0]);
+  const { body } = await call(issue, { query: { slug: SAMPLE_ISSUES[0].slug } });
+  assert.match(body, /<a class="logo" href="\/"><img [^>]*alt="Pause Lab"/);
+  assert.match(body, /rel="apple-touch-icon"/);
+
+  const home = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const used = [newsletter, welcome, body, home].join().match(/\/(?:brand\/[\w-]+\.png|favicon\.\w+|apple-touch-icon\.png)/g);
+  for (const path of new Set(used)) await access(new URL(`../public${path}`, import.meta.url));
+});
+
 test('text helpers', () => {
   assert.equal(excerpt('one two three four', 9), 'one two…');
   assert.equal(excerpt('Tom &amp; Jo&#39;s'), "Tom & Jo's");
@@ -442,7 +492,8 @@ test('video email: links a thumbnail card to the issue page and embeds nothing',
 test('video email: falls back to the cover, then to a card with no image', () => {
   assert.match(videoEmail().html, /<img src="https:\/\/x\.test\/cover\.jpg" alt="Watch the video"/);
   const bare = videoEmail({ coverImageUrl: null, videoCaption: null }).html;
-  assert.doesNotMatch(bare, /<img|undefined|null/);
+  assert.equal(bare.match(/<img/g).length, 1, 'only the logo');
+  assert.doesNotMatch(bare, /undefined|null/);
   assert.match(bare, /&#9658;.*Watch the video<\/a>/);
 });
 

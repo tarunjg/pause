@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import "./site.css";
 import { Footer, Header } from "./SiteChrome";
 
@@ -15,7 +14,6 @@ function canEmbedPdf() {
 }
 
 export default function OverviewPage() {
-  useEffect(() => { document.title = "Pause Lab — The One-Hour Session"; }, []);
   return (
     <div className="site">
       <a className="skip" href="#main">Skip to content</a>

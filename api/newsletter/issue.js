@@ -114,6 +114,10 @@ export default async function handler(req, res) {
   <meta property="og:image" content="${meta.image}">
   <meta property="og:url" content="${meta.url}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${meta.title}">
+  <meta name="twitter:description" content="${meta.description}">
+  <meta name="twitter:image" content="${meta.image}">
+  <meta property="og:image:alt" content="${meta.title}">
   <link rel="alternate" type="application/rss+xml" title="Pause Lab" href="/blog/rss.xml">
   <script type="application/ld+json">${scriptJson({
     '@context': 'https://schema.org',
@@ -123,11 +127,14 @@ export default async function handler(req, res) {
     image,
     datePublished: post.sent_at || undefined,
     author: { '@type': 'Person', name: 'Tarun Galagali' },
-    publisher: { '@type': 'Organization', name: 'Pause Lab', url: SITE_URL },
+    publisher: {
+      '@type': 'Organization', name: 'Pause Lab', url: SITE_URL,
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/brand/pause-lab-horizontal-light.png` },
+    },
   })}</script>`;
 
   const byline = ['Tarun Galagali', formatDate(post.sent_at)].filter(Boolean).join(' · ');
-  const cover = post.cover_image_url ? `<img class="cover" src="${meta.image}" alt="">` : '';
+  const cover = post.cover_image_url ? `<img class="cover" src="${meta.image}" alt="${meta.title}">` : '';
   const main = `
     <article>
       <p class="meta">${byline}</p>

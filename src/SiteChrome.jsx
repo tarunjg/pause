@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { applyPageSeo } from "./seo";
 
 const LINKS = [
-  ["work", "The work"],
+  ["workshops", "The work"],
   ["book", "The book"],
 ];
 
@@ -11,6 +12,8 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const href = (id) => (pathname === "/" ? `#${id}` : `/#${id}`);
+
+  useEffect(() => { applyPageSeo(pathname); }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -32,8 +35,7 @@ export function Header() {
     <header className={`header${scrolled ? " header--scrolled" : ""}`}>
       <div className="header__bar">
         <a className="logo" href="/">
-          <span className="logo__mark" aria-hidden="true" />
-          Pause
+          <img src="/brand/pause-lab-horizontal-light-720.png" alt="Pause Lab" width="720" height="174" />
         </a>
         <nav className="nav" aria-label="Primary">
           {LINKS.map(([id, label]) => (
@@ -68,7 +70,9 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footer__inner">
-        <span>Pause Lab</span>
+        <a className="logo logo--small" href="/">
+          <img src="/brand/pause-lab-horizontal-light-720.png" alt="Pause Lab" width="720" height="174" />
+        </a>
         <a href="mailto:hello@pauselab.org">hello@pauselab.org</a>
         <a href="/newsletter">Newsletter</a>
         <span>© {new Date().getFullYear()} Pause LLC</span>

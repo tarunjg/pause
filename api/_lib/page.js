@@ -16,10 +16,10 @@ a { color:inherit; }
 .bar { min-height:72px; }
 .bar a,.foot a { min-height:44px; display:inline-flex; align-items:center; text-decoration:none; }
 .bar a:hover,.foot a:hover { color:var(--blue); }
-.logo { gap:10px; letter-spacing:.16em; text-transform:uppercase; font-size:13px; font-weight:500; }
-.logo i { width:16px; height:16px; border:1.5px solid var(--olive); border-radius:50%; position:relative; }
-.logo i::after { content:""; position:absolute; inset:3px; background:var(--olive); border-radius:50%; }
-.back { color:var(--earth); font-size:15px; }
+.logo { flex-shrink:0; margin-left:-3px; }
+.logo img { display:block; width:auto; height:52px; }
+.foot .logo img { height:44px; }
+.back { color:var(--earth); font-size:15px; white-space:nowrap; }
 main { flex:1; width:min(680px,calc(100% - 48px)); margin-inline:auto; padding:56px 0 96px; }
 h1 { margin:0; font-family:var(--serif); font-weight:400; font-size:clamp(2.5rem,7vw,3.9rem); line-height:1.06; letter-spacing:-.02em; color:var(--olive); text-wrap:balance; overflow-wrap:break-word; }
 .meta { margin:0 0 18px; color:var(--earth); font-size:15px; }
@@ -57,8 +57,12 @@ input[aria-invalid="true"] { border-color:#a2352b; }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
 .foot { flex-wrap:wrap; gap:8px 28px; padding:28px 0 40px; border-top:1px solid var(--line); color:var(--earth); font-size:14px; }
 .note { max-width:34rem; } .note .btn { margin-top:28px; } .note p { margin:18px 0 0; }
+@media (max-width:359px) { .bar .logo img { height:44px; } }
+@media (min-width:800px) { .bar .logo img { height:56px; } }
 @media (min-width:640px) { main { padding:88px 0 128px; } .row { grid-template-columns:1fr 1.4fr auto; } }
 `;
+
+const LOGO = '<a class="logo" href="/"><img src="/brand/pause-lab-horizontal-light-720.png" alt="Pause Lab" width="720" height="174"></a>';
 
 export function page({ title, head = '', nav = '<a class="back" href="/newsletter">All issues</a>', main, script = '' }) {
   return `<!DOCTYPE html>
@@ -68,7 +72,11 @@ export function page({ title, head = '', nav = '<a class="back" href="/newslette
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(title)}</title>
   <meta name="theme-color" content="#f6f4ee">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/pause-lab-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/brand/pause-lab-favicon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/brand/pause-lab-favicon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -79,12 +87,12 @@ export function page({ title, head = '', nav = '<a class="back" href="/newslette
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar">
-    <a class="logo" href="/"><i aria-hidden="true"></i>Pause</a>
+    ${LOGO}
     ${nav}
   </header>
   <main id="main">${main}</main>
   <footer class="foot">
-    <span>Pause Lab</span>
+    <a class="logo" href="/"><img src="/brand/pause-lab-horizontal-light-720.png" alt="Pause Lab" width="720" height="174"></a>
     <a href="mailto:hello@pauselab.org">hello@pauselab.org</a>
     <a href="/newsletter">Newsletter</a>
     <span>© ${new Date().getFullYear()} Pause LLC</span>

@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import "./site.css";
 import { Footer, Header, useReveal } from "./SiteChrome";
 import InquireForm from "./InquireForm";
 import Testimonials from "./Testimonials";
 import SubscribeForm from "./newsletter/SubscribeForm";
+import { PyramidModel, SpotConflict, SpotNervous, SpotReorg } from "./WorkshopArt";
 
 const LOGOS = [
   ["/logos/google.svg", "Google", "google"],
@@ -25,159 +26,42 @@ const LOGOS = [
   ["/logos/flatiron.svg", "Flatiron Health", "flatiron"],
 ];
 
-const LEVELS = [
-  {
-    id: "self",
-    beam: "Breathe · Metta",
-    name: "Lead yourself",
-    promise: "Steady the one you can control.",
-    art: "/art/ink/lead-yourself.jpg",
-    tools: [
-      ["Box breathing", "4 seconds in, hold, out, hold."],
-      ["Cyclic sigh", "Two quick inhales, one long exhale."],
-      ["Name it", "Put a precise word on the feeling."],
-      ["Inner coach", "Answer your inner critic the way a wise friend would."],
-    ],
-    research: [
-      ["Five minutes of structured breathing a day was enough to slow breathing, reduce anxiety and improve mood.", "Balban et al., Cell Reports Medicine, 2023."],
-      ["Naming an emotion quiets the brain’s threat alarm.", "Lieberman et al., Psychological Science, 2007."],
-      ["Self-kindness doesn’t make you soft; it makes you try again.", "Breines & Chen, Personality and Social Psychology Bulletin, 2012."],
-    ],
-  },
-  {
-    id: "others",
-    beam: "Engage",
-    name: "Lead others",
-    promise: "Let them borrow your calm.",
-    art: "/art/ink/lead-others.jpg",
-    tools: [
-      ["Listen, play it back, ask", "Reflect what you heard before you respond."],
-      ["Affirm more than you correct", "Make appreciation specific, credible and frequent."],
-      ["Check the story", "Notice the story your brain made about someone."],
-      ["Don’t lead alone", "Bring a real challenge to a peer-coaching circle."],
-    ],
-    research: [
-      ["When people’s heartbeats fall into step in conversation, the group thinks better.", "Sharika, Thaikkandi, Nivedita & Platt, PNAS, 2024."],
-      ["We feel criticism more than praise.", "Baumeister, Bratslavsky, Finkenauer & Vohs, Review of General Psychology, 2001."],
-    ],
-  },
-  {
-    id: "change",
-    beam: "Accept",
-    name: "Lead through change",
-    promise: "Meet what is, then choose.",
-    art: "/art/ink/lead-change.jpg",
-    tools: [
-      ["Second arrow", "Separate what happened from the story you add."],
-      ["Circle of influence", "Sort what you can change from what you can’t."],
-      ["Reality audit", "Ask the team what’s working and what isn’t."],
-      ["Pre-mortem", "Imagine the plan failed. Name why before it launches."],
-    ],
-    research: [
-      ["Learning to allow a feeling lowers the body’s stress response.", "Lindsay, Young, Smyth, Brown & Creswell, Psychoneuroendocrinology, 2018."],
-      ["Under stress, people stay with a failing option for far too long.", "Lenow, Constantino, Daw & Phelps, Journal of Neuroscience, 2017."],
-      ["Replaying a bad outcome doesn’t help; it makes solving the problem harder.", "Nolen-Hoeksema, Wisco & Lyubomirsky, Perspectives on Psychological Science, 2008."],
-    ],
-  },
-];
-
 const WORKSHOPS = [
   {
+    id: "lead-yourself",
+    name: "Lead yourself",
     time: "1 hour",
-    name: "Managing Ourselves",
-    includes: "Lead yourself.",
-    walk: "Two breathing resets, a way to name emotions, the inner coach, and a “When I pause” commitment.",
-    outcome: "A shared language for stress, and a reset leaders can use before the next meeting. Balban et al., 2023; Lieberman et al., 2007.",
+    includes: "Regulate yourself first. The foundation.",
+    from: "Reactive under pressure",
+    to: "Steady and clear-headed",
+    copy: "Under pressure the threat response fires first, narrowing attention. A slow exhale, naming the feeling, and answering the inner critic as a wise friend would restore judgment, practiced on the moments leaders actually face.",
+    cite: "Balban et al., Cell Reports Medicine, 2023; Lieberman et al., Psychological Science, 2007; Breines & Chen, 2012.",
+    Spot: SpotNervous,
   },
   {
+    id: "lead-others",
+    name: "Lead others",
     time: "3 hours",
-    name: "Managing Ourselves & Others",
-    includes: "The hour, and Lead others.",
-    walk: "Everything above, plus listen, play it back, ask, and a hard conversation practiced in pairs.",
-    outcome: "Better conversations, practiced, not just discussed. Sharika et al., PNAS, 2024; Baumeister et al., 2001.",
+    includes: "Builds on Lead yourself.",
+    from: "Avoidant or tense conversations",
+    to: "Deep connection and trust",
+    copy: "Leaders keep regulating themselves, then listen, adapt, and give feedback. Physiology falls into step in conversation, so a calm listener steadies the other person. They play back what they heard, check the story, and make appreciation specific.",
+    cite: "Sharika, Thaikkandi, Nivedita & Platt, PNAS, 2024; Baumeister, Bratslavsky, Finkenauer & Vohs, 2001.",
+    Spot: SpotConflict,
   },
   {
-    time: "Full day",
-    name: "Managing Ourselves, Others & the World Around Us",
-    includes: "The half day, and Lead through change.",
-    walk: "Everything above, plus the second arrow, the circle of influence, a reality audit, and a 30-day practice plan.",
-    outcome: "Leaders who can steady themselves, their people and their team through change. Lindsay et al., 2018; Lenow et al., 2017.",
+    id: "lead-through-change",
+    alias: "accept",
+    name: "Lead through change",
+    time: "6 hours",
+    includes: "Builds on Lead yourself and Lead others.",
+    from: "Unsteady amid uncertainty",
+    to: "Calm and operating with high agency",
+    copy: "Uncertainty hijacks attention. Allowing a hard feeling lowers the body’s stress response, so leaders separate what happened from the story they add, sort what they can influence, and ask what is working.",
+    cite: "Lindsay, Young, Smyth, Brown & Creswell, 2018; Lenow, Constantino, Daw & Phelps, 2017; Nolen-Hoeksema, Wisco & Lyubomirsky, 2008.",
+    Spot: SpotReorg,
   },
 ];
-
-function canHover() {
-  return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-}
-
-function Level({ level }) {
-  const [pinned, setPinned] = useState(false);
-  const [hot, setHot] = useState(false);
-  const open = pinned || hot;
-  const ref = useRef(null);
-  const fromPointer = useRef(false);
-  const panelId = `level-${level.id}`;
-  return (
-    <article
-      ref={ref}
-      className={open ? "level is-open" : "level"}
-      onPointerEnter={(event) => { if (event.pointerType === "mouse") setHot(true); }}
-      onPointerLeave={(event) => {
-        if (event.pointerType !== "mouse") return;
-        const current = document.activeElement;
-        if (current?.matches(":focus-visible") && ref.current?.contains(current)) return;
-        setHot(false);
-      }}
-    >
-      <h3>
-        <button
-          type="button"
-          className="level__btn"
-          aria-expanded={open}
-          aria-controls={panelId}
-          onPointerDown={() => { fromPointer.current = true; }}
-          onFocus={(event) => {
-            if (fromPointer.current) { fromPointer.current = false; return; }
-            if (event.currentTarget.matches(":focus-visible")) setHot(true);
-          }}
-          onBlur={() => setHot(false)}
-          onClick={() => { if (!canHover()) setPinned((value) => !value); }}
-        >
-          <span className="level__mark">
-            <img src={level.art} alt="" width="760" height="760" loading="lazy" decoding="async" />
-          </span>
-          <span className="level__text">
-            <span className="beam-letters">{level.beam}</span>
-            <span className="level__name">{level.name}</span>
-            <span className="level__promise">{level.promise}</span>
-          </span>
-          <span className="level__plus" aria-hidden="true">{open ? "–" : "+"}</span>
-        </button>
-      </h3>
-      <div className="level__panel" id={panelId} role="region" aria-label={level.name} aria-hidden={!open}>
-        <div>
-          <div className="level__copy">
-            <div>
-              <span className="kicker">Tools</span>
-              <ul className="tools">
-                {level.tools.map(([name, line]) => (
-                  <li key={name}><strong>{name}.</strong> {line}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <span className="kicker">Research</span>
-              <div className="research">
-                {level.research.map(([claim, cite]) => (
-                  <p key={cite}>{claim} <cite>{cite}</cite></p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-  );
-}
 
 function Logos() {
   return (
@@ -186,10 +70,10 @@ function Logos() {
       <div className="marquee__viewport">
         <div className="marquee__track">
           <div className="marquee__group">
-            {LOGOS.map(([src, alt, name]) => <img key={name} src={src} alt={alt} data-logo={name} />)}
+            {LOGOS.map(([src, alt, name]) => <img key={name} src={src} alt={alt} data-logo={name} loading="lazy" decoding="async" />)}
           </div>
           <div className="marquee__group" aria-hidden="true">
-            {LOGOS.map(([src, , name]) => <img key={`${name}-2`} src={src} alt="" data-logo={name} />)}
+            {LOGOS.map(([src, , name]) => <img key={`${name}-2`} src={src} alt="" data-logo={name} loading="lazy" decoding="async" />)}
           </div>
         </div>
       </div>
@@ -200,7 +84,6 @@ function Logos() {
 export default function PauseLab() {
   useReveal();
   useEffect(() => {
-    document.title = "Pause Lab — Better leaders start with a pause";
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduce) document.querySelector(".hero")?.classList.add("is-live");
   }, []);
@@ -218,75 +101,66 @@ export default function PauseLab() {
               <p className="lede">Pause Lab brings neuroscience to leadership, helping leaders build the calm, judgment and presence that great teams follow.</p>
               <div className="btn-row">
                 <a className="btn btn--fill" href="#inquire">Inquire</a>
-                <a className="btn btn--line" href="#work">See the work</a>
+                <a className="btn btn--line" href="#workshops">See the work</a>
               </div>
             </div>
-            <img className="hero__art" src="/art/pause-figures.png" alt="Ink drawings of Dr. Michael Platt and Tarun Galagali" />
+            <img className="hero__art" src="/art/pause-figures.png" alt="Ink drawings of Dr. Michael Platt and Tarun Galagali" width="620" height="360" fetchPriority="high" decoding="async" />
           </div>
         </section>
 
         <section className="section" id="science">
           <div className="wrap reveal">
-            <h2 className="h2">The neuroscience of leadership.</h2>
+            <h2 className="h2">Why we exist</h2>
             <div className="neuro">
               <article>
                 <p className="neuro__n">01</p>
                 <h3>Our nervous systems are wired for fear.</h3>
-                <p>Under pressure, the brain’s threat response takes over before our thinking does. It narrows attention, shortens patience, and makes us react.</p>
+                <p>Our fight-or-flight system is about 500 million years old. Under pressure, it moves before we think.</p>
                 <img className="neuro__art" src="/art/ink/fear-brain.jpg" alt="Pen drawing of a brain in section." width="760" height="695" loading="lazy" decoding="async" />
               </article>
               <article>
                 <p className="neuro__n">02</p>
-                <h3>But we can learn to pause.</h3>
-                <p>A deliberate pause switches on the parasympathetic system, the body’s calming side, so we can listen, choose and respond instead of react.</p>
+                <h3>But even our ancient monkey minds can learn how to pause.</h3>
+                <p>A slow exhale calms the body. In one study, five minutes a day lifted mood more than mindfulness meditation.</p>
                 <img className="neuro__art" src="/art/ink/pause-breath.jpg" alt="Pen drawing of a person breathing out, eyes closed." width="724" height="760" loading="lazy" decoding="async" />
               </article>
               <article>
                 <p className="neuro__n">03</p>
-                <h3>Then we rebuild the capacity to lead.</h3>
-                <p>Practiced over time, the pause becomes a capability. Clearer judgment, steadier presence, and teams that take their cues from a calm leader.</p>
+                <h3>Only when we do can we build the capacity to lead.</h3>
+                <p>Teams take their cues from a calm leader. In Dr. Michael Platt’s research, groups whose heart rates synced were more likely to get it right.</p>
                 <img className="neuro__art" src="/art/ink/rebuild-oak.jpg" alt="Pen drawing of an oak sprig." width="537" height="760" loading="lazy" decoding="async" />
               </article>
             </div>
-            <p className="neuro__note">The alarm is faster than the decision. A slow exhale is one way back.<br />Balban et al., Cell Reports Medicine, 2023.</p>
-          </div>
-        </section>
-
-        <section className="section" id="work">
-          <div className="wrap reveal">
-            <p className="label">What we do</p>
-            <h2 className="h2">Each one starts with you.</h2>
-            <p className="lede">From you, to your team, to the institution.</p>
-            <div className="levels">
-              {LEVELS.map((level) => <Level key={level.id} level={level} />)}
-            </div>
+            <p className="neuro__note"><span>Edens et al., Nature, 2024;</span> <span>Balban et al., Cell Reports Medicine, 2023;</span> <span>Sharika et al., PNAS, 2024.</span></p>
           </div>
         </section>
 
         <section className="section section--sand" id="workshops">
           <div className="wrap reveal">
             <p className="label">Workshops</p>
-            <h2 className="h2">One hour. Three hours. A full day.</h2>
-            <p className="lede">Each length includes the one before it. Virtual or in person.</p>
+            <h2 className="h2">What we do</h2>
+            <p className="lede workshops-intro">We host customized leadership workshops for organizations. They’re grounded in the neuroscience of the pause, and they’re built to drive culture change.</p>
+            <p className="workshop-custom">Every engagement is built around your company’s real challenges, decisions, and culture — virtual or in person.</p>
+            <PyramidModel />
             <div className="workshops">
               {WORKSHOPS.map((item) => (
-                <article key={item.time} className="workshop">
-                  <h3>{item.time}</h3>
-                  <p className="span">{item.name}</p>
-                  <dl>
-                    <div>
-                      <dt>Includes</dt>
-                      <dd>{item.includes}</dd>
-                    </div>
-                    <div>
-                      <dt>Walk away with</dt>
-                      <dd>{item.walk}</dd>
-                    </div>
-                    <div>
-                      <dt>Outcome</dt>
-                      <dd>{item.outcome}</dd>
-                    </div>
-                  </dl>
+                <article key={item.id} className="workshop" id={item.id}>
+                  {item.alias ? <span id={item.alias} className="sr-only">{item.name}</span> : null}
+                  <div className="workshop__head">
+                    <h3>{item.name}</h3>
+                    <p className="span">{item.time}</p>
+                    <p className="workshop__includes">{item.includes}</p>
+                    <item.Spot />
+                  </div>
+                  <div className="workshop__body">
+                    <p className="workshop__shift">
+                      <span><span className="workshop__shift-k">From</span> {item.from}</span>
+                      <span className="workshop__arrow" aria-hidden="true">→</span>
+                      <span><span className="workshop__shift-k">To</span> {item.to}</span>
+                    </p>
+                    <p>{item.copy}</p>
+                    <p className="workshop__cite">{item.cite}</p>
+                  </div>
                 </article>
               ))}
             </div>
@@ -295,7 +169,7 @@ export default function PauseLab() {
 
         <section className="section section--sand" id="proof">
           <div className="wrap reveal">
-            <p className="label">From the programs</p>
+            <h2 className="label">From the programs</h2>
             <Testimonials />
           </div>
           <Logos />
@@ -316,31 +190,39 @@ export default function PauseLab() {
 
         <section className="section" id="who">
           <div className="wrap reveal">
-            <p className="label">Who we are</p>
+            <h2 className="label">Who we are</h2>
             <div className="founders">
               <article className="founder">
                 <div className="founder__frame">
-                  <img className="founder__photo" src="/art/tarun-portrait.jpg" alt="Tarun Galagali" width="200" height="316" />
+                  <img className="founder__photo" src="/art/tarun-portrait.jpg" alt="Tarun Galagali, CEO of Pause Lab" width="200" height="316" loading="lazy" decoding="async" />
                 </div>
-                <h2 className="h2">Tarun Galagali</h2>
-                <p className="cred__role">Founder, entrepreneur and product leader</p>
-                <p>Tarun is a founder, entrepreneur and product leader who spent years powering through before learning to pause. He and Dr. Michael Platt are writing <em>PAUSE</em> together, forthcoming from Basic Books (Hachette). Coming 2028.</p>
+                <h3 className="founder__name">Tarun Galagali</h3>
+                <p className="cred__role">CEO</p>
+                <p>Tarun is an exited founder and commercial product leader who helped scale Google Workspace from zero to 5 million paying businesses and built Talkspace’s B2B enterprise engine through its 2021 IPO. He founded Mandala, bootstrapped it to $900K in revenue, and sold its AI product to Lattice in 2026. A Forbes contributor, he is co-authoring <em>PAUSE</em> (Basic Books, 2028) with Dr. Michael Platt.</p>
               </article>
               <article className="founder">
                 <div className="founder__frame">
-                  <img className="founder__photo" src="/art/michael-portrait.jpg" alt="Dr. Michael Platt" width="640" height="569" />
+                  <img className="founder__photo" src="/art/michael-portrait.jpg" alt="Dr. Michael Platt, Chief Science Officer of Pause Lab" width="640" height="569" loading="lazy" decoding="async" />
                 </div>
-                <h2 className="h2">Dr. Michael Platt</h2>
+                <h3 className="founder__name">Dr. Michael Platt</h3>
                 <p className="cred__role">Chief Science Officer</p>
-                <p>Michael is a neuroscientist who directs the Wharton Neuroscience Initiative. He and Tarun are writing <em>PAUSE</em> together.</p>
+                <p>Michael is Director of the Wharton Neuroscience Initiative and James S. Riepe University Professor at Penn, holding appointments across Wharton, Medicine, and Psychology. Author of <em>The Leader’s Brain</em> and over 300 articles, he pioneered neuroeconomics and advises global companies, NASA, and NFL and NBA teams on decision-making under pressure. He and Tarun are co-authoring <em>PAUSE</em> (Basic Books, 2028).</p>
               </article>
               <article className="founder">
                 <div className="founder__frame">
-                  <img className="founder__photo" src="/art/angeli-portrait.jpg" alt="Angeli Patel" width="660" height="960" />
+                  <img className="founder__photo" src="/art/angeli-portrait.jpg" alt="Angeli Patel, Chief Strategy Officer of Pause Lab" width="660" height="960" loading="lazy" decoding="async" />
                 </div>
-                <h2 className="h2">Angeli Patel, J.D.</h2>
+                <h3 className="founder__name">Angeli Patel, J.D.</h3>
                 <p className="cred__role">Chief Strategy Officer</p>
-                <p>Angeli is a lawyer who heads the Berkeley Center for Law and Business at UC Berkeley. She advises Pause Lab on strategy, institutional partnerships, and executive leadership programs across business and law.</p>
+                <p>Angeli is Executive Director of the Berkeley Center for Law and Business at UC Berkeley Law, where she leads work on corporate strategy, governance, and AI. A practicing attorney formerly at Paul, Weiss and Jones Day, she previously advised the White House Office of Management and Budget, HHS, and the UN Global Compact. She leads strategy and institutional partnerships at Pause Lab.</p>
+              </article>
+              <article className="founder">
+                <div className="founder__frame">
+                  <img className="founder__photo" src="/art/brendan-portrait.jpg" alt="Dr. Brendan Chan, Head of Curriculum at Pause Lab" width="660" height="664" loading="lazy" decoding="async" />
+                </div>
+                <h3 className="founder__name">Dr. Brendan Chan</h3>
+                <p className="cred__role">Head of Curriculum</p>
+                <p>Brendan earned his Doctorate in Education Leadership from Harvard after nearly a decade on business and education teams at Google, where he served as Strategy Lead for global computer science education including CS First, reaching over 4 million students and 70,000 teachers worldwide. He began his career as a high school math teacher and leads curriculum design for Pause Lab’s leadership programs.</p>
               </article>
             </div>
           </div>
@@ -349,7 +231,7 @@ export default function PauseLab() {
         <section className="book-spread" id="book">
           <p className="book-spread__ghost" aria-hidden="true">PAUSE</p>
           <div className="wrap book-spread__layout reveal">
-            <img className="book-spread__cover" src="/art/pause-announcement.jpg" alt="PAUSE, the book Tarun Galagali and Dr. Michael Platt are writing. Founder and CEO of Pause Lab, Tarun Galagali. Basic Books and Hachette. Coming 2028." />
+            <img className="book-spread__cover" src="/art/pause-announcement.jpg" alt="PAUSE, the book Tarun Galagali and Dr. Michael Platt are writing. Basic Books and Hachette. Coming 2028." width="2100" height="2937" loading="lazy" decoding="async" />
             <div>
               <p className="label">We’re writing a book</p>
               <h2 className="h2">Coming 2028.</h2>
@@ -372,14 +254,14 @@ export default function PauseLab() {
         </section>
 
         <section className="statement" id="statement">
-          <p>The one job AI can’t replace is your nervous system.</p>
+          <p>The one job AI can’t do for you is regulating your nervous system.</p>
         </section>
 
         <section className="section inquire-band" id="inquire">
           <div className="wrap">
             <p className="label">Let’s connect</p>
             <h2 className="h2">We’d love to hear from you.</h2>
-            <p className="lede">Whether you’re curious about the newsletter or want to bring the Power of Pause workshop to your leaders, we’ll follow up.</p>
+            <p className="lede">Whether you’re curious about the newsletter or want to bring a Pause Lab leadership workshop to your leaders, we’ll follow up.</p>
             <InquireForm />
           </div>
         </section>
