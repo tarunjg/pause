@@ -69,6 +69,7 @@ createHttpServer(async (req, res) => {
   }
   const oldIssue = /^\/blog\/(?!rss\.xml$)([^/]+)$/.exec(url.pathname);
   if (oldIssue) return res.writeHead(308, { Location: `/newsletter/${oldIssue[1]}` }).end();
+  if (url.pathname === '/one-hour') return res.writeHead(308, { Location: '/overview' }).end();
 
   const match = route(url);
   if (!match) return vite.middlewares(req, res);

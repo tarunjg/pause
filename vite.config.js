@@ -39,6 +39,7 @@ function staticRouteHtml() {
         ['/newsletter', 'newsletter.html'],
         ['/connect', 'connect.html'],
         ['/blog', 'blog.html'],
+        ['/overview', 'overview.html'],
       ]
       await Promise.all(routes.map(([path, file]) => (
         writeFile(`${root}/${file}`, applyHead(html, pageForPath(path)))

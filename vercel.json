@@ -3,12 +3,20 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
-    { "source": "/blog/:slug((?!rss\\.xml$)[^/]+)", "destination": "/newsletter/:slug", "permanent": true }
+    { "source": "/blog/:slug((?!rss\\.xml$)[^/]+)", "destination": "/newsletter/:slug", "permanent": true },
+    { "source": "/one-hour", "destination": "/overview", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/pause-lab-one-hour-session.pdf",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }]
+    }
   ],
   "rewrites": [
     { "source": "/blog/rss.xml", "destination": "/api/blog/rss" },
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
     { "source": "/newsletter", "destination": "/newsletter.html" },
+    { "source": "/overview", "destination": "/overview.html" },
     { "source": "/connect", "destination": "/connect.html" },
     { "source": "/blog", "destination": "/blog.html" },
     { "source": "/newsletter/:slug", "destination": "/api/newsletter/issue?slug=:slug" },

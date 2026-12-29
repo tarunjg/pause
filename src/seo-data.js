@@ -183,6 +183,19 @@ export const PAGES = {
       publisher: { "@id": ORG_ID },
     },
   },
+  "/overview": {
+    title: "Pause Lab — The One-Hour Session",
+    description: "One hour for leaders and managers on the neuroscience of leadership. Virtual or in person.",
+    path: "/overview",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: "The One-Hour Session",
+      url: `${SITE_URL}/overview`,
+      isPartOf: { "@id": WEBSITE_ID },
+      publisher: { "@id": ORG_ID },
+    },
+  },
 };
 
 export function pageForPath(pathname) {
