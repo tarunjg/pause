@@ -43,8 +43,8 @@ const WORKSHOPS = [
     name: "Lead others",
     time: "3 hours",
     includes: "Builds on Lead yourself.",
-    from: "Tense or guarded conversations",
-    to: "Listening, adapting, and feedback people can use",
+    from: "Avoidant or tense conversations",
+    to: "Deep connection and trust",
     copy: "Leaders keep regulating themselves, then listen, adapt, and give feedback. Physiology falls into step in conversation, so a calm listener steadies the other person. They play back what they heard, check the story, and make appreciation specific.",
     cite: "Sharika, Thaikkandi, Nivedita & Platt, PNAS, 2024; Baumeister, Bratslavsky, Finkenauer & Vohs, 2001.",
     Spot: SpotConflict,
@@ -55,8 +55,8 @@ const WORKSHOPS = [
     name: "Lead through change",
     time: "6 hours",
     includes: "Builds on Lead yourself and Lead others.",
-    from: "Unsteady amid uncertainty and ambiguity",
-    to: "Steady and clear when the ground keeps moving",
+    from: "Unsteady amid uncertainty",
+    to: "Calm and operating with high agency",
     copy: "Uncertainty hijacks attention. Allowing a hard feeling lowers the body’s stress response, so leaders separate what happened from the story they add, sort what they can influence, and ask what is working.",
     cite: "Lindsay, Young, Smyth, Brown & Creswell, 2018; Lenow, Constantino, Daw & Phelps, 2017; Nolen-Hoeksema, Wisco & Lyubomirsky, 2008.",
     Spot: SpotReorg,
@@ -110,7 +110,7 @@ export default function PauseLab() {
 
         <section className="section" id="science">
           <div className="wrap reveal">
-            <h2 className="h2">The neuroscience of leadership.</h2>
+            <h2 className="h2">Why we exist</h2>
             <div className="neuro">
               <article>
                 <p className="neuro__n">01</p>
@@ -120,13 +120,13 @@ export default function PauseLab() {
               </article>
               <article>
                 <p className="neuro__n">02</p>
-                <h3>But we can learn to pause.</h3>
+                <h3>But even within the eye of the storm, we can learn how to pause.</h3>
                 <p>A deliberate pause switches on the parasympathetic system, the body’s calming side, so we can listen, choose and respond instead of react.</p>
                 <img className="neuro__art" src="/art/ink/pause-breath.jpg" alt="Pen drawing of a person breathing out, eyes closed." width="724" height="760" loading="lazy" decoding="async" />
               </article>
               <article>
                 <p className="neuro__n">03</p>
-                <h3>Then we rebuild the capacity to lead.</h3>
+                <h3>And when we do, we build the capacity to lead.</h3>
                 <p>Practiced over time, the pause becomes a capability. Clearer judgment, steadier presence, and teams that take their cues from a calm leader.</p>
                 <img className="neuro__art" src="/art/ink/rebuild-oak.jpg" alt="Pen drawing of an oak sprig." width="537" height="760" loading="lazy" decoding="async" />
               </article>
@@ -139,7 +139,7 @@ export default function PauseLab() {
           <div className="wrap reveal">
             <p className="label">Workshops</p>
             <h2 className="h2">What we do</h2>
-            <p className="lede workshops-intro">Our brains are wired for fear, and in organizations the only constant is change. Reorgs, AI-driven restructuring, M&amp;A integrations, rapid scaling, and strategy pivots put leaders in a sympathetic nervous system state, narrowing judgment and keeping them from acting in their own or their team’s best interest. There is an alternative path: pause within, between, and across organizations to cultivate sounder judgment and long-term resilience.</p>
+            <p className="lede workshops-intro">We host customized leadership workshops for organizations. They’re grounded in the neuroscience of the pause, and they’re built to drive culture change.</p>
             <p className="workshop-custom">Every engagement is built around your company’s real challenges, decisions, and culture — virtual or in person.</p>
             <PyramidModel />
             <div className="workshops">

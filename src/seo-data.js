@@ -75,7 +75,7 @@ const WORKSHOPS = [
     provider: { "@id": ORG_ID },
     timeRequired: "PT3H",
     educationalLevel: "Professional",
-    teaches: "How leaders move from tense or guarded conversations to listening, adapting, and giving feedback people can use.",
+    teaches: "How leaders move from avoidant or tense conversations to deep connection and trust.",
     coursePrerequisites: { "@id": `${SITE_URL}/#lead-yourself` },
     url: `${SITE_URL}/#lead-others`,
   },
@@ -87,7 +87,7 @@ const WORKSHOPS = [
     provider: { "@id": ORG_ID },
     timeRequired: "PT6H",
     educationalLevel: "Professional",
-    teaches: "How leaders move from feeling unsteady amid uncertainty and ambiguity to staying steady and clear when the ground keeps moving.",
+    teaches: "How leaders move from feeling unsteady amid uncertainty to being calm and operating with high agency.",
     coursePrerequisites: [
       { "@id": `${SITE_URL}/#lead-yourself` },
       { "@id": `${SITE_URL}/#lead-others` },
