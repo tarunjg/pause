@@ -11,30 +11,29 @@ export function PyramidModel() {
       <div className="pyramid__stage">
         <svg
           className="pyramid__art"
-          viewBox="0 0 560 420"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
           role="img"
           aria-labelledby="pyramid-title pyramid-desc"
         >
           <title id="pyramid-title">Pause Lab workshop pyramid</title>
           <desc id="pyramid-desc">
-            A sequential pyramid. Lead yourself is the widest foundation. Lead others sits above it. Lead through change is the apex and builds on both.
+            A pyramid in three tiers, rising to a point. Lead yourself is the widest tier, at the base. Lead others sits above it. Lead through change is at the top and builds on both.
           </desc>
-          <polygon points="214,28 346,28 392,128 168,128" fill={IVORY} stroke={INK} strokeWidth="1.7" />
-          <polygon points="168,128 392,128 456,246 104,246" fill={SAND} stroke={INK} strokeWidth="1.7" />
-          <polygon points="104,246 456,246 528,392 32,392" fill={INK} />
-          <path d="M280 128 V140" stroke={BLUE} strokeWidth="1.5" />
-          <path d="M280 246 V258" stroke={BLUE} strokeWidth="1.5" />
-          <path d="M268 140 L280 128 L292 140" fill="none" stroke={BLUE} strokeWidth="1.5" />
-          <path d="M268 258 L280 246 L292 258" fill="none" stroke={BLUE} strokeWidth="1.5" />
+          <polygon points="50,0 75,50 25,50" fill={IVORY} />
+          <polygon points="25,50 75,50 87.5,75 12.5,75" fill={SAND} />
+          <polygon points="12.5,75 87.5,75 100,100 0,100" fill={INK} />
+          <path d="M25 50 H75" stroke={INK} strokeWidth="1.7" vectorEffect="non-scaling-stroke" />
+          <polygon points="50,0 100,100 0,100" fill="none" stroke={INK} strokeWidth="1.7" strokeLinejoin="miter" vectorEffect="non-scaling-stroke" />
         </svg>
         <ol className="pyramid__bands">
           <li className="pyramid__band pyramid__band--apex">
-            <p className="pyramid__name">Lead through<br />change</p>
-            <p className="pyramid__meta">6 hours · Builds on both</p>
+            <p className="pyramid__name">Lead <br className="pyramid__break" />through<br />change</p>
+            <p className="pyramid__meta"><span>6 hours</span><span className="pyramid__dot"> · </span><span>Builds on both</span></p>
           </li>
           <li className="pyramid__band pyramid__band--mid">
             <p className="pyramid__name">Lead others</p>
-            <p className="pyramid__meta">3 hours · Builds on Lead yourself</p>
+            <p className="pyramid__meta"><span>3 hours</span><span className="pyramid__dot"> · </span><span>Builds on Lead yourself</span></p>
           </li>
           <li className="pyramid__band pyramid__band--base">
             <p className="pyramid__name">Lead yourself</p>

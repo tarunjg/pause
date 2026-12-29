@@ -108,7 +108,7 @@ h2.label { margin: 0 0 16px; font-family: var(--sans); font-size: 11px; font-wei
   font-family: var(--serif); font-size: 1.35rem; line-height: 1; color: var(--ink-blue);
 }
 .neuro .neuro__n { margin: 0 0 12px; font-size: 12px; letter-spacing: 0.18em; color: var(--ink-blue); }
-.neuro h3 { margin: 0 0 12px; font-family: var(--serif); font-size: clamp(1.55rem, 2.2vw, 1.9rem); font-weight: 400; color: var(--olive); }
+.neuro h3 { margin: 0 0 12px; font-family: var(--serif); font-size: clamp(1.55rem, 2.2vw, 1.9rem); font-weight: 400; line-height: 1.25; color: var(--olive); text-wrap: balance; }
 .neuro p { margin: 0; color: var(--ink); }
 .neuro__art { width: min(100%, 300px); height: auto; margin-top: 28px; mix-blend-mode: multiply; display: block; }
 .neuro__note { margin: 48px 0 0; max-width: 42rem; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--earth); line-height: 1.6; }
@@ -212,12 +212,14 @@ h2.label { margin: 0 0 16px; font-family: var(--sans); font-size: 11px; font-wei
   color: var(--ink);
 }
 .pyramid { margin: 36px 0 0; }
+/* The top tier is half the height, so its label sits where the triangle is wide enough to hold it. */
 .pyramid__stage {
   position: relative;
   width: min(100%, 560px);
+  aspect-ratio: 560 / 500;
   margin-inline: auto;
 }
-.pyramid__art { width: 100%; height: auto; display: block; }
+.pyramid__art { width: 100%; height: 100%; display: block; overflow: visible; }
 .pyramid__bands {
   list-style: none;
   margin: 0;
@@ -227,14 +229,16 @@ h2.label { margin: 0 0 16px; font-family: var(--sans); font-size: 11px; font-wei
 }
 .pyramid__band {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(78%, 280px);
+  inset-inline: 0;
+  height: 25%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   text-align: center;
 }
-.pyramid__band--apex { top: 10%; width: min(52%, 220px); }
-.pyramid__band--mid { top: 40%; }
-.pyramid__band--base { top: 70%; }
+.pyramid__band--apex { top: 0; height: 50%; justify-content: flex-end; padding-bottom: 7%; }
+.pyramid__band--mid { top: 50%; }
+.pyramid__band--base { top: 75%; }
 .pyramid__name {
   margin: 0;
   font-family: var(--serif);
@@ -245,12 +249,14 @@ h2.label { margin: 0 0 16px; font-family: var(--sans); font-size: 11px; font-wei
 }
 .pyramid__meta {
   margin: 4px 0 0;
-  font-size: clamp(11px, 2.4vw, 13px);
+  font-size: clamp(12px, 2.4vw, 13px);
+  line-height: 1.35;
   letter-spacing: 0.03em;
   color: var(--earth);
 }
 .pyramid__band--base .pyramid__name { color: var(--ivory); }
 .pyramid__band--base .pyramid__meta { color: #d5ddd8; }
+.pyramid__break { display: none; }
 .pyramid__caption { margin: 16px 0 0; max-width: 36rem; color: var(--earth); font-size: 15px; line-height: 1.5; }
 
 .workshops { display: grid; margin-top: 40px; }
@@ -422,17 +428,23 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; }
 @media (max-width: 799px) {
   .workshop__arrow { transform: rotate(90deg); justify-self: start; }
   .workshop__spot { width: min(100%, 200px); }
-  .pyramid__band { width: min(72%, 230px); }
-  .pyramid__band--apex { top: 8%; width: min(58%, 168px); }
-  .pyramid__name { font-size: clamp(0.98rem, 4.4vw, 1.2rem); }
-  .pyramid__band--apex .pyramid__name { font-size: clamp(0.9rem, 3.8vw, 1.08rem); }
-  .pyramid__band--apex .pyramid__meta { font-size: 10px; }
   .marquee__viewport {
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
     mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
   }
   .book-spread { padding-block: 88px; }
   .book-spread__cover { width: min(78vw, 280px); }
+}
+@media (max-width: 559px) {
+  .pyramid__stage { aspect-ratio: 327 / 372; }
+  .pyramid__band--apex { padding-bottom: 4%; }
+  .pyramid__break { display: inline; }
+  .pyramid__band--apex .pyramid__meta span { display: block; }
+  .pyramid__band--apex .pyramid__meta .pyramid__dot { display: none; }
+}
+@media (max-width: 359px) {
+  .pyramid__band--mid .pyramid__meta span { display: block; }
+  .pyramid__band--mid .pyramid__meta .pyramid__dot { display: none; }
 }
 @media (min-width: 800px) {
   .nav { display: flex; }
@@ -470,7 +482,8 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; }
   }
   .cred { grid-template-columns: 1fr 1fr; align-items: start; gap: 64px; }
   .proof { grid-template-columns: 1fr 1fr; gap: 40px; }
-  .neuro { grid-template-columns: repeat(3, 1fr); gap: 56px; }
+  .neuro { grid-template-columns: repeat(3, 1fr); gap: 0 56px; }
+  .neuro article { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
   .neuro article:not(:last-child)::after { content: "→"; position: absolute; top: -2px; right: -36px; margin: 0; }
   .book-spread__layout { grid-template-columns: 0.85fr 1.15fr; }
   .class, .book { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
