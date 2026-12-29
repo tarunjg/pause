@@ -109,9 +109,10 @@ h2.label { margin: 0 0 16px; font-family: var(--sans); font-size: 11px; font-wei
 }
 .neuro .neuro__n { margin: 0 0 12px; font-size: 12px; letter-spacing: 0.18em; color: var(--ink-blue); }
 .neuro h3 { margin: 0 0 12px; font-family: var(--serif); font-size: clamp(1.55rem, 2.2vw, 1.9rem); font-weight: 400; line-height: 1.25; color: var(--olive); text-wrap: balance; }
-.neuro p { margin: 0; color: var(--ink); }
+.neuro p { margin: 0; color: var(--ink); text-wrap: pretty; }
 .neuro__art { width: min(100%, 300px); height: auto; margin-top: 28px; mix-blend-mode: multiply; display: block; }
-.neuro__note { margin: 48px 0 0; max-width: 42rem; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--earth); line-height: 1.6; }
+.neuro__note span { display: inline-block; }
+.neuro__note { margin: 48px 0 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--earth); line-height: 1.6; }
 
 .cred__role { margin: 8px 0 0; color: var(--ink-blue); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
 .founders {
@@ -436,6 +437,7 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; }
   .book-spread__cover { width: min(78vw, 280px); }
 }
 @media (max-width: 559px) {
+  .neuro__note { letter-spacing: 0.08em; }
   .pyramid__stage { aspect-ratio: 327 / 372; }
   .pyramid__band--apex { padding-bottom: 4%; }
   .pyramid__break { display: inline; }
