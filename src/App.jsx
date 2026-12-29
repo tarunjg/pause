@@ -115,19 +115,19 @@ export default function PauseLab() {
               <article>
                 <p className="neuro__n">01</p>
                 <h3>Our nervous systems are wired for fear.</h3>
-                <p>Our fight-or-flight system is about 500 million years old. Under pressure, it takes over before our thinking does. It narrows attention, shortens patience, and makes us react.</p>
+                <p>Our fight-or-flight system is about 500 million years old. Under pressure, it moves before we think.</p>
                 <img className="neuro__art" src="/art/ink/fear-brain.jpg" alt="Pen drawing of a brain in section." width="760" height="695" loading="lazy" decoding="async" />
               </article>
               <article>
                 <p className="neuro__n">02</p>
                 <h3>But even our ancient monkey minds can learn how to pause.</h3>
-                <p>A long, slow exhale turns on the body’s calming system, so we can listen and choose instead of react. In a month-long study, five minutes a day of this kind of breathing lifted people’s mood more than mindfulness meditation did.</p>
+                <p>A slow exhale calms the body. In one study, five minutes a day lifted mood more than mindfulness meditation.</p>
                 <img className="neuro__art" src="/art/ink/pause-breath.jpg" alt="Pen drawing of a person breathing out, eyes closed." width="724" height="760" loading="lazy" decoding="async" />
               </article>
               <article>
                 <p className="neuro__n">03</p>
                 <h3>Only when we do can we build the capacity to lead.</h3>
-                <p>Teams take their cues from a calm leader. In research by our own Dr. Michael Platt, groups whose heart rates moved in sync were more likely to make the right decision.</p>
+                <p>Teams take their cues from a calm leader. In Dr. Michael Platt’s research, groups whose heart rates synced were more likely to get it right.</p>
                 <img className="neuro__art" src="/art/ink/rebuild-oak.jpg" alt="Pen drawing of an oak sprig." width="537" height="760" loading="lazy" decoding="async" />
               </article>
             </div>
