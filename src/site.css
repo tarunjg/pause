@@ -437,6 +437,7 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; }
   .book-spread__cover { width: min(78vw, 280px); }
 }
 @media (max-width: 559px) {
+  .neuro__note { letter-spacing: 0.08em; }
   .pyramid__stage { aspect-ratio: 327 / 372; }
   .pyramid__band--apex { padding-bottom: 4%; }
   .pyramid__break { display: inline; }
