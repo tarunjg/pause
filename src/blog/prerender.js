@@ -31,6 +31,11 @@ function blockHtml(block) {
   if (block === "{% brain /%}") {
     return `<figure class="post__diagram"><img src="/stories/when-$hit-hits-the-fan/brain-stress-1.png" alt="Three-step blue-and-white diagram showing the amygdala detecting a threat, stress spreading while the prefrontal cortex weakens, and a pause helping the prefrontal cortex come back online." width="1600" height="1067"><figcaption>Under stress, the amygdala helps trigger the stress response and the prefrontal cortex weakens; a pause can help the planner come back online.</figcaption></figure>`;
   }
+  const heading = /^(#{2,3})\s+(.+)$/.exec(block);
+  if (heading) {
+    const Tag = heading[1].length === 2 ? "h2" : "h3";
+    return `<${Tag}>${inlineHtml(heading[2])}</${Tag}>`;
+  }
   const video = youtubeUrl(block);
   if (video) return `<p><a href="${escapeHtml(video)}">Watch the video</a></p>`;
   const takeaways = takeawaysFromBlock(block);
