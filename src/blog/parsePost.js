@@ -27,6 +27,8 @@ export function parsePost(source, fallbackSlug = "") {
     && !block.startsWith("{% takeaways")
     && !block.startsWith("**My key takeaways**")
     && !IMAGE.test(block)
+    && !/^#{1,6}\s/.test(block)
+    && block !== "{% brain /%}"
   )) || "";
 
   return {

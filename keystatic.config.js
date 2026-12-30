@@ -46,8 +46,10 @@ export default config({
         }),
         content: fields.markdoc({
           label: "Body",
+          description: "Start each section with a short heading. Keep the headings plain.",
           extension: "md",
           options: {
+            heading: [2, 3],
             image: {
               directory: "public/stories",
               publicPath: "/stories/",

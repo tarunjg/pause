@@ -5,6 +5,8 @@ author: Tarun Galagali
 label: Welcome to Pause Lab
 ---
 
+## A year of firsts
+
 2026 has been the most transformative year of my life, and there are a number of reasons for that. Chief among them is that I became a dad. In September, my wife and I welcomed our daughter into the world, and it has been a bundle of every emotion underneath the surface, but mostly abundant and resounding joy. It feels like I get to begin again alongside her.
 
 ![Tarun, Angeli, Gia and Rory in family astronaut costumes](/stories/when-$hit-hits-the-fan/welcome-family.jpg)
@@ -15,9 +17,13 @@ Meanwhile, life kept being life. We moved cities. I sold my company. Dr. Michael
 
 Some of it was dark. I lost my grandfather, who was my muse my whole life. The day before my daughter was born, we found out a family member needed surgery. More than once, life felt like it was moving too fast, and it was too much.
 
+## Meeting Jill
+
 One night on paternity leave, around 2 AM, I was holding my baby after a midnight feed and scrolling YouTube when my algorithm served me a video of Jill Heinerth. She's a cave diver with more than 7,000 dives, and the first person ever to swim into caves inside an Antarctic iceberg. She told the story of a dive where her safety line snapped, she couldn't see, and she lost her dive partner. She almost died. What got her out was simple: take one huge breath, drop the big picture, and do the next best thing. Just the next best thing.
 
 I thought it was pretty cool, so I reached out to her.
+
+## What happened in the cave
 
 When Jill walked me through that dive, the details stayed with me. She was holding the safety line in one hand and her partner, a scientist who had become stuck in a narrow passage, in the other. When the line broke, the piece Jill was holding led deeper into the cave. She pulled her partner free and patched the line, then lost track of her in water so cloudy she couldn't see.
 
@@ -33,6 +39,8 @@ All the work I'd been doing, first with Mandala and now with Pause and the book,
 
 Because the truth is, we don't have to pause when life is easy or life is good. We have to pause when $hit hits the fan.
 
+## Why overwhelm hits so hard
+
 Working on the book with Dr. Platt has helped me understand why moments like these are so hard. When we sense a threat, the amygdala, a small part of the brain involved in fear, helps trigger the body's stress response. The Yale researcher Amy Arnsten has reviewed how stress weakens the prefrontal cortex, the area behind your forehead that helps you plan and think before you act. Under stress, that part of the brain has a harder time doing its job, and faster, more automatic reactions gain ground. We can usually hold only a few things in mind at once. This year I was juggling a newborn, a move, selling my company and a book manuscript, so it's no surprise my brain felt full.
 
 {% brain /%}
@@ -47,6 +55,8 @@ Then you pick up your phone. I got lucky the night YouTube showed me Jill. On ot
 - [Doomscrolling](https://link.springer.com/article/10.1007/s11482-022-10110-7) is linked to higher psychological distress (Satici et al., 2023)
 
 In the [American Psychological Association's 2026 survey](https://www.apa.org/pubs/reports/stress-in-america/2026), 51% of U.S. adults felt too emotionally drained to stay engaged with everything happening in the world. Even if you're not a parent, even if you haven't experienced grief, even if you haven't actually had to go back to work, it's all there.
+
+## What comes next
 
 This year brought out the most vulnerable side of me, and as someone who's always gravitated toward writing, I've been reluctant to share the harder parts out loud. So in 2027, I'm going to build in public and do exactly that. I'll share the hard parts, and I'll ask founders, leaders, athletes and cave divers how they handled life when $hit hit the fan. It's all part of the work behind the book Dr. Platt and I are writing.
 

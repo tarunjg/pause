@@ -32,6 +32,17 @@ test('blog post: keeps the approved copy, including the literal $hit', () => {
   assert.match(post.body, /Satici et al\., 2023/);
   assert.match(post.body, /\{% brain \/%\}/);
   assert.equal(post.body.includes('## Sources'), false);
+  assert.deepEqual(
+    post.blocks.filter((block) => block.startsWith('## ')),
+    [
+      '## A year of firsts',
+      '## Meeting Jill',
+      '## What happened in the cave',
+      '## Why overwhelm hits so hard',
+      '## What comes next',
+    ],
+  );
+  assert.equal(post.firstParagraph.startsWith('2026 has been the most transformative year'), true);
   assert.equal(post.body.includes('[amygdala]('), false);
   assert.equal(post.body.includes('[[SUBSCRIBE_BUTTON]]'), false);
 });
@@ -43,6 +54,13 @@ test('blog post: prerendered HTML includes the article body', async () => {
   assert.match(html, /chattering monkeys/);
   assert.match(html, /brain-stress-1\.png/);
   assert.match(html, /Brady et al\., PNAS 2017/);
+  assert.match(html, /<h2>A year of firsts<\/h2>/);
+  assert.match(html, /<h2>Meeting Jill<\/h2>/);
+  assert.match(html, /<h2>What happened in the cave<\/h2>/);
+  assert.match(html, /<h2>Why overwhelm hits so hard<\/h2>/);
+  assert.match(html, /<h2>What comes next<\/h2>/);
+  assert.match(html, /<h2>My key takeaways<\/h2>/);
+  assert.equal(html.includes('<p>## '), false);
 });
 
 test('blog post: takeaways sit in their own block after the video', () => {
@@ -60,6 +78,14 @@ test('blog post: byline comes from frontmatter and defaults to Tarun Galagali', 
   assert.equal(DEFAULT_POST_AUTHOR, 'Tarun Galagali');
   assert.equal(parsePost(source.replace('author: Tarun Galagali\n', '')).author, 'Tarun Galagali');
   assert.equal(parsePost(source.replace('author: Tarun Galagali', 'author: Dr. Michael Platt')).author, 'Dr. Michael Platt');
+});
+
+test('blog post: Keystatic asks for section headings on new stories', async () => {
+  const config = await readFile(new URL('../keystatic.config.js', import.meta.url), 'utf8');
+  assert.match(config, /heading: \[2, 3\]/);
+  assert.match(config, /Start each section with a short heading/);
+  const template = await readFile(new URL('../src/blog/story-template.md', import.meta.url), 'utf8');
+  assert.match(template, /^## First section$/m);
 });
 
 test('blog post: description is the first paragraph and metadata uses the required title', () => {
