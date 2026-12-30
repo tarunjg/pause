@@ -13,7 +13,7 @@ export default function ConnectPage() {
         <div className="wrap">
           <p className="label">Let’s connect</p>
           <h1 className="h1">We’d love to hear from you.</h1>
-          <p className="lede">Whether you’re curious about The Wisdom Repository or want to bring a Pause Lab leadership workshop to your leaders, we’ll follow up.</p>
+          <p className="lede">Whether you’re curious about Nuggets of Wisdom or want to bring a Pause Lab leadership workshop to your leaders, we’ll follow up.</p>
           <InquireForm tone="light" />
           <p className="note">Or write to <a href="mailto:hello@pauselab.org">hello@pauselab.org</a></p>
         </div>

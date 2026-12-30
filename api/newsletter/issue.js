@@ -80,7 +80,7 @@ export default async function handler(req, res) {
     console.error('Issue query failed:', error);
     res.setHeader('Cache-Control', 'no-store');
     return res.status(503).send(notePage({
-      title: 'This issue isn’t loading.',
+      title: 'This story isn’t loading.',
       message: 'Please try again in a moment.',
       action: '<a class="btn" href="">Try again</a>',
     }));
@@ -89,9 +89,9 @@ export default async function handler(req, res) {
   if (!post) {
     res.setHeader('Cache-Control', 'no-store');
     return res.status(404).send(notePage({
-      title: 'We can’t find that issue.',
-      message: 'The link may be mistyped, or the issue may have moved.',
-      action: '<a class="btn" href="/newsletter">See The Wisdom Repository</a>',
+      title: 'We can’t find that story.',
+      message: 'The link may be mistyped, or the story may have moved.',
+      action: '<a class="btn" href="/newsletter">See Nuggets of Wisdom</a>',
     }));
   }
 
@@ -126,14 +126,14 @@ export default async function handler(req, res) {
     description,
     image,
     datePublished: post.sent_at || undefined,
-    author: { '@type': 'Person', name: 'Tarun Galagali', jobTitle: 'Co-author of Pause: The Neuroscience of Leadership' },
+    author: { '@type': 'Person', name: 'Tarun Galagali', jobTitle: 'Co-author' },
     publisher: {
       '@type': 'Organization', name: 'Pause Lab', url: SITE_URL,
       logo: { '@type': 'ImageObject', url: `${SITE_URL}/brand/pause-lab-horizontal-light.png` },
     },
   })}</script>`;
 
-  const byline = ['Tarun Galagali', 'Co-author with Dr. Michael Platt', formatDate(post.sent_at)].filter(Boolean).join(' · ');
+  const byline = ['Tarun Galagali', 'Co-author', formatDate(post.sent_at)].filter(Boolean).join(' · ');
   const cover = post.cover_image_url ? `<img class="cover" src="${meta.image}" alt="${meta.title}">` : '';
   const main = `
     <article>
