@@ -76,17 +76,32 @@ test('blog routing: the first story stays public and the old slug redirects', as
   assert.equal(rewrites[at('/keystatic')].destination, '/index.html');
 });
 
-test('repository list: notes of wisdom show the $hit post, then Jill on Forbes', async () => {
+test('repository list: Our Nuggets shows only the first on-site nugget', async () => {
   const { NOTES, NOTES_HEADING } = await import('../src/newsletter/notes.js');
-  assert.equal(NOTES_HEADING, 'Our notes of wisdom');
-  assert.equal(NOTES[0].title, 'When $hit Hits the Fan');
+  assert.equal(NOTES_HEADING, 'Our Nuggets');
+  assert.equal(NOTES.length, 1);
+  assert.equal(NOTES[0].title, 'Nugget Number 1: When $hit Hits the Fan');
   assert.equal(NOTES[0].href, '/blog/when-$hit-hits-the-fan');
-  assert.match(NOTES[0].preview, /^2026 has been the most transformative year of my life/);
-  assert.equal(NOTES[1].title, 'What a Cave Diver Does First When Something Goes Wrong');
-  assert.equal(NOTES[1].label, 'Forbes');
-  assert.equal(NOTES[1].external, true);
-  assert.equal(NOTES[1].href, 'https://www.forbes.com/sites/tarungalagali/2026/12/30/what-a-cave-diver-does-first-when-something-goes-wrong/');
-  assert.equal(NOTES[1].preview, 'Jill Heinerth has made more than 7,000 dives. When her safety line snapped deep in a cave, she did three things: took a breath, dropped the big picture, and did the next best thing.');
+  assert.equal(NOTES[0].preview, 'The year I became a dad, life kept throwing curveballs. Then at 2 AM I found Jill Heinerth, a cave diver whose safety line snapped deep underwater, and what she did next.');
+  assert.equal(NOTES[0].external, undefined);
+});
+
+test('Nuggets of Wisdom links open the on-site list at /blog', async () => {
+  const files = [
+    'src/SiteChrome.jsx',
+    'src/App.jsx',
+    'api/_lib/page.js',
+    'api/newsletter/issue.js',
+  ];
+  for (const file of files) {
+    const source = await readFile(new URL(`../${file}`, import.meta.url), 'utf8');
+    assert.doesNotMatch(source, /href="\/newsletter"[^>]*>\s*(?:\{REPOSITORY_NAME\}|Nuggets of Wisdom|See \{REPOSITORY_NAME\}|See Nuggets of Wisdom)/);
+  }
+  const chrome = await readFile(new URL('../src/SiteChrome.jsx', import.meta.url), 'utf8');
+  assert.match(chrome, /href="\/blog"[^>]*>\{REPOSITORY_NAME\}/);
+  const home = await readFile(new URL('../src/App.jsx', import.meta.url), 'utf8');
+  assert.match(home, /href="\/blog"/);
+  assert.doesNotMatch(home, /Stories, kept/);
 });
 
 test('repository: public pages use the Nuggets of Wisdom name and tagline', () => {

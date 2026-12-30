@@ -43,7 +43,7 @@ export function Header() {
           {LINKS.map(([id, label]) => (
             <a key={id} href={href(id)}>{label}</a>
           ))}
-          <a href="/newsletter" aria-current={pathname === "/newsletter" ? "page" : undefined}>{REPOSITORY_NAME}</a>
+          <a href="/blog" aria-current={pathname === "/blog" || pathname.startsWith("/blog/") ? "page" : undefined}>{REPOSITORY_NAME}</a>
           <SubscribeButton className="btn" />
           <a className="btn btn--fill" href={href("inquire")}>Inquire</a>
         </nav>
@@ -62,7 +62,7 @@ export function Header() {
         {LINKS.map(([id, label]) => (
           <a key={id} href={href(id)} onClick={() => setOpen(false)}>{label}</a>
         ))}
-        <a href="/newsletter" onClick={() => setOpen(false)}>{REPOSITORY_NAME}</a>
+        <a href="/blog" onClick={() => setOpen(false)}>{REPOSITORY_NAME}</a>
         <SubscribeButton className="btn" />
         <a href={href("inquire")} onClick={() => setOpen(false)}>Inquire</a>
       </nav>
@@ -78,7 +78,7 @@ export function Footer() {
           <img src="/brand/pause-lab-horizontal-light-720.png" alt="Pause Lab" width="720" height="174" />
         </a>
         <a href="mailto:hello@pauselab.org">hello@pauselab.org</a>
-        <a href="/newsletter">{REPOSITORY_NAME}</a>
+        <a href="/blog">{REPOSITORY_NAME}</a>
         <span>© {new Date().getFullYear()} Pause LLC</span>
       </div>
     </footer>
