@@ -46,7 +46,7 @@ export default config({
         }),
         content: fields.markdoc({
           label: "Body",
-          description: "Start each section with a short heading. Keep the headings plain.",
+          description: "Start each section with a short heading. Keep the headings plain. Put each link on one key word, or at most a short two-word term.",
           extension: "md",
           options: {
             heading: [2, 3],

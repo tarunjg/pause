@@ -41,7 +41,7 @@ Because the truth is, we don't have to pause when life is easy or life is good. 
 
 ## Why overwhelm hits so hard
 
-Working on the book with Dr. Platt has helped me understand why moments like these are so hard. When we sense a threat, the amygdala, a small part of the brain involved in fear, helps trigger the body's stress response. The Yale researcher Amy Arnsten has reviewed how stress weakens the prefrontal cortex, the area behind your forehead that helps you plan and think before you act. Under stress, that part of the brain has a harder time doing its job, and faster, more automatic reactions gain ground. We can usually hold only a few things in mind at once. This year I was juggling a newborn, a move, selling my company and a book manuscript, so it's no surprise my brain felt full.
+Working on the book with Dr. Platt has helped me understand why moments like these are so hard. When we sense a threat, the [amygdala](https://pubmed.ncbi.nlm.nih.gov/10845062/), a small part of the brain involved in fear, helps trigger the body's stress response. The Yale researcher Amy Arnsten has reviewed how stress [weakens](https://pmc.ncbi.nlm.nih.gov/articles/PMC2907136/) the prefrontal cortex, the area behind your forehead that helps you plan and think before you act. Under stress, that part of the brain has a harder time doing its job, and faster, more automatic reactions gain ground. We can usually hold only a [few](https://pubmed.ncbi.nlm.nih.gov/11515286/) things in mind at once. This year I was juggling a newborn, a move, selling my company and a book manuscript, so it's no surprise my brain felt full.
 
 {% brain /%}
 
@@ -49,12 +49,12 @@ I see this a lot in our trainings too. We start by asking everyone to share two 
 
 Then you pick up your phone. I got lucky the night YouTube showed me Jill. On other nights, you can open X and find someone predicting the end of the world, followed by political arguments. No matter how you lean, there's always another fight to watch.
 
-- [Moral, emotional language](https://pubmed.ncbi.nlm.nih.gov/28652356/) helps posts spread (Brady et al., PNAS 2017)
-- [Posts about the other political side](https://pubmed.ncbi.nlm.nih.gov/34162706/) get shared more (Rathje et al., PNAS 2021)
-- [Twitter's engagement algorithm](https://pubmed.ncbi.nlm.nih.gov/40070432/) amplified hostile political posts vs. a chronological feed (Milli et al., 2025)
-- [Doomscrolling](https://link.springer.com/article/10.1007/s11482-022-10110-7) is linked to higher psychological distress (Satici et al., 2023)
+- Moral, emotional language helps posts [spread](https://pubmed.ncbi.nlm.nih.gov/28652356/) (Brady et al., PNAS 2017)
+- Posts about the other political side get [shared](https://pubmed.ncbi.nlm.nih.gov/34162706/) more (Rathje et al., PNAS 2021)
+- Twitter's engagement algorithm [amplified](https://pubmed.ncbi.nlm.nih.gov/40070432/) hostile political posts vs. a chronological feed (Milli et al., 2025)
+- Doomscrolling is linked to higher psychological [distress](https://link.springer.com/article/10.1007/s11482-022-10110-7) (Satici et al., 2023)
 
-In the [American Psychological Association's 2026 survey](https://www.apa.org/pubs/reports/stress-in-america/2026), 51% of U.S. adults felt too emotionally drained to stay engaged with everything happening in the world. Even if you're not a parent, even if you haven't experienced grief, even if you haven't actually had to go back to work, it's all there.
+In the American Psychological Association's 2026 survey, [51%](https://www.apa.org/pubs/reports/stress-in-america/2026) of U.S. adults felt too emotionally drained to stay engaged with everything happening in the world. Even if you're not a parent, even if you haven't experienced grief, even if you haven't actually had to go back to work, it's all there.
 
 ## What comes next
 
