@@ -105,10 +105,9 @@ export default function PauseLab() {
                 <a className="btn btn--line" href="#workshops">See the work</a>
               </div>
             </div>
-            <a className="hero__repo" href="/newsletter">
+            <a className="hero__repo" href="/blog">
               <img className="hero__repo-mark" src="/brand/pause-lab-stacked-light-480.png" alt="" width="480" height="497" />
               <p className="label">{REPOSITORY_NAME}</p>
-              <p className="hero__repo-title">Stories, kept.</p>
               <p className="hero__repo-line">{REPOSITORY_TAGLINE}</p>
             </a>
           </div>
@@ -253,7 +252,7 @@ export default function PauseLab() {
             <div>
               <h2 className="h2">{REPOSITORY_NAME}.</h2>
               <p className="lede">{REPOSITORY_TAGLINE}</p>
-              <p className="signup__archive"><a href="/newsletter">See {REPOSITORY_NAME}</a></p>
+              <p className="signup__archive"><a href="/blog">See {REPOSITORY_NAME}</a></p>
             </div>
             <SubscribeButton className="btn btn--fill" />
           </div>
