@@ -5,6 +5,7 @@ export const SITE_URL = "https://www.pauselab.org";
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
+export const FIRST_POST_IMAGE = `${SITE_URL}/stories/when-$hit-hits-the-fan/welcome-family.jpg`;
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -194,21 +195,51 @@ export const PAGES = {
     ogType: "article",
     publishedTime: `${FIRST_POST_META.date}T00:00:00.000Z`,
     author: FIRST_POST_META.author,
+    image: FIRST_POST_IMAGE,
+    imageWidth: 1090,
+    imageHeight: 1362,
+    imageAlt: "Tarun, Angeli, Gia and Rory in family astronaut costumes",
     jsonLd: {
       "@context": "https://schema.org",
-      "@type": "Article",
-      headline: FIRST_POST_META.title,
-      description: FIRST_POST_META.description,
-      image: OG_IMAGE,
-      datePublished: FIRST_POST_META.date,
-      author: { "@type": "Person", name: FIRST_POST_META.author },
-      publisher: {
-        "@type": "Organization",
-        name: "Pause Lab",
-        url: SITE_URL,
-        logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/pause-lab-horizontal-light.png` },
-      },
-      mainEntityOfPage: `${SITE_URL}${FIRST_POST_META.path}`,
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": ORG_ID,
+          name: "Pause Lab",
+          url: SITE_URL,
+          logo: `${SITE_URL}/brand/pause-lab-horizontal-light.png`,
+        },
+        {
+          "@type": "Person",
+          "@id": `${SITE_URL}/#tarun-galagali`,
+          name: "Tarun Galagali",
+          jobTitle: "Co-author",
+        },
+        {
+          "@type": "Person",
+          "@id": `${SITE_URL}/#michael-platt`,
+          name: "Dr. Michael Platt",
+          jobTitle: "Co-author",
+        },
+        {
+          "@type": "Book",
+          name: "PAUSE",
+          author: [
+            { "@id": `${SITE_URL}/#tarun-galagali` },
+            { "@id": `${SITE_URL}/#michael-platt` },
+          ],
+        },
+        {
+          "@type": "BlogPosting",
+          headline: FIRST_POST_META.title,
+          description: FIRST_POST_META.description,
+          image: FIRST_POST_IMAGE,
+          datePublished: FIRST_POST_META.date,
+          author: { "@type": "Person", name: "Tarun Galagali", "@id": `${SITE_URL}/#tarun-galagali` },
+          publisher: { "@id": ORG_ID },
+          mainEntityOfPage: `${SITE_URL}${FIRST_POST_META.path}`,
+        },
+      ],
     },
   },
   "/overview": {

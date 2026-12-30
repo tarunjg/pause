@@ -1,5 +1,14 @@
 import { OG_IMAGE, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, canonicalUrl, pageForPath } from "./seo-data";
 
+function pageImage(page) {
+  return {
+    src: page.image || OG_IMAGE,
+    width: page.imageWidth || OG_IMAGE_WIDTH,
+    height: page.imageHeight || OG_IMAGE_HEIGHT,
+    alt: page.imageAlt || "Pause Lab — Better leaders start with a pause.",
+  };
+}
+
 function upsertMeta(selector, attributes) {
   let node = document.head.querySelector(selector);
   if (!node) {
@@ -57,16 +66,17 @@ export function applyPageSeo(pathname) {
   upsertMeta('meta[property="og:url"]', { property: "og:url", content: url });
   upsertMeta('meta[property="og:title"]', { property: "og:title", content: page.title });
   upsertMeta('meta[property="og:description"]', { property: "og:description", content: page.description });
-  upsertMeta('meta[property="og:image"]', { property: "og:image", content: OG_IMAGE });
-  upsertMeta('meta[property="og:image:width"]', { property: "og:image:width", content: String(OG_IMAGE_WIDTH) });
-  upsertMeta('meta[property="og:image:height"]', { property: "og:image:height", content: String(OG_IMAGE_HEIGHT) });
-  upsertMeta('meta[property="og:image:alt"]', { property: "og:image:alt", content: "Pause Lab — Better leaders start with a pause." });
+  const image = pageImage(page);
+  upsertMeta('meta[property="og:image"]', { property: "og:image", content: image.src });
+  upsertMeta('meta[property="og:image:width"]', { property: "og:image:width", content: String(image.width) });
+  upsertMeta('meta[property="og:image:height"]', { property: "og:image:height", content: String(image.height) });
+  upsertMeta('meta[property="og:image:alt"]', { property: "og:image:alt", content: image.alt });
 
   upsertMeta('meta[name="twitter:card"]', { name: "twitter:card", content: "summary_large_image" });
   upsertMeta('meta[name="twitter:title"]', { name: "twitter:title", content: page.title });
   upsertMeta('meta[name="twitter:description"]', { name: "twitter:description", content: page.description });
-  upsertMeta('meta[name="twitter:image"]', { name: "twitter:image", content: OG_IMAGE });
-  upsertMeta('meta[name="twitter:image:alt"]', { name: "twitter:image:alt", content: "Pause Lab — Better leaders start with a pause." });
+  upsertMeta('meta[name="twitter:image"]', { name: "twitter:image", content: image.src });
+  upsertMeta('meta[name="twitter:image:alt"]', { name: "twitter:image:alt", content: image.alt });
 
   upsertJsonLd(page.jsonLd);
 }

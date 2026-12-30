@@ -36,6 +36,15 @@ test('blog post: keeps the approved copy, including the literal $hit', () => {
   assert.equal(post.body.includes('[[SUBSCRIBE_BUTTON]]'), false);
 });
 
+test('blog post: prerendered HTML includes the article body', async () => {
+  const { prerenderPostHtml } = await import('../src/blog/prerender.js');
+  const html = prerenderPostHtml(source, 'when-$hit-hits-the-fan');
+  assert.match(html, /When \$hit Hits the Fan/);
+  assert.match(html, /chattering monkeys/);
+  assert.match(html, /brain-stress-1\.png/);
+  assert.match(html, /Brady et al\., PNAS 2017/);
+});
+
 test('blog post: takeaways sit in their own block after the video', () => {
   const videoAt = post.blocks.findIndex((block) => block.startsWith('{% youtube'));
   const takeaways = takeawaysFromBlock(post.blocks[videoAt + 1]);
@@ -92,6 +101,8 @@ test('repository list: Our Nuggets shows only the first on-site nugget', async (
   assert.equal(NOTES.length, 1);
   assert.equal(NOTES[0].title, 'Nugget Number 1: When $hit Hits the Fan');
   assert.equal(NOTES[0].href, '/blog/when-$hit-hits-the-fan');
+  assert.equal(NOTES[0].image, '/stories/when-$hit-hits-the-fan/jill-card.jpg');
+  assert.equal(NOTES[0].imageAlt, 'Jill Heinerth smiling at the camera, wearing glasses and a black Suunto beanie in front of a brick wall.');
   assert.equal(NOTES[0].preview, 'The year I became a dad, life kept throwing curveballs. Then at 2 AM I found Jill Heinerth, a cave diver whose safety line snapped deep underwater, and what she did next.');
   assert.equal(NOTES[0].external, undefined);
 });

@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
+import { track } from "@vercel/analytics";
 import { isValidEmail } from "../../api/_lib/text";
 import { REPOSITORY_NAME } from "../repository";
 
@@ -83,11 +84,6 @@ function SubscribeDialog({ onClose }) {
   const onSubmit = async (event) => {
     event.preventDefault();
     if (loading) return;
-    if (!name.trim()) {
-      setState({ kind: "invalid", message: "Please enter your name." });
-      nameRef.current?.focus();
-      return;
-    }
     if (!isValidEmail(email.trim())) {
       setState({ kind: "invalid", message: "Please enter a valid email address." });
       return;
@@ -100,7 +96,10 @@ function SubscribeDialog({ onClose }) {
         body: JSON.stringify({ email, firstName: name.trim() }),
       });
       const body = await response.json().catch(() => ({}));
-      if (response.ok) setState({ kind: "done", message: body.message || "You're subscribed." });
+      if (response.ok) {
+        track("subscribe_submit");
+        setState({ kind: "done", message: body.message || "You're subscribed." });
+      }
       else setState({ kind: "error", message: body.message || "Something went wrong. Please try again." });
     } catch {
       setState({ kind: "error", message: "We couldn’t reach the server. Please check your connection and try again." });
@@ -122,13 +121,12 @@ function SubscribeDialog({ onClose }) {
           <p className="modal__thanks" role="status">{state.message}</p>
         ) : (
           <form className="modal__form" onSubmit={onSubmit} noValidate>
-            <label htmlFor={`${id}-name`}>Name
+            <label htmlFor={`${id}-name`}>First name
               <input
                 ref={nameRef}
                 id={`${id}-name`}
-                name="name"
+                name="firstName"
                 autoComplete="given-name"
-                required
                 maxLength={80}
                 value={name}
                 onChange={(event) => { setName(event.target.value); setState({ kind: "idle", message: "" }); }}

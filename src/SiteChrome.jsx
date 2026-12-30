@@ -79,7 +79,7 @@ export function Footer() {
         </a>
         <a href="mailto:hello@pauselab.org">hello@pauselab.org</a>
         <a href="/blog">{REPOSITORY_NAME}</a>
-        <span>© {new Date().getFullYear()} Pause LLC</span>
+        <span>© {new Date().getFullYear()} Pause Lab LLC</span>
       </div>
     </footer>
   );

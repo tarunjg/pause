@@ -1,6 +1,7 @@
 import { supabase } from '../_lib/supabase.js';
 import { escapeHtml, excerpt } from '../_lib/text.js';
 import { SITE_URL, issueUrl } from '../_lib/site.js';
+import { FIRST_POST_META } from '../../src/blog/posts.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -24,7 +25,17 @@ export default async function handler(req, res) {
     return res.status(503).send('Feed is unavailable right now');
   }
 
-  const items = posts.map((post) => {
+  const nuggetUrl = escapeHtml(`${SITE_URL}${FIRST_POST_META.path}`);
+  const nugget = `
+    <item>
+      <title>${escapeHtml(FIRST_POST_META.title)}</title>
+      <link>${nuggetUrl}</link>
+      <guid isPermaLink="true">${nuggetUrl}</guid>
+      <pubDate>${new Date(`${FIRST_POST_META.date}T00:00:00.000Z`).toUTCString()}</pubDate>
+      <description>${escapeHtml(excerpt(FIRST_POST_META.description, 300))}</description>
+    </item>`;
+
+  const items = nugget + posts.map((post) => {
     const url = escapeHtml(issueUrl(post.slug));
     return `
     <item>
@@ -40,7 +51,7 @@ export default async function handler(req, res) {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Pause Lab</title>
-    <link>${escapeHtml(SITE_URL)}/newsletter</link>
+    <link>${escapeHtml(SITE_URL)}/blog</link>
     <description>Stories from our lives and the people we meet, written by Tarun Galagali and Dr. Michael Platt.</description>
     <language>en</language>
     <atom:link href="${escapeHtml(SITE_URL)}/blog/rss.xml" rel="self" type="application/rss+xml"/>${items}

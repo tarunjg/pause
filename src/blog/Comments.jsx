@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from "react";
+import { track } from "@vercel/analytics";
 
 function formatCommentDate(value) {
   const date = new Date(value);
@@ -49,6 +50,7 @@ export default function Comments({ slug }) {
         return;
       }
       if (data.comment) setComments((current) => [...current, data.comment]);
+      track("comment_submit");
       setFirstName("");
       setBody("");
       setStatus("Comment posted.");

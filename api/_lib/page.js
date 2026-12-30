@@ -105,7 +105,7 @@ export function page({ title, head = '', nav = '<a class="back" href="/newslette
     <a class="logo" href="/"><img src="/brand/pause-lab-horizontal-light-720.png" alt="Pause Lab" width="720" height="174"></a>
     <a href="mailto:hello@pauselab.org">hello@pauselab.org</a>
     <a href="/blog">Nuggets of Wisdom</a>
-    <span>© ${new Date().getFullYear()} Pause LLC</span>
+    <span>© ${new Date().getFullYear()} Pause Lab LLC</span>
   </footer>
   ${script}
 </body>
