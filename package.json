@@ -24,6 +24,7 @@
     "@vercel/speed-insights": "^2.1.1",
     "formidable": "^3.5.4",
     "openai": "^6.38.0",
+    "pg": "^8.23.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.30.3",

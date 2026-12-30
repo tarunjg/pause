@@ -20,7 +20,14 @@ async function tableReady() {
 }
 
 async function runSql() {
-  const endpoints = [`${url}/pg/query`, `${url}/postgres/v1/query`];
+  const names = Object.keys(process.env).filter((name) => /SUPABASE|POSTGRES|DATABASE|^PG/i.test(name)).sort();
+  console.log(`Database env names: ${names.join(', ') || 'none'}`);
+
+  const endpoints = [
+    `${url}/pg/query`,
+    `${url}/postgres/v1/query`,
+    'https://api.supabase.com/v1/projects/lwxbrztbuivcrzpdqrkq/database/query',
+  ];
   for (const endpoint of endpoints) {
     const response = await fetch(endpoint, {
       method: 'POST',
@@ -36,7 +43,18 @@ async function runSql() {
     if (response.ok) return true;
     console.log(text.slice(0, 180));
   }
-  return false;
+
+  const dbUrl = process.env.SUPABASE_DB_URL || process.env.POSTGRES_URL || process.env.DATABASE_URL;
+  if (!dbUrl) {
+    console.log('No Postgres connection string is set.');
+    return false;
+  }
+  const { default: pg } = await import('pg');
+  const client = new pg.Client({ connectionString: dbUrl, ssl: { rejectUnauthorized: false } });
+  await client.connect();
+  await client.query(sql);
+  await client.end();
+  return true;
 }
 
 if (!(await tableReady())) {
