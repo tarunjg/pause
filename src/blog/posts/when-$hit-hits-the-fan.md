@@ -53,9 +53,3 @@ This year brought out the most vulnerable side of me, and as someone who's alway
 I'm a dad. I'm also still a builder. I'm also still a writer.
 
 If you want more on what it's like to be a parent, to regulate your nervous system, to be a manager, to be a son, to be stuck in the messy middle of all of it, consider subscribing.
-
-## Sources
-
-- [Amygdala and the stress response](https://pubmed.ncbi.nlm.nih.gov/10845062/)
-- [Stress and the prefrontal cortex](https://pmc.ncbi.nlm.nih.gov/articles/PMC2907136/)
-- [How much we can hold in mind](https://pubmed.ncbi.nlm.nih.gov/11515286/)
