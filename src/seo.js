@@ -45,7 +45,13 @@ export function applyPageSeo(pathname) {
   upsertMeta('meta[name="robots"]', { name: "robots", content: robots });
   upsertLink("canonical", url);
 
-  upsertMeta('meta[property="og:type"]', { property: "og:type", content: "website" });
+  upsertMeta('meta[property="og:type"]', { property: "og:type", content: page.ogType || "website" });
+  if (page.publishedTime) {
+    upsertMeta('meta[property="article:published_time"]', { property: "article:published_time", content: page.publishedTime });
+  }
+  if (page.author) {
+    upsertMeta('meta[property="article:author"]', { property: "article:author", content: page.author });
+  }
   upsertMeta('meta[property="og:site_name"]', { property: "og:site_name", content: "Pause Lab" });
   upsertMeta('meta[property="og:locale"]', { property: "og:locale", content: "en_US" });
   upsertMeta('meta[property="og:url"]', { property: "og:url", content: url });

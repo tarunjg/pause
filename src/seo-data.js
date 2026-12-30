@@ -1,3 +1,5 @@
+import { FIRST_POST_META } from "./blog/posts.js";
+
 export const SITE_URL = "https://www.pauselab.org";
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 export const OG_IMAGE_WIDTH = 1200;
@@ -183,6 +185,30 @@ export const PAGES = {
       publisher: { "@id": ORG_ID },
     },
   },
+  [FIRST_POST_META.path]: {
+    title: FIRST_POST_META.pageTitle,
+    description: FIRST_POST_META.description,
+    path: FIRST_POST_META.path,
+    ogType: "article",
+    publishedTime: `${FIRST_POST_META.date}T00:00:00.000Z`,
+    author: FIRST_POST_META.author,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: FIRST_POST_META.title,
+      description: FIRST_POST_META.description,
+      image: OG_IMAGE,
+      datePublished: FIRST_POST_META.date,
+      author: { "@type": "Person", name: FIRST_POST_META.author },
+      publisher: {
+        "@type": "Organization",
+        name: "Pause Lab",
+        url: SITE_URL,
+        logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/pause-lab-horizontal-light.png` },
+      },
+      mainEntityOfPage: `${SITE_URL}${FIRST_POST_META.path}`,
+    },
+  },
   "/overview": {
     title: "Pause Lab — The One-Hour Session",
     description: "One hour for leaders and managers on the neuroscience of leadership. Virtual or in person.",
@@ -208,7 +234,16 @@ export function pageForPath(pathname) {
       jsonLd: null,
     };
   }
-  return PAGES[pathname] || PAGES["/"];
+  if (PAGES[pathname]) return PAGES[pathname];
+  if (pathname.startsWith("/blog/") && pathname !== "/blog/rss.xml") {
+    return {
+      title: "Notes — Pause Lab",
+      description: PAGES["/blog"].description,
+      path: pathname,
+      jsonLd: null,
+    };
+  }
+  return PAGES["/"];
 }
 
 export function canonicalUrl(path) {

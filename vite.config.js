@@ -13,17 +13,25 @@ function applyHead(html, page) {
   const title = escapeAttr(page.title)
   const description = escapeAttr(page.description)
   const json = JSON.stringify(page.jsonLd).replace(/</g, '\\u003c')
-  return html
-    .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
-    .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${description}" />`)
-    .replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`)
-    .replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`)
-    .replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${title}" />`)
-    .replace(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${description}" />`)
-    .replace(/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${OG_IMAGE}" />`)
-    .replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${title}" />`)
-    .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${description}" />`)
-    .replace(/<script type="application\/ld\+json" id="pause-jsonld">[\s\S]*?<\/script>/, `<script type="application/ld+json" id="pause-jsonld">${json}</script>`)
+  const article = [
+    page.publishedTime ? `<meta property="article:published_time" content="${escapeAttr(page.publishedTime)}" />` : "",
+    page.author ? `<meta property="article:author" content="${escapeAttr(page.author)}" />` : "",
+  ].filter(Boolean).join("\n    ")
+  const withArticle = article
+    ? html.replace("</head>", () => `    ${article}\n  </head>`)
+    : html
+  return withArticle
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${title}</title>`)
+    .replace(/<meta name="description" content="[^"]*" \/>/, () => `<meta name="description" content="${description}" />`)
+    .replace(/<link rel="canonical" href="[^"]*" \/>/, () => `<link rel="canonical" href="${url}" />`)
+    .replace(/<meta property="og:type" content="[^"]*" \/>/, () => `<meta property="og:type" content="${escapeAttr(page.ogType || "website")}" />`)
+    .replace(/<meta property="og:url" content="[^"]*" \/>/, () => `<meta property="og:url" content="${url}" />`)
+    .replace(/<meta property="og:title" content="[^"]*" \/>/, () => `<meta property="og:title" content="${title}" />`)
+    .replace(/<meta property="og:description" content="[^"]*" \/>/, () => `<meta property="og:description" content="${description}" />`)
+    .replace(/<meta property="og:image" content="[^"]*" \/>/, () => `<meta property="og:image" content="${OG_IMAGE}" />`)
+    .replace(/<meta name="twitter:title" content="[^"]*" \/>/, () => `<meta name="twitter:title" content="${title}" />`)
+    .replace(/<meta name="twitter:description" content="[^"]*" \/>/, () => `<meta name="twitter:description" content="${description}" />`)
+    .replace(/<script type="application\/ld\+json" id="pause-jsonld">[\s\S]*?<\/script>/, () => `<script type="application/ld+json" id="pause-jsonld">${json}</script>`)
 }
 
 // Link previews don't run JavaScript, so public routes need their own static heads.
@@ -39,6 +47,7 @@ function staticRouteHtml() {
         ['/newsletter', 'newsletter.html'],
         ['/connect', 'connect.html'],
         ['/blog', 'blog.html'],
+        ['/blog/when-shit-hits-the-fan', 'when-shit-hits-the-fan.html'],
         ['/overview', 'overview.html'],
       ]
       await Promise.all(routes.map(([path, file]) => (

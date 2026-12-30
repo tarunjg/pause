@@ -9,6 +9,7 @@ import PostsPage from './admin/PostsPage';
 import ContactsPage from './admin/ContactsPage';
 import ImagesPage from './admin/ImagesPage';
 import BlogIndexPage from './blog/BlogIndexPage';
+import BlogPostPage from './blog/BlogPostPage';
 import NewsletterPage from './newsletter/NewsletterPage';
 
 const router = createBrowserRouter([
@@ -16,6 +17,7 @@ const router = createBrowserRouter([
   { path: '/connect', element: <ConnectPage /> },
   { path: '/overview', element: <OverviewPage /> },
   { path: '/blog', element: <BlogIndexPage /> },
+  { path: '/blog/:slug', element: <BlogPostPage /> },
   { path: '/newsletter', element: <NewsletterPage /> },
   {
     path: '/admin',
