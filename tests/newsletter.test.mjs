@@ -204,7 +204,7 @@ test('sitemap: lists public routes and published issues', async () => {
   assert.match(body, /<loc>https:\/\/www\.pauselab\.org\/connect<\/loc>/);
   assert.match(body, /<loc>https:\/\/www\.pauselab\.org\/newsletter<\/loc>/);
   assert.match(body, /<loc>https:\/\/www\.pauselab\.org\/blog<\/loc>/);
-  assert.match(body, /<loc>https:\/\/www\.pauselab\.org\/blog\/when-shit-hits-the-fan<\/loc>/);
+  assert.match(body, /<loc>https:\/\/www\.pauselab\.org\/blog\/when-\$hit-hits-the-fan<\/loc>/);
   assert.match(body, /<loc>https:\/\/www\.pauselab\.org\/newsletter\/the-breath-before-the-meeting<\/loc>/);
   assert.doesNotMatch(body, /secret-draft|\/admin/);
 });

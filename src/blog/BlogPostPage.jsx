@@ -5,19 +5,24 @@ import { formatDate } from "../../api/_lib/text";
 import { Footer, Header } from "../SiteChrome";
 import PostBody from "./PostBody";
 import { parsePost } from "./parsePost";
-import firstPostSource from "./posts/when-shit-hits-the-fan.md?raw";
-import { postForSlug } from "./posts";
+import firstPostSource from "./posts/when-dollar-hit-hits-the-fan.md?raw";
+import { FIRST_POST_META, normalizeSlug, postForSlug, postPath } from "./posts";
 
 const FIRST_POST = parsePost(firstPostSource);
 
 export default function BlogPostPage() {
   const { slug } = useParams();
-  const listed = postForSlug(slug);
-  const post = listed?.slug === FIRST_POST.slug ? FIRST_POST : null;
+  const normalized = normalizeSlug(slug);
+  const listed = postForSlug(normalized);
+  const post = listed?.slug === FIRST_POST.slug ? { ...FIRST_POST, author: listed.author || FIRST_POST.author } : null;
 
   useEffect(() => {
+    if (normalized === FIRST_POST_META.legacySlug) {
+      window.location.replace(postPath(FIRST_POST_META.slug));
+      return;
+    }
     if (!post) window.location.replace(`/newsletter/${encodeURIComponent(slug || "")}`);
-  }, [post, slug]);
+  }, [normalized, post, slug]);
 
   if (!post) return null;
 

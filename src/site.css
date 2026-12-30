@@ -88,6 +88,22 @@ h2.label { margin: 0 0 16px; font-family: var(--sans); font-size: 11px; font-wei
 .hero em { font-style: italic; color: var(--ink-blue); }
 .hero .lede { margin-inline: auto; max-width: 34rem; }
 .hero__art { width: min(460px, 100%); height: auto; margin-top: 32px; display: block; }
+.hero__repo {
+  display: block;
+  width: min(420px, 100%);
+  margin-top: 32px;
+  padding: 36px 32px 32px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.28), transparent 42%),
+    var(--sand);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  text-align: left;
+  color: inherit;
+}
+.hero__repo-mark { width: 92px; height: auto; margin: 0 0 22px -6px; mix-blend-mode: multiply; }
+.hero__repo-title { margin: 0; font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.1rem); line-height: 1.02; color: var(--olive); }
+.hero__repo-line { margin: 16px 0 0; max-width: 28rem; color: var(--earth); font-size: 1.02rem; line-height: 1.55; }
 .hero.is-live em { display: inline-block; transform-origin: center bottom; animation: breath 4s cubic-bezier(.22, .7, .3, 1) both; }
 .hero.is-live .hero__art {
   -webkit-mask-image: linear-gradient(105deg, #000 0%, #000 42%, transparent 58%);
@@ -447,6 +463,7 @@ h2.label { margin: 0 0 16px; font-family: var(--sans); font-size: 11px; font-wei
 html.can-reveal .reveal { transition: opacity 0.55s ease, transform 0.55s ease; }
 html.can-reveal .reveal.reveal--wait { opacity: 0; transform: translateY(10px); }
 html.can-reveal .reveal.is-in { opacity: 1; transform: none; }
+.nav a[href="/newsletter"] { max-width: 14rem; }
 
 @media (max-width: 799px) {
   .workshop__arrow { transform: rotate(90deg); justify-self: start; }
@@ -496,6 +513,7 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; }
   .hero .lede { margin-inline: 0; }
   .btn-row { justify-content: flex-start; }
   .site .hero__art { width: 125%; max-width: none; min-width: 0; margin: 0; justify-self: start; }
+  .hero__repo { margin-top: 0; justify-self: end; width: min(100%, 420px); }
   .founders { gap: 72px 56px; }
   .founder__name { font-size: clamp(2rem, 3.4vw, 2.55rem); }
   .founder__frame { margin-bottom: 28px; }

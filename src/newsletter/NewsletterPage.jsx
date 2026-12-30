@@ -1,11 +1,12 @@
 import { useEffect } from "react";
 import "../site.css";
+import { REPOSITORY_NAME, REPOSITORY_TAGLINE } from "../repository";
 import { Footer, Header } from "../SiteChrome";
 import IssueList from "./IssueList";
 import SubscribeForm from "./SubscribeForm";
 
 export default function NewsletterPage() {
-  useEffect(() => { document.title = "The Pause newsletter — Pause Lab"; }, []);
+  useEffect(() => { document.title = `${REPOSITORY_NAME} — Pause Lab`; }, []);
   return (
     <div className="site">
       <a className="skip" href="#main">Skip to content</a>
@@ -14,8 +15,8 @@ export default function NewsletterPage() {
         <section className="wrap letter">
           <div className="letter__copy">
             <img className="letter__crest" src="/brand/pause-lab-stacked-light-480.png" alt="Pause Lab" width="480" height="497" />
-            <h1 className="h1">The Pause newsletter.</h1>
-            <p className="lede">Neuroscience, stories from the leaders we train, and news of the book. Written by Tarun Galagali.</p>
+            <h1 className="h1">{REPOSITORY_NAME}.</h1>
+            <p className="lede">{REPOSITORY_TAGLINE}</p>
             <SubscribeForm />
           </div>
           <img className="letter__art" src="/art/ink/pause-breath.jpg" alt="Pen drawing of a person breathing out, eyes closed." width="724" height="760" />

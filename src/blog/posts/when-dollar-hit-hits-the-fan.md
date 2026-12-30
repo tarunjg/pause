@@ -2,7 +2,7 @@
 title: When $hit Hits the Fan
 date: 2026-12-30
 author: Tarun Galagali
-slug: when-shit-hits-the-fan
+slug: when-$hit-hits-the-fan
 post_number: 1
 ---
 

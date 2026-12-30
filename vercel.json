@@ -3,7 +3,8 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
-    { "source": "/blog/:slug((?!rss\\.xml$|when-shit-hits-the-fan$)[^/]+)", "destination": "/newsletter/:slug", "permanent": true },
+    { "source": "/blog/when-shit-hits-the-fan", "destination": "/blog/when-$hit-hits-the-fan", "permanent": true },
+    { "source": "/blog/:slug((?!rss\\.xml$|when-shit-hits-the-fan$|when-\\$hit-hits-the-fan$|when-%24hit-hits-the-fan$)[^/]+)", "destination": "/newsletter/:slug", "permanent": true },
     { "source": "/one-hour", "destination": "/overview", "permanent": true }
   ],
   "headers": [
@@ -19,7 +20,8 @@
     { "source": "/overview", "destination": "/overview.html" },
     { "source": "/connect", "destination": "/connect.html" },
     { "source": "/blog", "destination": "/blog.html" },
-    { "source": "/blog/when-shit-hits-the-fan", "destination": "/when-shit-hits-the-fan.html" },
+    { "source": "/blog/when-$hit-hits-the-fan", "destination": "/when-dollar-hit-hits-the-fan.html" },
+    { "source": "/blog/when-%24hit-hits-the-fan", "destination": "/when-dollar-hit-hits-the-fan.html" },
     { "source": "/newsletter/:slug", "destination": "/api/newsletter/issue?slug=:slug" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],

@@ -69,7 +69,10 @@ createHttpServer(async (req, res) => {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     return res.end(localLogo(emailPreview(url.pathname)));
   }
-  const oldIssue = /^\/blog\/(?!rss\.xml$|when-shit-hits-the-fan$)([^/]+)$/.exec(url.pathname);
+  if (url.pathname === '/blog/when-shit-hits-the-fan') {
+    return res.writeHead(308, { Location: '/blog/when-$hit-hits-the-fan' }).end();
+  }
+  const oldIssue = /^\/blog\/(?!rss\.xml$|when-shit-hits-the-fan$|when-\$hit-hits-the-fan$|when-%24hit-hits-the-fan$)([^/]+)$/.exec(url.pathname);
   if (oldIssue) return res.writeHead(308, { Location: `/newsletter/${oldIssue[1]}` }).end();
   if (url.pathname === '/one-hour') return res.writeHead(308, { Location: '/overview' }).end();
 

@@ -1,7 +1,7 @@
 import { supabase } from './_lib/supabase.js';
 import { SITE_URL, issueUrl } from './_lib/site.js';
 
-const STATIC_PATHS = ['/', '/connect', '/newsletter', '/blog', '/blog/when-shit-hits-the-fan'];
+const STATIC_PATHS = ['/', '/connect', '/newsletter', '/blog', '/blog/when-$hit-hits-the-fan'];
 
 const escapeXml = (value) => String(value)
   .replace(/&/g, '&amp;')

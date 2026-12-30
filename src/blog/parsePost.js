@@ -1,3 +1,5 @@
+import { DEFAULT_POST_AUTHOR } from "../repository.js";
+
 const FRONTMATTER = /^---\n([\s\S]*?)\n---\n\n([\s\S]*)$/;
 const FIELD = /^([a-z_]+):\s*(.*)$/;
 
@@ -21,7 +23,7 @@ export function parsePost(source) {
   return {
     title: meta.title,
     date: meta.date,
-    author: meta.author,
+    author: String(meta.author ?? "").trim() || DEFAULT_POST_AUTHOR,
     slug: meta.slug,
     postNumber: Number(meta.post_number),
     body,

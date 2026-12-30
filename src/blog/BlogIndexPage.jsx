@@ -1,5 +1,6 @@
 import "../site.css";
 import { formatDate } from "../../api/_lib/text";
+import { REPOSITORY_NAME, REPOSITORY_TAGLINE } from "../repository";
 import { Footer, Header } from "../SiteChrome";
 import { POSTS, postPath } from "./posts";
 
@@ -10,9 +11,9 @@ export default function BlogIndexPage() {
       <Header />
       <main id="main" className="connect">
         <div className="wrap">
-          <p className="label">Notes</p>
+          <p className="label">{REPOSITORY_NAME}</p>
           <h1 className="h1">From the practice.</h1>
-          <p className="lede">Writing from the work. <a href="/newsletter">Subscribe to the newsletter</a></p>
+          <p className="lede">{REPOSITORY_TAGLINE} <a href="/newsletter">Subscribe</a></p>
           <ul className="issues">
             {POSTS.map((post) => (
               <li key={post.slug}>

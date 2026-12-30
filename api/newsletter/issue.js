@@ -91,7 +91,7 @@ export default async function handler(req, res) {
     return res.status(404).send(notePage({
       title: 'We can’t find that issue.',
       message: 'The link may be mistyped, or the issue may have moved.',
-      action: '<a class="btn" href="/newsletter">See all issues</a>',
+      action: '<a class="btn" href="/newsletter">See The Wisdom Repository</a>',
     }));
   }
 
