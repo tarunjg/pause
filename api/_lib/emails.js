@@ -226,10 +226,14 @@ export function newsletterEmail({
 
 const FIRST_POST_URL = 'https://www.pauselab.org/blog/when-$hit-hits-the-fan';
 
-// The pop-up asks for a name. Greet with the first word, or "there" if it's blank.
+// The pop-up asks for an optional first name. Greet with the first word, or just "Hey," if it's blank.
 export function greetingFirstName(name) {
-  const first = String(name ?? '').trim().split(/\s+/)[0] || '';
-  return first || 'there';
+  return String(name ?? '').trim().split(/\s+/)[0] || '';
+}
+
+export function welcomeGreeting(name) {
+  const first = greetingFirstName(name);
+  return first ? `Hey ${first},` : 'Hey,';
 }
 
 /**
@@ -237,10 +241,10 @@ export function greetingFirstName(name) {
  * copy, with no logo or banner. The inquire form still uses welcomeEmail.
  */
 export function newsletterWelcomeEmail(firstName, unsubscribeUrl) {
-  const name = greetingFirstName(firstName);
-  const subject = 'Welcome to Nuggets of Wisdom';
+  const greeting = welcomeGreeting(firstName);
+  const subject = 'Welcome to Pause Lab';
   const paragraphs = [
-    `Hey ${name},`,
+    greeting,
     "Thanks for subscribing. Over this next year, I'll be sending out a little nugget of wisdom every week: stories from my life, and from the founders, leaders, athletes and cave divers Dr. Michael Platt and I meet while writing our book on the power of pausing.",
     `If you missed the first one, it's here: When $hit Hits the Fan (${FIRST_POST_URL})`,
     "I hope you'll enjoy following the journey. And if anything ever hits home, just hit reply. It comes straight to me.",
@@ -248,7 +252,7 @@ export function newsletterWelcomeEmail(firstName, unsubscribeUrl) {
   ];
   const text = `${paragraphs.join('\n\n')}\n\nUnsubscribe: ${unsubscribeUrl}`;
   const htmlParagraphs = [
-    `<p>Hey ${escapeHtml(name)},</p>`,
+    `<p>${escapeHtml(greeting)}</p>`,
     `<p>Thanks for subscribing. Over this next year, I'll be sending out a little nugget of wisdom every week: stories from my life, and from the founders, leaders, athletes and cave divers Dr. Michael Platt and I meet while writing our book on the power of pausing.</p>`,
     `<p>If you missed the first one, it's here: <a href="${FIRST_POST_URL}">When $hit Hits the Fan</a></p>`,
     `<p>I hope you'll enjoy following the journey. And if anything ever hits home, just hit reply. It comes straight to me.</p>`,

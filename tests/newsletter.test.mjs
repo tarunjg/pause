@@ -12,7 +12,7 @@ const [posts, rss, subscribe, issue, unsubscribe, connect, send, testSend, cron,
   'import-contacts', 'admin/posts', 'admin/posts/[id]', 'sitemap',
 ].map(load));
 const { publishPost, sendIssue } = await import('../api/_lib/deliver.js');
-const { newsletterEmail, welcomeEmail, newsletterWelcomeEmail, greetingFirstName, inlineBodyStyles } = await import('../api/_lib/emails.js');
+const { newsletterEmail, welcomeEmail, newsletterWelcomeEmail, greetingFirstName, welcomeGreeting, inlineBodyStyles } = await import('../api/_lib/emails.js');
 const { parseVideo } = await import('../api/_lib/video.js');
 const { excerpt, isValidEmail, slugify } = await import('../api/_lib/text.js');
 const { setSessionCookie } = await import('../api/_lib/auth.js');
@@ -109,17 +109,18 @@ test('subscribe: saves a new contact and sends one welcome email', async () => {
   assert.equal(fakes.emails[0].to, 'maya@example.com');
   assert.equal(fakes.emails[0].from, 'Tarun Galagali <tarun@pauselab.org>');
   assert.equal(fakes.emails[0].reply_to, 'Tarun Galagali <tarun@pauselab.org>');
-  assert.equal(fakes.emails[0].subject, 'Welcome to Nuggets of Wisdom');
+  assert.equal(fakes.emails[0].subject, 'Welcome to Pause Lab');
   assert.match(fakes.emails[0].text, /^Hey Maya,/);
   assert.match(fakes.emails[0].text, /When \$hit Hits the Fan/);
   assert.doesNotMatch(fakes.emails[0].html, /PAUSE LAB|pause-lab-email/);
   assert.ok(fakes.emails[0].html.includes(`/api/unsubscribe?token=${contact.unsubscribe_token}`));
 });
 
-test('subscribe: first name is optional and the greeting falls back to there', async () => {
+test('subscribe: first name is optional and a blank name greets with Hey,', async () => {
   assert.equal((await signup({ email: 'a@example.com' })).status, 200);
   assert.equal(fakes.db.contacts[0].first_name, null);
-  assert.match(fakes.emails[0].text, /^Hey there,/);
+  assert.match(fakes.emails[0].text, /^Hey,\n/);
+  assert.doesNotMatch(fakes.emails[0].text, /Hey there,/);
 });
 
 test('subscribe: a full name greets with the first word only', async () => {
@@ -429,10 +430,15 @@ test('newsletter email: styles every editor element inline', () => {
 
 test('newsletter welcome: uses the first word, the approved copy, and no banner', () => {
   assert.equal(greetingFirstName('  Maya Chen '), 'Maya');
-  assert.equal(greetingFirstName(''), 'there');
-  assert.equal(greetingFirstName(null), 'there');
+  assert.equal(greetingFirstName(''), '');
+  assert.equal(greetingFirstName(null), '');
+  assert.equal(welcomeGreeting('Maya Chen'), 'Hey Maya,');
+  assert.equal(welcomeGreeting(''), 'Hey,');
+  assert.equal(newsletterWelcomeEmail('', 'https://x.test/u').text.startsWith('Hey,\n'), true);
   const { subject, html, text } = newsletterWelcomeEmail('Maya Chen', 'https://www.pauselab.org/api/unsubscribe?token=abc');
-  assert.equal(subject, 'Welcome to Nuggets of Wisdom');
+  assert.equal(subject, 'Welcome to Pause Lab');
+  assert.doesNotMatch(text, /Welcome to Nuggets of Wisdom/);
+  assert.doesNotMatch(html, /Welcome to Nuggets of Wisdom/);
   assert.match(text, /^Hey Maya,\n\nThanks for subscribing\./);
   assert.match(text, /I hope you'll enjoy following the journey\./);
   assert.match(text, /When \$hit Hits the Fan \(https:\/\/www\.pauselab\.org\/blog\/when-\$hit-hits-the-fan\)/);
