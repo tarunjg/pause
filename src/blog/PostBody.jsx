@@ -8,14 +8,19 @@ const BRAIN_SRC = "/stories/when-$hit-hits-the-fan/brain-stress-1.png";
 function BrainDiagram() {
   const [visible, setVisible] = useState(false);
   return (
-    <img
-      className="post__photo"
-      src={BRAIN_SRC}
-      alt="How stress affects the brain"
-      style={visible ? undefined : { display: "none" }}
-      onLoad={() => setVisible(true)}
-      onError={() => setVisible(false)}
-    />
+    <figure className="post__diagram" hidden={!visible}>
+      <a href={BRAIN_SRC} target="_blank" rel="noopener noreferrer">
+        <img
+          src={BRAIN_SRC}
+          alt="Three-step blue-and-white diagram showing the amygdala detecting a threat, stress spreading while the prefrontal cortex weakens, and a pause helping the prefrontal cortex come back online."
+          width="1600"
+          height="1067"
+          onLoad={() => setVisible(true)}
+          onError={() => setVisible(false)}
+        />
+      </a>
+      <figcaption>Under stress, the amygdala helps trigger the stress response and the prefrontal cortex weakens; a pause can help the planner come back online.</figcaption>
+    </figure>
   );
 }
 

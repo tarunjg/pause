@@ -31,7 +31,7 @@ test('blog post: keeps the approved copy, including the literal $hit', () => {
   assert.match(post.body, /Milli et al\., 2025/);
   assert.match(post.body, /Satici et al\., 2023/);
   assert.match(post.body, /\{% brain \/%\}/);
-  assert.match(post.body, /## Sources/);
+  assert.equal(post.body.includes('## Sources'), false);
   assert.equal(post.body.includes('[amygdala]('), false);
   assert.equal(post.body.includes('[[SUBSCRIBE_BUTTON]]'), false);
 });
