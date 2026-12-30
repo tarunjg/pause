@@ -433,7 +433,8 @@ test('newsletter welcome: uses the first word, the approved copy, and no banner'
   assert.equal(greetingFirstName(null), 'there');
   const { subject, html, text } = newsletterWelcomeEmail('Maya Chen', 'https://www.pauselab.org/api/unsubscribe?token=abc');
   assert.equal(subject, 'Welcome to Nuggets of Wisdom');
-  assert.match(text, /^Hey Maya,\n\nThanks so much for joining\./);
+  assert.match(text, /^Hey Maya,\n\nThanks for subscribing\./);
+  assert.match(text, /I hope you'll enjoy following the journey\./);
   assert.match(text, /When \$hit Hits the Fan \(https:\/\/www\.pauselab\.org\/blog\/when-\$hit-hits-the-fan\)/);
   assert.match(text, /It comes straight to me\.\n\nTarun\n\nUnsubscribe: https:\/\/www\.pauselab\.org\/api\/unsubscribe\?token=abc$/);
   assert.match(html, /<a href="https:\/\/www\.pauselab\.org\/blog\/when-\$hit-hits-the-fan">When \$hit Hits the Fan<\/a>/);

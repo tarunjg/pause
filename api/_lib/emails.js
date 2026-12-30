@@ -241,17 +241,17 @@ export function newsletterWelcomeEmail(firstName, unsubscribeUrl) {
   const subject = 'Welcome to Nuggets of Wisdom';
   const paragraphs = [
     `Hey ${name},`,
-    "Thanks so much for joining. Over this next year, I'll be sending out a little nugget of wisdom every week: stories from my life, and from the founders, leaders, athletes and cave divers Dr. Michael Platt and I meet while writing our book on the power of pausing.",
+    "Thanks for subscribing. Over this next year, I'll be sending out a little nugget of wisdom every week: stories from my life, and from the founders, leaders, athletes and cave divers Dr. Michael Platt and I meet while writing our book on the power of pausing.",
     `If you missed the first one, it's here: When $hit Hits the Fan (${FIRST_POST_URL})`,
-    "I hope you enjoy what's coming. And if anything ever hits home, just hit reply. It comes straight to me.",
+    "I hope you'll enjoy following the journey. And if anything ever hits home, just hit reply. It comes straight to me.",
     'Tarun',
   ];
   const text = `${paragraphs.join('\n\n')}\n\nUnsubscribe: ${unsubscribeUrl}`;
   const htmlParagraphs = [
     `<p>Hey ${escapeHtml(name)},</p>`,
-    `<p>Thanks so much for joining. Over this next year, I'll be sending out a little nugget of wisdom every week: stories from my life, and from the founders, leaders, athletes and cave divers Dr. Michael Platt and I meet while writing our book on the power of pausing.</p>`,
+    `<p>Thanks for subscribing. Over this next year, I'll be sending out a little nugget of wisdom every week: stories from my life, and from the founders, leaders, athletes and cave divers Dr. Michael Platt and I meet while writing our book on the power of pausing.</p>`,
     `<p>If you missed the first one, it's here: <a href="${FIRST_POST_URL}">When $hit Hits the Fan</a></p>`,
-    `<p>I hope you enjoy what's coming. And if anything ever hits home, just hit reply. It comes straight to me.</p>`,
+    `<p>I hope you'll enjoy following the journey. And if anything ever hits home, just hit reply. It comes straight to me.</p>`,
     `<p>Tarun</p>`,
     `<p style="font-size:13px;color:#5c5852;"><a href="${escapeHtml(unsubscribeUrl)}" style="color:#5c5852;">Unsubscribe</a></p>`,
   ].join('\n');
