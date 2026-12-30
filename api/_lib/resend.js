@@ -11,3 +11,4 @@ if (!resendApiKey) {
 export const resend = new Resend(resendApiKey || 're_not_set');
 
 export const FROM_EMAIL = 'Tarun Galagali <tarun@pauselab.org>';
+export const REPLY_TO = 'Tarun Galagali <tarun@pauselab.org>';
