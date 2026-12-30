@@ -25,7 +25,7 @@ Jill told me, "When something scary happens, your mind explodes into what I call
 
 I told her story in [Forbes](https://www.forbes.com/sites/tarungalagali/2026/12/30/what-a-cave-diver-does-first-when-something-goes-wrong/), and here she is telling it herself:
 
-[[YOUTUBE_EMBED: https://www.youtube.com/watch?v=9ZOM0RhBTDw]]
+[[YOUTUBE_EMBED: https://www.youtube.com/watch?v=ZQVDQr4Pq_s]]
 
 **My key takeaways**
 1. Accept that it happened.
