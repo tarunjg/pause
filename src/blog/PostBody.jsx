@@ -1,6 +1,23 @@
+import { useState } from "react";
 import { imageFromBlock, splitInline, takeawaysFromBlock } from "./parsePost";
 import { youtubeEmbedUrl, youtubeIdFromUrl } from "./posts";
 import { SubscribeButton } from "../newsletter/SubscribeDialog";
+
+const BRAIN_SRC = "/stories/when-$hit-hits-the-fan/brain-stress-1.png";
+
+function BrainDiagram() {
+  const [visible, setVisible] = useState(false);
+  return (
+    <img
+      className="post__photo"
+      src={BRAIN_SRC}
+      alt="How stress affects the brain"
+      style={visible ? undefined : { display: "none" }}
+      onLoad={() => setVisible(true)}
+      onError={() => setVisible(false)}
+    />
+  );
+}
 
 function Inline({ text }) {
   return splitInline(text).map((part, index) => (
@@ -68,6 +85,10 @@ function listFromBlock(block) {
   return null;
 }
 
+function postBlocksAreSources(blocks, index) {
+  return blocks[index - 1] === "## Sources";
+}
+
 export default function PostBody({ blocks }) {
   return (
     <div className="post__body">
@@ -81,15 +102,18 @@ export default function PostBody({ blocks }) {
         if (image) {
           return <img key={index} className="post__photo" src={image.src} alt={image.alt} />;
         }
+        if (block === "{% brain /%}") return <BrainDiagram key={index} />;
         const heading = /^(#{2,3})\s+(.+)$/.exec(block);
         if (heading) {
           const Tag = heading[1].length === 2 ? "h2" : "h3";
-          return <Tag key={index}><Inline text={heading[2]} /></Tag>;
+          const sources = heading[2] === "Sources";
+          return <Tag key={index} className={sources ? "post__sources-title" : undefined}><Inline text={heading[2]} /></Tag>;
         }
         const list = listFromBlock(block);
         if (list) {
           const Tag = list.ordered ? "ol" : "ul";
-          return <Tag key={index}>{list.items.map((item) => <li key={item}><Inline text={item} /></li>)}</Tag>;
+          const sources = postBlocksAreSources(blocks, index);
+          return <Tag key={index} className={sources ? "post__sources" : undefined}>{list.items.map((item) => <li key={item}><Inline text={item} /></li>)}</Tag>;
         }
         return <p key={index}><Inline text={block} /></p>;
       })}

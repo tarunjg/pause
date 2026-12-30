@@ -60,6 +60,10 @@ export default config({
                 url: fields.url({ label: "YouTube URL" }),
               },
             }),
+            brain: block({
+              label: "Brain diagram",
+              schema: {},
+            }),
             takeaways: block({
               label: "My key takeaways",
               schema: {
