@@ -2,7 +2,8 @@ import { useEffect } from "react";
 import "../site.css";
 import { REPOSITORY_NAME, REPOSITORY_TAGLINE } from "../repository";
 import { Footer, Header } from "../SiteChrome";
-import IssueList from "./IssueList";
+import NotesList from "./NotesList";
+import { NOTES_HEADING } from "./notes";
 import SubscribeForm from "./SubscribeForm";
 
 export default function NewsletterPage() {
@@ -22,8 +23,8 @@ export default function NewsletterPage() {
           <img className="letter__art" src="/art/ink/pause-breath.jpg" alt="Pen drawing of a person breathing out, eyes closed." width="724" height="760" />
         </section>
         <section className="wrap archive" aria-labelledby="archive-title">
-          <h2 className="h2" id="archive-title">Past issues</h2>
-          <IssueList empty="The first issue is on its way. Subscribe and it will come to your inbox." />
+          <h2 className="h2" id="archive-title">{NOTES_HEADING}</h2>
+          <NotesList />
         </section>
       </main>
       <Footer />

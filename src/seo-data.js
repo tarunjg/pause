@@ -14,7 +14,7 @@ const PEOPLE = [
     "@type": "Person",
     "@id": `${SITE_URL}/#tarun-galagali`,
     name: "Tarun Galagali",
-    jobTitle: "Co-author of Pause: The Neuroscience of Leadership",
+    jobTitle: "Co-author",
     image: `${SITE_URL}/art/tarun-portrait.jpg`,
     worksFor: { "@id": ORG_ID },
     description: "Tarun is an exited founder and commercial product leader who helped scale Google Workspace from zero to 5 million paying businesses and built Talkspace’s B2B enterprise engine through its 2021 IPO. He founded Mandala, bootstrapped it to $900K in revenue, and sold its AI product to Lattice in 2026. A Forbes contributor, he is co-authoring PAUSE (Basic Books, 2028) with Dr. Michael Platt.",
@@ -24,7 +24,7 @@ const PEOPLE = [
     "@type": "Person",
     "@id": `${SITE_URL}/#michael-platt`,
     name: "Dr. Michael Platt",
-    jobTitle: "Chief Science Officer",
+    jobTitle: "Co-author",
     image: `${SITE_URL}/art/michael-portrait.jpg`,
     worksFor: { "@id": ORG_ID },
     description: "Michael is Director of the Wharton Neuroscience Initiative and James S. Riepe University Professor at Penn, holding appointments across Wharton, Medicine, and Psychology. Author of The Leader’s Brain and over 300 articles, he pioneered neuroeconomics and advises global companies, NASA, and NFL and NBA teams on decision-making under pressure. He and Tarun are co-authoring PAUSE (Basic Books, 2028).",
@@ -148,7 +148,7 @@ export const PAGES = {
   },
   "/connect": {
     title: "Inquire — Pause Lab leadership workshops",
-    description: "Write to Pause Lab about leadership workshops, executive leadership training, or The Wisdom Repository.",
+    description: "Write to Pause Lab about leadership workshops, executive leadership training, or Nuggets of Wisdom.",
     path: "/connect",
     jsonLd: {
       "@context": "https://schema.org",

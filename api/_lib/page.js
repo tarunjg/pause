@@ -64,7 +64,7 @@ input[aria-invalid="true"] { border-color:#a2352b; }
 
 const LOGO = '<a class="logo" href="/"><img src="/brand/pause-lab-horizontal-light-720.png" alt="Pause Lab" width="720" height="174"></a>';
 
-export function page({ title, head = '', nav = '<a class="back" href="/newsletter">All issues</a>', main, script = '' }) {
+export function page({ title, head = '', nav = '<a class="back" href="/newsletter">All stories</a>', main, script = '' }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -94,7 +94,7 @@ export function page({ title, head = '', nav = '<a class="back" href="/newslette
   <footer class="foot">
     <a class="logo" href="/"><img src="/brand/pause-lab-horizontal-light-720.png" alt="Pause Lab" width="720" height="174"></a>
     <a href="mailto:hello@pauselab.org">hello@pauselab.org</a>
-    <a href="/newsletter">The Wisdom Repository</a>
+    <a href="/newsletter">Nuggets of Wisdom</a>
     <span>© ${new Date().getFullYear()} Pause LLC</span>
   </footer>
   ${script}

@@ -4,17 +4,13 @@ import "../site.css";
 import { formatDate } from "../../api/_lib/text";
 import { Footer, Header } from "../SiteChrome";
 import PostBody from "./PostBody";
-import { parsePost } from "./parsePost";
-import firstPostSource from "./posts/when-dollar-hit-hits-the-fan.md?raw";
-import { FIRST_POST_META, normalizeSlug, postForSlug, postPath } from "./posts";
-
-const FIRST_POST = parsePost(firstPostSource);
+import { FIRST_POST_META, normalizeSlug, postPath } from "./posts";
+import { storyForSlug } from "./stories";
 
 export default function BlogPostPage() {
   const { slug } = useParams();
   const normalized = normalizeSlug(slug);
-  const listed = postForSlug(normalized);
-  const post = listed?.slug === FIRST_POST.slug ? { ...FIRST_POST, author: listed.author || FIRST_POST.author } : null;
+  const post = storyForSlug(normalized);
 
   useEffect(() => {
     if (normalized === FIRST_POST_META.legacySlug) {
@@ -24,7 +20,7 @@ export default function BlogPostPage() {
     if (!post) window.location.replace(`/newsletter/${encodeURIComponent(slug || "")}`);
   }, [normalized, post, slug]);
 
-  if (!post) return null;
+  if (!post || post.slug !== normalized) return null;
 
   return (
     <div className="site">
@@ -32,13 +28,14 @@ export default function BlogPostPage() {
       <Header />
       <main id="main" className="post">
         <article className="wrap post__article">
-          <p className="label">Post {post.postNumber}</p>
+          {post.label ? <p className="label">{post.label}</p> : null}
           <h1 className="h1">{post.title}</h1>
           <p className="post__meta">
             <span>{post.author}</span>
             <span aria-hidden="true"> · </span>
             <time dateTime={post.date}>{formatDate(post.date)}</time>
           </p>
+          {post.hero ? <img className="post__photo" src={post.hero} alt={post.title} /> : null}
           <PostBody blocks={post.blocks} />
         </article>
       </main>

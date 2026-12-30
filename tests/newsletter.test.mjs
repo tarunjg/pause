@@ -229,6 +229,7 @@ test('issue page: 404 for drafts and unknown slugs, 503 when the database fails'
   assert.equal((await call(issue, { query: { slug: 'secret' } })).status, 404);
   const missing = await call(issue, { query: { slug: 'nope' } });
   assert.equal(missing.status, 404);
+  assert.match(missing.body, /We can’t find that story/);
   assert.equal(missing.headers['cache-control'], 'no-store');
   fakes.failTables.add('pause_posts');
   assert.equal((await call(issue, { query: { slug: 'nope' } })).status, 503);
