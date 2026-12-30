@@ -135,6 +135,8 @@ h2.label { margin: 0 0 16px; font-family: var(--sans); font-size: 11px; font-wei
 .neuro__note { margin: 48px 0 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--earth); line-height: 1.6; }
 
 .cred__role { margin: 8px 0 0; color: var(--ink-blue); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+.cred__role--book { letter-spacing: 0.06em; line-height: 1.45; text-wrap: balance; }
+.cred__byline { margin: 6px 0 0; color: var(--earth); font-size: 14px; line-height: 1.4; }
 .founders {
   display: grid;
   gap: 72px;
@@ -168,7 +170,8 @@ h2.label { margin: 0 0 16px; font-family: var(--sans); font-size: 11px; font-wei
   background: transparent;
   margin: 0;
 }
-.founders .cred__role { max-width: 26em; }
+.founders .cred__role,
+.founders .cred__byline { max-width: 26em; }
 .founder > p:last-child {
   margin: 14px 0 0;
   max-width: none;

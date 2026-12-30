@@ -200,10 +200,11 @@ export default function PauseLab() {
             <div className="founders">
               <article className="founder">
                 <div className="founder__frame">
-                  <img className="founder__photo" src="/art/tarun-portrait.jpg" alt="Tarun Galagali, CEO of Pause Lab" width="200" height="316" loading="lazy" decoding="async" />
+                  <img className="founder__photo" src="/art/tarun-portrait.jpg" alt="Tarun Galagali, Co-author of Pause: The Neuroscience of Leadership" width="200" height="316" loading="lazy" decoding="async" />
                 </div>
                 <h3 className="founder__name">Tarun Galagali</h3>
-                <p className="cred__role">CEO</p>
+                <p className="cred__role cred__role--book">Co-author of Pause: The Neuroscience of Leadership</p>
+                <p className="cred__byline">Co-author with Dr. Michael Platt</p>
                 <p>Tarun is an exited founder and commercial product leader who helped scale Google Workspace from zero to 5 million paying businesses and built Talkspace’s B2B enterprise engine through its 2021 IPO. He founded Mandala, bootstrapped it to $900K in revenue, and sold its AI product to Lattice in 2026. A Forbes contributor, he is co-authoring <em>PAUSE</em> (Basic Books, 2028) with Dr. Michael Platt.</p>
               </article>
               <article className="founder">
