@@ -1,6 +1,6 @@
 import { supabase } from '../_lib/supabase.js';
-import { resend, FROM_EMAIL } from '../_lib/resend.js';
-import { welcomeEmail } from '../_lib/emails.js';
+import { resend, FROM_EMAIL, REPLY_TO } from '../_lib/resend.js';
+import { newsletterWelcomeEmail } from '../_lib/emails.js';
 import { rateLimit } from '../_lib/rate-limit.js';
 import { isValidEmail } from '../_lib/text.js';
 import { unsubscribeHeaders, unsubscribeUrl } from '../_lib/site.js';
@@ -19,9 +19,15 @@ function readBody(req) {
 
 async function sendWelcome(contact, email, firstName) {
   const url = unsubscribeUrl(contact.unsubscribe_token);
-  const { subject, html, text } = welcomeEmail(firstName, ['newsletter'], url);
+  const { subject, html, text } = newsletterWelcomeEmail(firstName, url);
   const { error } = await resend.emails.send({
-    from: FROM_EMAIL, to: email, subject, html, text, headers: unsubscribeHeaders(url),
+    from: FROM_EMAIL,
+    replyTo: REPLY_TO,
+    to: email,
+    subject,
+    html,
+    text,
+    headers: unsubscribeHeaders(url),
   });
   if (error) console.error('Welcome email failed:', error);
 }

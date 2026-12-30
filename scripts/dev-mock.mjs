@@ -23,7 +23,7 @@ if (!flags.has('--empty')) [SAMPLE_VIDEO_ISSUE, ...SAMPLE_ISSUES].forEach((issue
 fakes.add('contacts', { email: 'already@example.com', first_name: 'Sam' });
 if (flags.has('--db-down')) ['contacts', 'pause_posts'].forEach((table) => fakes.failTables.add(table));
 
-const { newsletterEmail, welcomeEmail } = await import('../api/_lib/emails.js');
+const { newsletterEmail, welcomeEmail, newsletterWelcomeEmail } = await import('../api/_lib/emails.js');
 const { newsletterPostalAddress } = await import('../api/_lib/postal.js');
 const vite = await createViteServer({ root, server: { middlewareMode: true }, appType: 'spa' });
 
@@ -50,7 +50,7 @@ const localLogo = (html) => html.replaceAll('https://www.pauselab.org/brand/', '
 
 function emailPreview(pathname) {
   const unsubscribeUrl = `${process.env.SITE_URL}/api/unsubscribe?token=preview`;
-  if (pathname === '/__email/welcome') return welcomeEmail('Maya', ['newsletter'], unsubscribeUrl).html;
+  if (pathname === '/__email/welcome') return newsletterWelcomeEmail('Maya', unsubscribeUrl).html;
   const issue = pathname === '/__email/video' ? SAMPLE_VIDEO_ISSUE : SAMPLE_ISSUES[0];
   return newsletterEmail({
     subject: issue.title,
