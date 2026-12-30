@@ -1,7 +1,7 @@
 -- Blog stories for the Pause Lab editor. Safe to re-run.
--- Does not touch pause_posts, contacts, or story_comments.
+-- Does not create, alter, or delete pause_posts, contacts, or story_comments.
 
-create table if not exists stories (
+create table if not exists public.stories (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null,
   title text not null default '',
@@ -21,11 +21,55 @@ create table if not exists stories (
 );
 
 create index if not exists stories_status_published
-  on stories (status, published_on desc);
+  on public.stories (status, published_on desc);
 
-alter table stories enable row level security;
+alter table public.stories enable row level security;
 
-insert into stories (
+-- No anon or authenticated policies. The site reads and writes stories with the service role,
+-- which bypasses RLS. Drafts stay private.
+do $$
+begin
+  if not exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'stories' and policyname = 'stories_no_public_access'
+  ) then
+    create policy stories_no_public_access
+      on public.stories
+      for all
+      to anon, authenticated
+      using (false)
+      with check (false);
+  end if;
+end $$;
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'pause-story-images',
+  'pause-story-images',
+  true,
+  10485760,
+  array['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+)
+on conflict (id) do update
+set public = excluded.public,
+    file_size_limit = excluded.file_size_limit,
+    allowed_mime_types = excluded.allowed_mime_types;
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_policies
+    where schemaname = 'storage' and tablename = 'objects' and policyname = 'Public read story images'
+  ) then
+    create policy "Public read story images"
+      on storage.objects
+      for select
+      to public
+      using (bucket_id = 'pause-story-images');
+  end if;
+end $$;
+
+insert into public.stories (
   slug, title, dek, label, author, card_title, body_markdown,
   cover_image_url, cover_image_alt, share_image_url,
   status, published_on, published_at
