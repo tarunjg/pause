@@ -1,4 +1,4 @@
-import { imageFromBlock, parsePost, splitInline, takeawaysFromBlock } from "./parsePost.js";
+import { imageFromBlock, parsePost, quoteFromBlock, splitInline, takeawaysFromBlock } from "./parsePost.js";
 
 const escapeHtml = (value) => String(value ?? "")
   .replace(/&/g, "&amp;")
@@ -7,11 +7,12 @@ const escapeHtml = (value) => String(value ?? "")
   .replace(/"/g, "&quot;");
 
 function inlineHtml(text) {
-  return splitInline(text).map((part) => (
-    part.type === "link"
-      ? `<a href="${escapeHtml(part.href)}">${escapeHtml(part.value)}</a>`
-      : escapeHtml(part.value)
-  )).join("");
+  return splitInline(text).map((part) => {
+    if (part.type === "link") return `<a href="${escapeHtml(part.href)}">${escapeHtml(part.value)}</a>`;
+    if (part.type === "strong") return `<strong>${escapeHtml(part.value)}</strong>`;
+    if (part.type === "em") return `<em>${escapeHtml(part.value)}</em>`;
+    return escapeHtml(part.value);
+  }).join("");
 }
 
 function youtubeUrl(block) {
@@ -21,8 +22,11 @@ function youtubeUrl(block) {
 
 function listItems(block) {
   const lines = block.split("\n").map((line) => line.trim()).filter(Boolean);
+  if (lines.length && lines.every((line) => /^\d+\.\s+/.test(line))) {
+    return { ordered: true, items: lines.map((line) => line.replace(/^\d+\.\s+/, "")) };
+  }
   if (lines.length && lines.every((line) => /^[-*]\s+/.test(line))) {
-    return lines.map((line) => line.replace(/^[-*]\s+/, ""));
+    return { ordered: false, items: lines.map((line) => line.replace(/^[-*]\s+/, "")) };
   }
   return null;
 }
@@ -43,9 +47,17 @@ function blockHtml(block) {
     return `<aside class="post__takeaways"><h2>My key takeaways</h2><ol>${takeaways.map((item) => `<li>${inlineHtml(item)}</li>`).join("")}</ol></aside>`;
   }
   const image = imageFromBlock(block);
-  if (image) return `<img class="post__photo" src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}">`;
-  const items = listItems(block);
-  if (items) return `<ul>${items.map((item) => `<li>${inlineHtml(item)}</li>`).join("")}</ul>`;
+  if (image) {
+    const photo = `<img class="post__photo" src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}">`;
+    return image.caption ? `<figure class="post__figure">${photo}<figcaption>${escapeHtml(image.caption)}</figcaption></figure>` : photo;
+  }
+  const quote = quoteFromBlock(block);
+  if (quote) return `<blockquote>${inlineHtml(quote)}</blockquote>`;
+  const list = listItems(block);
+  if (list) {
+    const tag = list.ordered ? "ol" : "ul";
+    return `<${tag}>${list.items.map((item) => `<li>${inlineHtml(item)}</li>`).join("")}</${tag}>`;
+  }
   return `<p>${inlineHtml(block)}</p>`;
 }
 

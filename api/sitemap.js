@@ -39,6 +39,18 @@ export default async function handler(req, res) {
     });
   }
 
+  const stories = await supabase
+    .from('stories')
+    .select('slug, published_on')
+    .eq('status', 'published')
+    .retry(false);
+  if (!stories.error) {
+    stories.data.forEach((story) => {
+      const path = `${SITE_URL}/blog/${story.slug}`;
+      if (!urls.some((entry) => entry.includes(path))) urls.push(urlEntry(path, story.published_on || ''));
+    });
+  }
+
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.join('\n')}

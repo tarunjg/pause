@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 
-export default function AuthGate({ children }) {
+export default function AuthGate({ children, tone = "dark" }) {
+  const styles = tone === "site" ? siteStyles : darkStyles;
   const [status, setStatus] = useState('loading');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -44,8 +45,8 @@ export default function AuthGate({ children }) {
     return (
       <div style={styles.center}>
         <form onSubmit={handleSubmit} style={styles.form}>
-          <img src="/brand/pause-lab-stacked-dark-480.png" alt="Pause Lab" width="480" height="497" style={styles.logo} />
-          <p style={styles.text}>Admin access</p>
+          <img src={tone === "site" ? "/brand/pause-lab-stacked-light-480.png" : "/brand/pause-lab-stacked-dark-480.png"} alt="Pause Lab" width="480" height="497" style={styles.logo} />
+          <p style={styles.text}>{tone === "site" ? "Story editor" : "Admin access"}</p>
           <input
             type="password"
             value={password}
@@ -67,7 +68,7 @@ export default function AuthGate({ children }) {
   return children;
 }
 
-const styles = {
+const darkStyles = {
   center: {
     display: 'flex', alignItems: 'center', justifyContent: 'center',
     minHeight: '100vh', background: '#141210', padding: 24,
@@ -90,5 +91,30 @@ const styles = {
     width: '100%', padding: '12px 24px', fontSize: 14, fontWeight: 500,
     background: '#b85c38', color: '#fff', border: 'none', borderRadius: 100,
     cursor: 'pointer', letterSpacing: '0.02em',
+  },
+};
+
+const siteStyles = {
+  center: {
+    display: 'flex', alignItems: 'center', justifyContent: 'center',
+    minHeight: '100vh', background: '#f6f4ee', padding: 24,
+    fontFamily: "Satoshi, Inter, system-ui, sans-serif",
+  },
+  form: {
+    display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16,
+    maxWidth: 320, width: '100%',
+  },
+  logo: { display: 'block', width: 180, height: 'auto', marginBottom: 8 },
+  text: { color: '#5c5852', fontSize: 15, margin: 0, fontFamily: '"Instrument Serif", Georgia, serif' },
+  input: {
+    width: '100%', padding: '12px 16px', fontSize: 16, border: '1px solid rgba(27, 72, 149, 0.28)',
+    borderRadius: 8, background: '#fff', color: '#1c1b19', outline: 'none',
+    boxSizing: 'border-box',
+  },
+  error: { color: '#8a3b2a', fontSize: 13, margin: 0 },
+  button: {
+    width: '100%', padding: '12px 24px', fontSize: 14, fontWeight: 500,
+    background: '#1b4895', color: '#fff', border: 'none', borderRadius: 100,
+    cursor: 'pointer',
   },
 };

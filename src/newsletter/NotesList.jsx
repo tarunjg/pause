@@ -1,9 +1,9 @@
 import { NOTES } from "./notes";
 
-export default function NotesList() {
+export default function NotesList({ notes = NOTES }) {
   return (
     <ul className="notes">
-      {NOTES.map((note) => (
+      {notes.map((note) => (
         <li key={note.href}>
           <article className="note-card">
             {note.image ? <img className="note-card__image" src={note.image} alt={note.imageAlt || ""} width="800" height="600" /> : null}
