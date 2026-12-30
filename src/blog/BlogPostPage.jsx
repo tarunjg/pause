@@ -3,7 +3,9 @@ import { useParams } from "react-router-dom";
 import "../site.css";
 import { formatDate } from "../../api/_lib/text";
 import { Footer, Header } from "../SiteChrome";
+import Comments from "./Comments";
 import PostBody from "./PostBody";
+import { SubscribeButton } from "../newsletter/SubscribeDialog";
 import { FIRST_POST_META, normalizeSlug, postPath } from "./posts";
 import { storyForSlug } from "./stories";
 
@@ -36,7 +38,11 @@ export default function BlogPostPage() {
             <time dateTime={post.date}>{formatDate(post.date)}</time>
           </p>
           {post.hero ? <img className="post__photo" src={post.hero} alt={post.title} /> : null}
-          <PostBody blocks={post.blocks} />
+          <PostBody blocks={post.blocks.filter((block) => block !== "[[SUBSCRIBE_BUTTON]]")} />
+          <Comments slug={post.slug} />
+          {post.blocks.includes("[[SUBSCRIBE_BUTTON]]") ? (
+            <p className="post__subscribe"><SubscribeButton /></p>
+          ) : null}
         </article>
       </main>
       <Footer />

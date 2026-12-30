@@ -32,6 +32,9 @@ function route(url) {
   const { pathname, searchParams } = url;
   const issue = /^\/newsletter\/([^/]+)$/.exec(pathname);
   if (pathname === '/blog/rss.xml') return { file: 'api/blog/rss.js', query: {} };
+  if (pathname === '/api/keystatic' || pathname.startsWith('/api/keystatic/')) {
+    return { file: 'api/keystatic/[...path].js', query: {} };
+  }
   if (issue) return { file: 'api/newsletter/issue.js', query: { slug: decodeURIComponent(issue[1]) } };
   if (!pathname.startsWith('/api/') || pathname.includes('_lib')) return null;
   const query = Object.fromEntries(searchParams);
@@ -72,8 +75,6 @@ createHttpServer(async (req, res) => {
   if (url.pathname === '/blog/when-shit-hits-the-fan') {
     return res.writeHead(308, { Location: '/blog/when-$hit-hits-the-fan' }).end();
   }
-  const oldIssue = /^\/blog\/(?!rss\.xml$|when-shit-hits-the-fan$|when-\$hit-hits-the-fan$|when-%24hit-hits-the-fan$)([^/]+)$/.exec(url.pathname);
-  if (oldIssue) return res.writeHead(308, { Location: `/newsletter/${oldIssue[1]}` }).end();
   if (url.pathname === '/one-hour') return res.writeHead(308, { Location: '/overview' }).end();
 
   const match = route(url);

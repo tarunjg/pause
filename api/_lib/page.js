@@ -42,6 +42,16 @@ h1 { margin:0; font-family:var(--serif); font-weight:400; font-size:clamp(2.5rem
 .body blockquote p { margin:0; font-family:var(--serif); font-style:italic; font-size:1.6rem; line-height:1.35; color:var(--olive); }
 .body img { display:block; max-width:100%; height:auto; margin:2em 0; border-radius:2px; }
 .body hr { margin:2.6em 0; border:0; border-top:1px solid var(--line); }
+.comments { margin-top:48px; padding-top:28px; border-top:1px solid var(--line); }
+.comments h2 { margin:0 0 16px; font-family:var(--serif); font-weight:400; font-size:2rem; color:var(--olive); }
+.comments ol { list-style:none; margin:0 0 24px; padding:0; }
+.comments li { padding:16px 0; border-top:1px solid var(--line); }
+.comments .meta { margin:0; }
+.comments .body-text { margin:6px 0 0; white-space:pre-wrap; }
+.comments form { display:grid; gap:12px; }
+.comments label { display:grid; gap:6px; }
+.comments textarea { width:100%; min-height:120px; padding:12px 14px; border:1px solid rgba(27,72,149,.5); border-radius:2px; font:inherit; }
+.comments .trap { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
 .cta { margin-top:72px; padding-top:40px; border-top:1px solid var(--line); }
 .cta h2 { margin:0; font-family:var(--serif); font-weight:400; font-size:2rem; line-height:1.15; color:var(--olive); }
 .cta p { margin:10px 0 0; color:var(--earth); }

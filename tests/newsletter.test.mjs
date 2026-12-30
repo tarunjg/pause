@@ -190,6 +190,8 @@ test('issue page: renders a shareable article with a subscribe form', async () =
   assert.match(body, /name="twitter:title"/);
   assert.match(body, /name="twitter:image"/);
   assert.match(body, /id="subscribe"/);
+  assert.match(body, /Leave a comment/);
+  assert.equal(body.indexOf('Leave a comment') < body.indexOf('id="subscribe"'), true);
   const [, jsonLd] = /ld\+json">(.*?)<\/script>/s.exec(body);
   assert.equal(JSON.parse(jsonLd).headline, 'Calm </script><b>&');
 });
@@ -221,6 +223,7 @@ test('sitemap: still lists public routes when issues cannot load', async () => {
 test('robots.txt disallows admin and points at the sitemap', async () => {
   const robots = await readFile(new URL('../public/robots.txt', import.meta.url), 'utf8');
   assert.match(robots, /Disallow: \/admin/);
+  assert.match(robots, /Disallow: \/keystatic/);
   assert.match(robots, /Sitemap: https:\/\/www\.pauselab\.org\/sitemap\.xml/);
 });
 

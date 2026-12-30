@@ -49,6 +49,52 @@ const pageScript = (slug) => `<script>
     }).then(function () { button.disabled = false; button.textContent = 'Subscribe'; });
   });
 
+  var slug = ${scriptJson(slug)};
+  var list = document.getElementById('comment-list');
+  var empty = document.getElementById('comment-empty');
+  var commentForm = document.getElementById('comment-form');
+  var commentStatus = document.getElementById('comment-status');
+  function addComment(comment) {
+    var item = document.createElement('li');
+    var meta = document.createElement('p');
+    meta.className = 'meta';
+    var when = new Date(comment.createdAt);
+    meta.textContent = comment.firstName + ' · ' + (isNaN(when) ? '' : when.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }));
+    var text = document.createElement('p');
+    text.className = 'body-text';
+    text.textContent = comment.body;
+    item.appendChild(meta);
+    item.appendChild(text);
+    list.appendChild(item);
+    empty.hidden = true;
+  }
+  fetch('/api/comments?slug=' + encodeURIComponent(slug)).then(function (response) { return response.json(); }).then(function (data) {
+    (data.comments || []).forEach(addComment);
+  }).catch(function () { commentStatus.textContent = 'Comments aren’t loading right now.'; });
+  commentForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    commentStatus.textContent = '';
+    fetch('/api/comments', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        slug: slug,
+        firstName: commentForm.elements.firstName.value,
+        body: commentForm.elements.body.value,
+        website: commentForm.elements.website.value
+      })
+    }).then(function (response) {
+      return response.json().catch(function () { return {}; }).then(function (body) {
+        if (!response.ok) throw new Error(body.message || 'That comment could not be saved.');
+        if (body.comment) addComment(body.comment);
+        commentForm.reset();
+        commentStatus.textContent = 'Comment posted.';
+      });
+    }).catch(function (error) {
+      commentStatus.textContent = error.message || 'We couldn’t reach the server. Please try again.';
+    });
+  });
+
   var start = Date.now();
   window.addEventListener('pagehide', function () {
     navigator.sendBeacon('/api/blog/track', JSON.stringify({
@@ -142,6 +188,18 @@ export default async function handler(req, res) {
       ${videoFigure(post) || cover}
       <div class="body">${post.body_html}</div>
     </article>
+    <section class="comments" aria-labelledby="comments-title">
+      <h2 id="comments-title">Leave a comment</h2>
+      <ol id="comment-list"></ol>
+      <p id="comment-empty">No comments yet.</p>
+      <form id="comment-form">
+        <label>First name<input name="firstName" autocomplete="given-name" required maxlength="40"></label>
+        <label class="trap">Company<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>Comment<textarea name="body" required maxlength="2000" rows="4"></textarea></label>
+        <button class="btn" type="submit">Post comment</button>
+        <p class="status" id="comment-status" role="status"></p>
+      </form>
+    </section>
     <section class="cta" aria-labelledby="cta-title">
       <h2 id="cta-title">Get the next one by email.</h2>
       <form id="subscribe" novalidate>

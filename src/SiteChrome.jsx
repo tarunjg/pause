@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { REPOSITORY_NAME } from "./repository";
+import { SubscribeButton } from "./newsletter/SubscribeDialog";
 import { applyPageSeo } from "./seo";
 
 const LINKS = [
@@ -43,6 +44,7 @@ export function Header() {
             <a key={id} href={href(id)}>{label}</a>
           ))}
           <a href="/newsletter" aria-current={pathname === "/newsletter" ? "page" : undefined}>{REPOSITORY_NAME}</a>
+          <SubscribeButton className="btn" />
           <a className="btn btn--fill" href={href("inquire")}>Inquire</a>
         </nav>
         <button
@@ -61,6 +63,7 @@ export function Header() {
           <a key={id} href={href(id)} onClick={() => setOpen(false)}>{label}</a>
         ))}
         <a href="/newsletter" onClick={() => setOpen(false)}>{REPOSITORY_NAME}</a>
+        <SubscribeButton className="btn" />
         <a href={href("inquire")} onClick={() => setOpen(false)}>Inquire</a>
       </nav>
     </header>

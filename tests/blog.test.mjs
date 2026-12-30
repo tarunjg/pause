@@ -47,6 +47,7 @@ test('blog post: description is the first paragraph and metadata uses the requir
   assert.equal(FIRST_POST_META.description, post.firstParagraph);
   assert.equal(pageForPath('/blog/when-$hit-hits-the-fan').title, 'When $hit Hits the Fan | Pause Lab');
   assert.equal(pageForPath('/blog/when-%24hit-hits-the-fan').title, 'When $hit Hits the Fan | Pause Lab');
+  assert.equal(pageForPath('/keystatic').robots, 'noindex, nofollow');
 });
 
 test('blog post: YouTube ID lives in one place and embeds through youtube-nocookie', () => {
@@ -69,8 +70,10 @@ test('blog routing: the first story stays public and the old slug redirects', as
     redirects.find((rule) => rule.source === '/blog/when-shit-hits-the-fan'),
     { source: '/blog/when-shit-hits-the-fan', destination: '/blog/when-$hit-hits-the-fan', permanent: true },
   );
+  assert.equal(redirects.some((rule) => rule.destination === '/newsletter/:slug'), false);
   const at = (source) => rewrites.findIndex((rule) => rule.source === source);
   assert.equal(rewrites[at('/blog/when-$hit-hits-the-fan')].destination, '/when-dollar-hit-hits-the-fan.html');
+  assert.equal(rewrites[at('/keystatic')].destination, '/index.html');
 });
 
 test('repository list: notes of wisdom show the $hit post, then Jill on Forbes', async () => {
