@@ -14,7 +14,7 @@ const PEOPLE = [
     "@type": "Person",
     "@id": `${SITE_URL}/#tarun-galagali`,
     name: "Tarun Galagali",
-    jobTitle: "CEO",
+    jobTitle: "Co-author of Pause: The Neuroscience of Leadership",
     image: `${SITE_URL}/art/tarun-portrait.jpg`,
     worksFor: { "@id": ORG_ID },
     description: "Tarun is an exited founder and commercial product leader who helped scale Google Workspace from zero to 5 million paying businesses and built Talkspace’s B2B enterprise engine through its 2021 IPO. He founded Mandala, bootstrapped it to $900K in revenue, and sold its AI product to Lattice in 2026. A Forbes contributor, he is co-authoring PAUSE (Basic Books, 2028) with Dr. Michael Platt.",

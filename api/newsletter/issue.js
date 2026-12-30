@@ -126,14 +126,14 @@ export default async function handler(req, res) {
     description,
     image,
     datePublished: post.sent_at || undefined,
-    author: { '@type': 'Person', name: 'Tarun Galagali' },
+    author: { '@type': 'Person', name: 'Tarun Galagali', jobTitle: 'Co-author of Pause: The Neuroscience of Leadership' },
     publisher: {
       '@type': 'Organization', name: 'Pause Lab', url: SITE_URL,
       logo: { '@type': 'ImageObject', url: `${SITE_URL}/brand/pause-lab-horizontal-light.png` },
     },
   })}</script>`;
 
-  const byline = ['Tarun Galagali', formatDate(post.sent_at)].filter(Boolean).join(' · ');
+  const byline = ['Tarun Galagali', 'Co-author with Dr. Michael Platt', formatDate(post.sent_at)].filter(Boolean).join(' · ');
   const cover = post.cover_image_url ? `<img class="cover" src="${meta.image}" alt="${meta.title}">` : '';
   const main = `
     <article>
