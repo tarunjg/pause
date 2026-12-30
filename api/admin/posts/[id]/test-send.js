@@ -4,6 +4,7 @@ import { newsletterEmail } from '../../../_lib/emails.js';
 import { isAuthenticated } from '../../../_lib/auth.js';
 import { issueUrl, unsubscribeHeaders, unsubscribeUrl } from '../../../_lib/site.js';
 import { slugify } from '../../../_lib/text.js';
+import { newsletterPostalAddress } from '../../../_lib/postal.js';
 
 const TEST_RECIPIENT = 'tarun@pauselab.org';
 
@@ -47,6 +48,7 @@ export default async function handler(req, res) {
       issueUrl: issueUrl(post.slug || slugify(post.title)),
       sentAt: new Date().toISOString(),
       unsubscribeUrl: url,
+      postalAddress: newsletterPostalAddress(),
     }),
     headers: unsubscribeHeaders(url),
   });

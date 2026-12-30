@@ -20,7 +20,13 @@ const { setSessionCookie } = await import('../api/_lib/auth.js');
 const logged = [];
 console.error = (...args) => logged.push(args);
 
-beforeEach(() => { fakes.reset(); logged.length = 0; });
+const PLACEHOLDER_ADDRESS = '123 Placeholder Ave, Example City, ST 00000';
+
+beforeEach(() => {
+  fakes.reset();
+  logged.length = 0;
+  process.env.NEWSLETTER_POSTAL_ADDRESS = PLACEHOLDER_ADDRESS;
+});
 after(() => fakes.close());
 
 const adminHeaders = () => {
@@ -264,6 +270,9 @@ test('send: reaches every subscriber past the 1,000-row cap, once each', async (
   const [email] = fakes.emails;
   assert.ok(email.html.includes('https://www.pauselab.org/newsletter/dont-rush'));
   assert.equal(email.headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
+  assert.match(email.html, /You’re getting this because you signed up or Tarun added you\./);
+  assert.ok(email.html.includes(PLACEHOLDER_ADDRESS));
+  assert.ok(email.text.includes(PLACEHOLDER_ADDRESS));
 });
 
 test('send: counts Resend rejections as failures, not deliveries', async () => {
@@ -310,6 +319,8 @@ test('admin send and test-send endpoints', async () => {
   assert.equal(preview.body.recipient, 'tarun@pauselab.org');
   assert.equal(fakes.emails[0].subject, '[TEST] Don’t rush');
   assert.doesNotMatch(fakes.emails[0].html, /<h1[^>]*>\[TEST\]/);
+  assert.ok(fakes.emails[0].html.includes(PLACEHOLDER_ADDRESS));
+  assert.ok(fakes.emails[0].text.includes(PLACEHOLDER_ADDRESS));
 
   fakes.resendErrors.push({ statusCode: 403, name: 'invalid_api_key', message: 'bad key' });
   assert.equal((await call(testSend, request)).status, 502);
@@ -358,10 +369,33 @@ test('newsletter email: has every part and escapes personal data', () => {
   assert.match(html, /c\.jpg\?a=1&amp;b=2/);
   assert.match(html, /href="https:\/\/www\.pauselab\.org\/newsletter\/calm"[^>]*>Read on pauselab\.org</);
   assert.match(html, /href="https:\/\/www\.pauselab\.org\/api\/unsubscribe\?token=abc"[^>]*>Unsubscribe</);
+  assert.match(html, /You’re getting this because you signed up or Tarun added you\./);
+  assert.doesNotMatch(html, /subscribed at pauselab\.org/);
   assert.doesNotMatch(html, /undefined|null|\{\{/);
   assert.match(text, /- One long exhale before I join a call\./);
-  assert.match(text, /Unsubscribe: https:\/\/www\.pauselab\.org\/api\/unsubscribe\?token=abc/);
+  assert.match(text, /You’re getting this because you signed up or Tarun added you\. Unsubscribe: https:\/\/www\.pauselab\.org\/api\/unsubscribe\?token=abc/);
+  assert.doesNotMatch(text, /You subscribed at pauselab\.org/);
   assert.doesNotMatch(text, /<(p|a|h2|ul|li|blockquote)\b/);
+});
+
+test('newsletter email: prints an escaped postal address under unsubscribe', () => {
+  const postalAddress = '123 Placeholder Ave, Example City <b>& ST 00000';
+  const { html, text } = newsletterEmail({
+    subject: 'Hi', bodyHtml: '<p>Hi.</p>', unsubscribeUrl: 'https://x.test/u', postalAddress,
+  });
+  assert.match(html, /Unsubscribe<\/a>[\s\S]*123 Placeholder Ave, Example City &lt;b&gt;&amp; ST 00000/);
+  assert.doesNotMatch(html, /<b>& ST 00000/);
+  assert.match(text, /Unsubscribe: https:\/\/x\.test\/u\n\n123 Placeholder Ave, Example City <b>& ST 00000$/);
+});
+
+test('newsletter email: omits the postal address line when none is given', () => {
+  const { html, text } = newsletterEmail({
+    subject: 'Hi', bodyHtml: '<p>Hi.</p>', unsubscribeUrl: 'https://x.test/u',
+  });
+  assert.match(html, />Unsubscribe<\/a>/);
+  assert.doesNotMatch(html, /Placeholder Ave/);
+  assert.doesNotMatch(text, /Placeholder Ave/);
+  assert.match(text, /Unsubscribe: https:\/\/x\.test\/u$/);
 });
 
 test('newsletter email: styles every editor element inline', () => {
@@ -379,6 +413,9 @@ test('welcome email: greets by name and links to unsubscribe', () => {
   assert.match(html, /Hey Maya,/);
   assert.match(html, /token=abc"/);
   assert.match(text, /token=abc/);
+  assert.match(html, /You’re getting this because you signed up at pauselab\.org\./);
+  assert.doesNotMatch(html, new RegExp(PLACEHOLDER_ADDRESS));
+  assert.doesNotMatch(text, new RegExp(PLACEHOLDER_ADDRESS));
 });
 
 // Emails and function-rendered pages reference these by URL, so the build can't catch a missing one.
@@ -409,6 +446,87 @@ test('text helpers', () => {
 
 test('sendIssue with no contacts sends nothing', async () => {
   assert.deepEqual(await sendIssue({ issue: {}, contacts: [], key: 'k' }), { sent: 0, failed: 0 });
+});
+
+test('issue emails include the postal address; public pages, APIs, RSS, and the welcome email do not', async () => {
+  fakes.add('pause_posts', SAMPLE_ISSUES[0]);
+  const pages = await Promise.all([
+    call(posts),
+    call(rss),
+    call(issue, { query: { slug: SAMPLE_ISSUES[0].slug } }),
+    call(sitemap),
+  ]);
+  for (const { status, body } of pages) {
+    assert.equal(status, 200);
+    assert.doesNotMatch(JSON.stringify(body), /Placeholder Ave/);
+  }
+
+  assert.equal((await signup({ email: 'maya@example.com', firstName: 'Maya' })).status, 200);
+  assert.equal(fakes.emails.length, 1);
+  assert.doesNotMatch(fakes.emails[0].html, /Placeholder Ave/);
+  assert.doesNotMatch(fakes.emails[0].text, /Placeholder Ave/);
+});
+
+test('real sends stop with a clear admin error when the postal address is empty', async () => {
+  fakes.add('contacts', { email: 'ok@example.com' });
+  const post = draft();
+  const due = draft({ title: 'Due', status: 'scheduled', scheduled_at: '2020-01-01T00:00:00.000Z' });
+  const request = { method: 'POST', query: { id: post.id }, headers: adminHeaders() };
+
+  for (const value of [undefined, '', '   ']) {
+    if (value === undefined) delete process.env.NEWSLETTER_POSTAL_ADDRESS;
+    else process.env.NEWSLETTER_POSTAL_ADDRESS = value;
+
+    const sent = await call(send, request);
+    assert.equal(sent.status, 400);
+    assert.match(sent.body.message, /NEWSLETTER_POSTAL_ADDRESS/);
+    assert.equal(post.status, 'draft');
+
+    const cronResult = await call(cron, { headers: { authorization: `Bearer ${process.env.CRON_SECRET}` } });
+    assert.equal(cronResult.status, 200);
+    assert.equal(cronResult.body.results[0].ok, false);
+    assert.match(cronResult.body.results[0].message, /NEWSLETTER_POSTAL_ADDRESS/);
+    assert.equal(due.status, 'scheduled');
+
+    const legacy = await call(legacySend, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${process.env.ADMIN_SECRET}` },
+      body: { subject: 'Hello', bodyHtml: '<p>Hi</p>' },
+    });
+    assert.equal(legacy.status, 400);
+    assert.match(legacy.body.message, /NEWSLETTER_POSTAL_ADDRESS/);
+
+    const result = await publishPost({ ...post }, { pauseMs: 0 });
+    assert.deepEqual([result.ok, result.status], [false, 400]);
+    assert.match(result.message, /NEWSLETTER_POSTAL_ADDRESS/);
+    await assert.rejects(
+      () => sendIssue({ issue: { subject: 'Hi', bodyHtml: '<p>Hi.</p>' }, contacts: fakes.db.contacts, key: 'k', pauseMs: 0 }),
+      /NEWSLETTER_POSTAL_ADDRESS/,
+    );
+  }
+
+  assert.equal(fakes.emails.length, 0);
+  assert.equal(fakes.db.newsletter_sends.length, 0);
+});
+
+test('test sends may go out without a postal address, and include it when set', async () => {
+  const post = draft();
+  const request = { method: 'POST', query: { id: post.id }, headers: adminHeaders() };
+
+  delete process.env.NEWSLETTER_POSTAL_ADDRESS;
+  const without = await call(testSend, request);
+  assert.equal(without.status, 200);
+  assert.equal(fakes.emails.length, 1);
+  assert.doesNotMatch(fakes.emails[0].html, /Placeholder Ave/);
+  assert.match(fakes.emails[0].html, />Unsubscribe<\/a>/);
+  assert.match(fakes.emails[0].text, /Unsubscribe: /);
+
+  process.env.NEWSLETTER_POSTAL_ADDRESS = PLACEHOLDER_ADDRESS;
+  const withAddress = await call(testSend, request);
+  assert.equal(withAddress.status, 200);
+  assert.equal(fakes.emails.length, 2);
+  assert.ok(fakes.emails[1].html.includes(PLACEHOLDER_ADDRESS));
+  assert.ok(fakes.emails[1].text.includes(PLACEHOLDER_ADDRESS));
 });
 
 const FILE_URL = 'https://abc.supabase.co/storage/v1/object/public/videos/arrive.mp4';

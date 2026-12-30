@@ -1,6 +1,7 @@
 import { createHash } from 'crypto';
 import { supabase } from './_lib/supabase.js';
 import { fetchSubscribers, sendIssue } from './_lib/deliver.js';
+import { MISSING_NEWSLETTER_POSTAL_ADDRESS, newsletterPostalAddress } from './_lib/postal.js';
 
 // Protected endpoint for sending newsletters
 // Call with: POST /api/send-newsletter
@@ -24,6 +25,10 @@ export default async function handler(req, res) {
 
   if (!subject || !bodyHtml) {
     return res.status(400).json({ message: 'Subject and bodyHtml are required' });
+  }
+
+  if (!newsletterPostalAddress()) {
+    return res.status(400).json({ message: MISSING_NEWSLETTER_POSTAL_ADDRESS });
   }
 
   try {
