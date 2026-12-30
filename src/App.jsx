@@ -4,6 +4,7 @@ import { Footer, Header, useReveal } from "./SiteChrome";
 import InquireForm from "./InquireForm";
 import Testimonials from "./Testimonials";
 import SubscribeForm from "./newsletter/SubscribeForm";
+import { REPOSITORY_NAME, REPOSITORY_TAGLINE } from "./repository";
 import { PyramidModel, SpotConflict, SpotNervous, SpotReorg } from "./WorkshopArt";
 
 const LOGOS = [
@@ -104,7 +105,12 @@ export default function PauseLab() {
                 <a className="btn btn--line" href="#workshops">See the work</a>
               </div>
             </div>
-            <img className="hero__art" src="/art/pause-figures.png" alt="Ink drawings of Dr. Michael Platt and Tarun Galagali" width="620" height="360" fetchPriority="high" decoding="async" />
+            <a className="hero__repo" href="/newsletter">
+              <img className="hero__repo-mark" src="/brand/pause-lab-stacked-light-480.png" alt="" width="480" height="497" />
+              <p className="label">{REPOSITORY_NAME}</p>
+              <p className="hero__repo-title">Stories, kept.</p>
+              <p className="hero__repo-line">{REPOSITORY_TAGLINE}</p>
+            </a>
           </div>
         </section>
 
@@ -245,9 +251,9 @@ export default function PauseLab() {
         <section className="section section--sand" id="newsletter">
           <div className="wrap signup reveal">
             <div>
-              <h2 className="h2">The Pause newsletter.</h2>
-              <p className="lede">Neuroscience, stories from the leaders we train, and news of the book.</p>
-              <p className="signup__archive"><a href="/newsletter">See the newsletter page</a></p>
+              <h2 className="h2">{REPOSITORY_NAME}.</h2>
+              <p className="lede">{REPOSITORY_TAGLINE}</p>
+              <p className="signup__archive"><a href="/newsletter">See {REPOSITORY_NAME}</a></p>
             </div>
             <SubscribeForm />
           </div>
@@ -261,7 +267,7 @@ export default function PauseLab() {
           <div className="wrap">
             <p className="label">Let’s connect</p>
             <h2 className="h2">We’d love to hear from you.</h2>
-            <p className="lede">Whether you’re curious about the newsletter or want to bring a Pause Lab leadership workshop to your leaders, we’ll follow up.</p>
+            <p className="lede">Whether you’re curious about {REPOSITORY_NAME} or want to bring a Pause Lab leadership workshop to your leaders, we’ll follow up.</p>
             <InquireForm />
           </div>
         </section>

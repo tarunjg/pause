@@ -1,4 +1,5 @@
 import { FIRST_POST_META } from "./blog/posts.js";
+import { REPOSITORY_NAME, REPOSITORY_TAGLINE } from "./repository.js";
 
 export const SITE_URL = "https://www.pauselab.org";
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
@@ -147,7 +148,7 @@ export const PAGES = {
   },
   "/connect": {
     title: "Inquire — Pause Lab leadership workshops",
-    description: "Write to Pause Lab about leadership workshops, executive leadership training, or the Pause newsletter.",
+    description: "Write to Pause Lab about leadership workshops, executive leadership training, or The Wisdom Repository.",
     path: "/connect",
     jsonLd: {
       "@context": "https://schema.org",
@@ -159,30 +160,31 @@ export const PAGES = {
     },
   },
   "/newsletter": {
-    title: "The Pause newsletter — Pause Lab",
-    description: "Neuroscience, stories from the leaders we train, and news of the book PAUSE. Written by Tarun Galagali.",
+    title: `${REPOSITORY_NAME} — Pause Lab`,
+    description: REPOSITORY_TAGLINE,
     path: "/newsletter",
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: "The Pause newsletter",
+      name: REPOSITORY_NAME,
       url: `${SITE_URL}/newsletter`,
       isPartOf: { "@id": WEBSITE_ID },
       publisher: { "@id": ORG_ID },
-      description: "Neuroscience, stories from the leaders we train, and news of the book.",
+      description: REPOSITORY_TAGLINE,
     },
   },
   "/blog": {
-    title: "Notes — Pause Lab",
-    description: "Notes from Pause Lab on pausing, the neuroscience of leadership, and the practice behind the workshops.",
+    title: `${REPOSITORY_NAME} — Pause Lab`,
+    description: REPOSITORY_TAGLINE,
     path: "/blog",
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: "Notes — Pause Lab",
+      name: REPOSITORY_NAME,
       url: `${SITE_URL}/blog`,
       isPartOf: { "@id": WEBSITE_ID },
       publisher: { "@id": ORG_ID },
+      description: REPOSITORY_TAGLINE,
     },
   },
   [FIRST_POST_META.path]: {
@@ -234,12 +236,15 @@ export function pageForPath(pathname) {
       jsonLd: null,
     };
   }
+  let decoded = pathname;
+  try { decoded = decodeURIComponent(pathname); } catch { /* keep the raw path */ }
+  if (PAGES[decoded]) return PAGES[decoded];
   if (PAGES[pathname]) return PAGES[pathname];
-  if (pathname.startsWith("/blog/") && pathname !== "/blog/rss.xml") {
+  if (decoded.startsWith("/blog/") && decoded !== "/blog/rss.xml") {
     return {
-      title: "Notes — Pause Lab",
+      title: `${REPOSITORY_NAME} — Pause Lab`,
       description: PAGES["/blog"].description,
-      path: pathname,
+      path: decoded,
       jsonLd: null,
     };
   }

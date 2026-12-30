@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { REPOSITORY_NAME } from "./repository";
 import { applyPageSeo } from "./seo";
 
 const LINKS = [
@@ -41,7 +42,7 @@ export function Header() {
           {LINKS.map(([id, label]) => (
             <a key={id} href={href(id)}>{label}</a>
           ))}
-          <a href="/newsletter" aria-current={pathname === "/newsletter" ? "page" : undefined}>Newsletter</a>
+          <a href="/newsletter" aria-current={pathname === "/newsletter" ? "page" : undefined}>{REPOSITORY_NAME}</a>
           <a className="btn btn--fill" href={href("inquire")}>Inquire</a>
         </nav>
         <button
@@ -59,7 +60,7 @@ export function Header() {
         {LINKS.map(([id, label]) => (
           <a key={id} href={href(id)} onClick={() => setOpen(false)}>{label}</a>
         ))}
-        <a href="/newsletter" onClick={() => setOpen(false)}>Newsletter</a>
+        <a href="/newsletter" onClick={() => setOpen(false)}>{REPOSITORY_NAME}</a>
         <a href={href("inquire")} onClick={() => setOpen(false)}>Inquire</a>
       </nav>
     </header>
@@ -74,7 +75,7 @@ export function Footer() {
           <img src="/brand/pause-lab-horizontal-light-720.png" alt="Pause Lab" width="720" height="174" />
         </a>
         <a href="mailto:hello@pauselab.org">hello@pauselab.org</a>
-        <a href="/newsletter">Newsletter</a>
+        <a href="/newsletter">{REPOSITORY_NAME}</a>
         <span>© {new Date().getFullYear()} Pause LLC</span>
       </div>
     </footer>

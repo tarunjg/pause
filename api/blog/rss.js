@@ -41,7 +41,7 @@ export default async function handler(req, res) {
   <channel>
     <title>Pause Lab</title>
     <link>${escapeHtml(SITE_URL)}/newsletter</link>
-    <description>Reflections on pausing, neuroscience, and leadership from Tarun Galagali.</description>
+    <description>Stories from our lives and the people we meet, written by Tarun Galagali and Dr. Michael Platt.</description>
     <language>en</language>
     <atom:link href="${escapeHtml(SITE_URL)}/blog/rss.xml" rel="self" type="application/rss+xml"/>${items}
   </channel>

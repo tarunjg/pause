@@ -47,7 +47,7 @@ function staticRouteHtml() {
         ['/newsletter', 'newsletter.html'],
         ['/connect', 'connect.html'],
         ['/blog', 'blog.html'],
-        ['/blog/when-shit-hits-the-fan', 'when-shit-hits-the-fan.html'],
+        ['/blog/when-$hit-hits-the-fan', 'when-dollar-hit-hits-the-fan.html'],
         ['/overview', 'overview.html'],
       ]
       await Promise.all(routes.map(([path, file]) => (
