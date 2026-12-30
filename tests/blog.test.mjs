@@ -20,14 +20,14 @@ test('blog post: keeps the approved copy, including the literal $hit', () => {
   assert.equal(post.body.includes('post number one'), false);
   assert.equal(/\bshit\b/i.test(post.body), false);
   assert.match(post.body, /!\[Tarun, Angeli, Gia and Rory in family astronaut costumes\]\(\/stories\/when-\$hit-hits-the-fan\/welcome-family\.jpg\)/);
-  assert.ok(post.blocks.includes('[[YOUTUBE_EMBED: https://www.youtube.com/watch?v=ZQVDQr4Pq_s]]'));
+  assert.ok(post.blocks.includes('{% youtube url="https://www.youtube.com/watch?v=ZQVDQr4Pq_s" /%}'));
   assert.match(post.body, /chattering monkeys/);
   assert.match(post.body, /51% of U\.S\. adults felt too emotionally drained/);
-  assert.ok(post.blocks.includes('[[SUBSCRIBE_BUTTON]]'));
+  assert.equal(post.body.includes('[[SUBSCRIBE_BUTTON]]'), false);
 });
 
 test('blog post: takeaways sit in their own block after the video', () => {
-  const videoAt = post.blocks.findIndex((block) => block.startsWith('[[YOUTUBE_EMBED:'));
+  const videoAt = post.blocks.findIndex((block) => block.startsWith('{% youtube'));
   const takeaways = takeawaysFromBlock(post.blocks[videoAt + 1]);
   assert.deepEqual(takeaways, [
     'Accept that it happened.',

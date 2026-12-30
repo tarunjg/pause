@@ -40,9 +40,7 @@ export default function BlogPostPage() {
           {post.hero ? <img className="post__photo" src={post.hero} alt={post.title} /> : null}
           <PostBody blocks={post.blocks.filter((block) => block !== "[[SUBSCRIBE_BUTTON]]")} />
           <Comments slug={post.slug} />
-          {post.blocks.includes("[[SUBSCRIBE_BUTTON]]") ? (
-            <p className="post__subscribe"><SubscribeButton /></p>
-          ) : null}
+          <p className="post__subscribe"><SubscribeButton /></p>
         </article>
       </main>
       <Footer />
