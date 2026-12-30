@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { prerenderPostHtml } from './src/blog/prerender.js'
 import { OG_IMAGE, canonicalUrl, pageForPath } from './src/seo-data.js'
 
 const escapeAttr = (value) => String(value)
@@ -50,9 +51,15 @@ function staticRouteHtml() {
         ['/blog/when-$hit-hits-the-fan', 'when-dollar-hit-hits-the-fan.html'],
         ['/overview', 'overview.html'],
       ]
-      await Promise.all(routes.map(([path, file]) => (
-        writeFile(`${root}/${file}`, applyHead(html, pageForPath(path)))
-      )))
+      const postSource = await readFile(new URL('./src/blog/posts/when-$hit-hits-the-fan.md', import.meta.url), 'utf8')
+      const postBody = prerenderPostHtml(postSource, 'when-$hit-hits-the-fan')
+      await Promise.all(routes.map(([path, file]) => {
+        let page = applyHead(html, pageForPath(path))
+        if (file === 'when-dollar-hit-hits-the-fan.html') {
+          page = page.replace('<div id="root"></div>', `<div id="root">${postBody}</div>`)
+        }
+        return writeFile(`${root}/${file}`, page)
+      }))
     },
   }
 }

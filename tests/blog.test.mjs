@@ -36,6 +36,15 @@ test('blog post: keeps the approved copy, including the literal $hit', () => {
   assert.equal(post.body.includes('[[SUBSCRIBE_BUTTON]]'), false);
 });
 
+test('blog post: prerendered HTML includes the article body', async () => {
+  const { prerenderPostHtml } = await import('../src/blog/prerender.js');
+  const html = prerenderPostHtml(source, 'when-$hit-hits-the-fan');
+  assert.match(html, /When \$hit Hits the Fan/);
+  assert.match(html, /chattering monkeys/);
+  assert.match(html, /brain-stress-1\.png/);
+  assert.match(html, /Brady et al\., PNAS 2017/);
+});
+
 test('blog post: takeaways sit in their own block after the video', () => {
   const videoAt = post.blocks.findIndex((block) => block.startsWith('{% youtube'));
   const takeaways = takeawaysFromBlock(post.blocks[videoAt + 1]);
