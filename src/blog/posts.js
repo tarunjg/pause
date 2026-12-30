@@ -1,7 +1,7 @@
 import { DEFAULT_POST_AUTHOR } from "../repository.js";
 
 // Swap this ID when the re-cut widescreen video is ready.
-export const YOUTUBE_VIDEO_ID = "9ZOM0RhBTDw";
+export const YOUTUBE_VIDEO_ID = "ZQVDQr4Pq_s";
 
 export const FIRST_POST_META = {
   title: "When $hit Hits the Fan",

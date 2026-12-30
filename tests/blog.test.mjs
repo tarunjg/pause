@@ -20,7 +20,7 @@ test('blog post: keeps the approved copy, including the literal $hit', () => {
   assert.equal(post.body.includes('post number one'), false);
   assert.equal(/\bshit\b/i.test(post.body), false);
   assert.match(post.body, /!\[Tarun, Angeli, Gia and Rory in family astronaut costumes\]\(\/stories\/when-\$hit-hits-the-fan\/welcome-family\.jpg\)/);
-  assert.ok(post.blocks.includes('[[YOUTUBE_EMBED: https://www.youtube.com/watch?v=9ZOM0RhBTDw]]'));
+  assert.ok(post.blocks.includes('[[YOUTUBE_EMBED: https://www.youtube.com/watch?v=ZQVDQr4Pq_s]]'));
   assert.match(post.body, /chattering monkeys/);
   assert.match(post.body, /51% of U\.S\. adults felt too emotionally drained/);
   assert.ok(post.blocks.includes('[[SUBSCRIBE_BUTTON]]'));
@@ -50,8 +50,8 @@ test('blog post: description is the first paragraph and metadata uses the requir
 });
 
 test('blog post: YouTube ID lives in one place and embeds through youtube-nocookie', () => {
-  assert.equal(YOUTUBE_VIDEO_ID, '9ZOM0RhBTDw');
-  assert.equal(youtubeEmbedUrl(), 'https://www.youtube-nocookie.com/embed/9ZOM0RhBTDw?rel=0&playsinline=1');
+  assert.equal(YOUTUBE_VIDEO_ID, 'ZQVDQr4Pq_s');
+  assert.equal(youtubeEmbedUrl(), 'https://www.youtube-nocookie.com/embed/ZQVDQr4Pq_s?rel=0&playsinline=1');
 });
 
 test('blog post: Forbes stays a link and surrounding copy is unchanged', () => {
