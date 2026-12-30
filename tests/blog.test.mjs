@@ -22,7 +22,7 @@ test('blog post: keeps the approved copy, including the literal $hit', () => {
   assert.match(post.body, /!\[Tarun, Angeli, Gia and Rory in family astronaut costumes\]\(\/stories\/when-\$hit-hits-the-fan\/welcome-family\.jpg\)/);
   assert.ok(post.blocks.includes('{% youtube url="https://www.youtube.com/watch?v=ZQVDQr4Pq_s" /%}'));
   assert.match(post.body, /chattering monkeys/);
-  assert.match(post.body, /51% of U\.S\. adults felt too emotionally drained/);
+  assert.match(post.body, /\[51%\]\(https:\/\/www\.apa\.org\/pubs\/reports\/stress-in-america\/2026\) of U\.S\. adults felt too emotionally drained/);
   assert.match(post.body, /Then you pick up your phone\./);
   assert.match(post.body, /there's always another fight to watch\./);
   assert.match(post.body, /Moral, emotional language/);
@@ -43,8 +43,20 @@ test('blog post: keeps the approved copy, including the literal $hit', () => {
     ],
   );
   assert.equal(post.firstParagraph.startsWith('2026 has been the most transformative year'), true);
-  assert.equal(post.body.includes('[amygdala]('), false);
   assert.equal(post.body.includes('[[SUBSCRIBE_BUTTON]]'), false);
+  const links = [...post.body.matchAll(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g)].map((match) => match[1]);
+  assert.deepEqual(links, ['Forbes', 'amygdala', 'weakens', 'few', 'spread', 'shared', 'amplified', 'distress', '51%']);
+  for (const label of links) {
+    assert.ok(label.trim().split(/\s+/).length <= 2, label);
+  }
+  assert.match(post.body, /\[amygdala\]\(https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/10845062\/\)/);
+  assert.match(post.body, /\[weakens\]\(https:\/\/pmc\.ncbi\.nlm\.nih\.gov\/articles\/PMC2907136\/\)/);
+  assert.match(post.body, /\[few\]\(https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/11515286\/\)/);
+  assert.match(post.body, /\[spread\]\(https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/28652356\/\)/);
+  assert.match(post.body, /\[shared\]\(https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/34162706\/\)/);
+  assert.match(post.body, /\[amplified\]\(https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/40070432\/\)/);
+  assert.match(post.body, /\[distress\]\(https:\/\/link\.springer\.com\/article\/10\.1007\/s11482-022-10110-7\)/);
+  assert.match(post.body, /\[51%\]\(https:\/\/www\.apa\.org\/pubs\/reports\/stress-in-america\/2026\)/);
 });
 
 test('blog post: prerendered HTML includes the article body', async () => {
@@ -61,6 +73,10 @@ test('blog post: prerendered HTML includes the article body', async () => {
   assert.match(html, /<h2>What comes next<\/h2>/);
   assert.match(html, /<h2>My key takeaways<\/h2>/);
   assert.equal(html.includes('<p>## '), false);
+  assert.match(html, /<a href="https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/10845062\/">amygdala<\/a>/);
+  assert.match(html, /<a href="https:\/\/www\.apa\.org\/pubs\/reports\/stress-in-america\/2026">51%<\/a>/);
+  assert.equal(html.includes('>Moral, emotional language</a>'), false);
+  assert.equal(html.includes('>American Psychological Association'), false);
 });
 
 test('blog post: takeaways sit in their own block after the video', () => {
@@ -84,8 +100,10 @@ test('blog post: Keystatic asks for section headings on new stories', async () =
   const config = await readFile(new URL('../keystatic.config.js', import.meta.url), 'utf8');
   assert.match(config, /heading: \[2, 3\]/);
   assert.match(config, /Start each section with a short heading/);
+  assert.match(config, /Put each link on one key word/);
   const template = await readFile(new URL('../src/blog/story-template.md', import.meta.url), 'utf8');
   assert.match(template, /^## First section$/m);
+  assert.match(template, /Put each link on one key word/);
 });
 
 test('blog post: description is the first paragraph and metadata uses the required title', () => {
