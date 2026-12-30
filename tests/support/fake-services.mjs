@@ -130,6 +130,7 @@ export async function startFakes() {
     ADMIN_SECRET: 'local-admin-secret',
     CRON_SECRET: 'local-cron-secret',
     SITE_URL: 'https://www.pauselab.org',
+    NEWSLETTER_POSTAL_ADDRESS: '123 Placeholder Ave, Example City, ST 00000',
   });
 
   state.reset = () => {

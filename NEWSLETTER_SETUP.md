@@ -25,6 +25,8 @@ The video plays at the top of the issue page in place of the cover image. Email 
 
 Without `CRON_SECRET`, scheduled issues are never sent.
 
+`NEWSLETTER_POSTAL_ADDRESS` is the postal address printed under the unsubscribe line in issue emails, including test sends. A real send to subscribers stops with an admin error if that variable is empty. Test sends may go out without it. The address stays on the server: it is not shown on the public issue page, the archive, RSS, visitor-facing API responses, or the welcome email.
+
 ## Work on it locally
 
 ```bash

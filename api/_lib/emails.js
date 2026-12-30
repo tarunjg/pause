@@ -68,8 +68,13 @@ function htmlToText(html) {
 const paragraph = (html) => `<p style="${BODY_STYLES.p}">${html}</p>`;
 const link = (href, label) => `<a href="${escapeHtml(href)}" style="${BODY_STYLES.a}">${label}</a>`;
 
-function layout({ subject, preheader, headerLink = '', content, closing = '', footerNote, unsubscribeUrl }) {
+function layout({ subject, preheader, headerLink = '', content, closing = '', footerNote, unsubscribeUrl, postalAddress = '' }) {
   const small = `font-family:${SANS};font-size:13px;line-height:1.6;color:${C.earth};`;
+  const address = String(postalAddress || '').trim();
+  const addressRow = address ? `
+                <tr>
+                  <td style="padding-top:12px;${small}">${escapeHtml(address)}</td>
+                </tr>` : '';
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -120,7 +125,7 @@ function layout({ subject, preheader, headerLink = '', content, closing = '', fo
                     ${footerNote}
                     <a href="${escapeHtml(unsubscribeUrl)}" style="color:${C.earth};text-decoration:underline;">Unsubscribe</a>
                   </td>
-                </tr>
+                </tr>${addressRow}
               </table>
             </td>
           </tr>
@@ -160,7 +165,7 @@ function videoCard({ href, caption, image }) {
  */
 export function newsletterEmail({
   subject, title = subject, bodyHtml, firstName, coverImageUrl, issueUrl, sentAt, unsubscribeUrl,
-  videoUrl, videoCaption, videoPosterUrl,
+  videoUrl, videoCaption, videoPosterUrl, postalAddress,
 }) {
   const hasVideo = Boolean(issueUrl && parseVideo(videoUrl));
   const greeting = firstName ? `Hey ${firstName},` : 'Hey,';
@@ -197,7 +202,8 @@ export function newsletterEmail({
     htmlToText(bodyHtml),
     'Warmly,\nTarun',
     issueUrl && `Read on pauselab.org: ${issueUrl}`,
-    `You subscribed at pauselab.org. Unsubscribe: ${unsubscribeUrl}`,
+    `You’re getting this because you signed up or Tarun added you. Unsubscribe: ${unsubscribeUrl}`,
+    String(postalAddress || '').trim(),
   ].filter(Boolean).join('\n\n');
 
   return {
@@ -210,8 +216,9 @@ export function newsletterEmail({
         : '',
       content,
       closing,
-      footerNote: 'You’re getting this because you subscribed at pauselab.org.',
+      footerNote: 'You’re getting this because you signed up or Tarun added you.',
       unsubscribeUrl,
+      postalAddress,
     }),
     text,
   };

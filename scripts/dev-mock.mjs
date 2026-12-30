@@ -24,6 +24,7 @@ fakes.add('contacts', { email: 'already@example.com', first_name: 'Sam' });
 if (flags.has('--db-down')) ['contacts', 'pause_posts'].forEach((table) => fakes.failTables.add(table));
 
 const { newsletterEmail, welcomeEmail } = await import('../api/_lib/emails.js');
+const { newsletterPostalAddress } = await import('../api/_lib/postal.js');
 const vite = await createViteServer({ root, server: { middlewareMode: true }, appType: 'spa' });
 
 // Mirrors the redirects and rewrites in vercel.json.
@@ -58,6 +59,7 @@ function emailPreview(pathname) {
     issueUrl: `${process.env.SITE_URL}/newsletter/${issue.slug}`,
     sentAt: issue.sent_at,
     unsubscribeUrl,
+    postalAddress: newsletterPostalAddress(),
   }).html;
 }
 

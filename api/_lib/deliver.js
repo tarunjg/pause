@@ -3,6 +3,7 @@ import { resend, FROM_EMAIL } from './resend.js';
 import { newsletterEmail } from './emails.js';
 import { issueUrl, unsubscribeHeaders, unsubscribeUrl } from './site.js';
 import { slugify } from './text.js';
+import { MISSING_NEWSLETTER_POSTAL_ADDRESS, newsletterPostalAddress } from './postal.js';
 
 const PAGE_SIZE = 500;   // Supabase caps a select at 1,000 rows
 const BATCH_SIZE = 100;  // Resend's limit per batch call
@@ -37,13 +38,17 @@ const isTransient = (error) => error.statusCode === null || error.statusCode ===
 export async function sendIssue({ issue, contacts, key, pauseMs = 600 }) {
   let sent = 0;
   let failed = 0;
+  if (contacts.length === 0) return { sent, failed };
+
+  const postalAddress = newsletterPostalAddress();
+  if (!postalAddress) throw new Error(MISSING_NEWSLETTER_POSTAL_ADDRESS);
 
   for (let i = 0; i < contacts.length; i += BATCH_SIZE) {
     if (i > 0) await wait(pauseMs);
     const batch = contacts.slice(i, i + BATCH_SIZE).map((contact) => {
       const url = unsubscribeUrl(contact.unsubscribe_token);
       const { subject, html, text } = newsletterEmail({
-        ...issue, firstName: contact.first_name, unsubscribeUrl: url,
+        ...issue, firstName: contact.first_name, unsubscribeUrl: url, postalAddress,
       });
       return {
         from: FROM_EMAIL, to: contact.email, subject, html, text, headers: unsubscribeHeaders(url),
@@ -93,6 +98,10 @@ async function chooseSlug(post) {
  * post returns to its previous status so it can be sent again.
  */
 export async function publishPost(post, { pauseMs } = {}) {
+  if (!newsletterPostalAddress()) {
+    return { ok: false, status: 400, message: MISSING_NEWSLETTER_POSTAL_ADDRESS };
+  }
+
   let slug;
   let contacts;
   try {
