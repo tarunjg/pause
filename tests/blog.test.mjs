@@ -23,6 +23,16 @@ test('blog post: keeps the approved copy, including the literal $hit', () => {
   assert.ok(post.blocks.includes('{% youtube url="https://www.youtube.com/watch?v=ZQVDQr4Pq_s" /%}'));
   assert.match(post.body, /chattering monkeys/);
   assert.match(post.body, /51% of U\.S\. adults felt too emotionally drained/);
+  assert.match(post.body, /Then you pick up your phone\./);
+  assert.match(post.body, /there's always another fight to watch\./);
+  assert.match(post.body, /Moral, emotional language/);
+  assert.match(post.body, /Brady et al\., PNAS 2017/);
+  assert.match(post.body, /Rathje et al\., PNAS 2021/);
+  assert.match(post.body, /Milli et al\., 2025/);
+  assert.match(post.body, /Satici et al\., 2023/);
+  assert.match(post.body, /\{% brain \/%\}/);
+  assert.match(post.body, /## Sources/);
+  assert.equal(post.body.includes('[amygdala]('), false);
   assert.equal(post.body.includes('[[SUBSCRIBE_BUTTON]]'), false);
 });
 

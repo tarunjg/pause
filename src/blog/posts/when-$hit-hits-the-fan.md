@@ -33,16 +33,29 @@ All the work I'd been doing, first with Mandala and now with Pause and the book,
 
 Because the truth is, we don't have to pause when life is easy or life is good. We have to pause when $hit hits the fan.
 
-Working on the book with Dr. Platt has helped me understand why moments like these are so hard. When we sense a threat, the [amygdala](https://pubmed.ncbi.nlm.nih.gov/10845062/), a small part of the brain involved in fear, helps trigger the body's stress response. The Yale researcher Amy Arnsten has reviewed how [stress weakens the prefrontal cortex](https://pmc.ncbi.nlm.nih.gov/articles/PMC2907136/), the area behind your forehead that helps you plan and think before you act. Under stress, that part of the brain has a harder time doing its job, and faster, more automatic reactions gain ground. [We can usually hold only a few things in mind at once](https://pubmed.ncbi.nlm.nih.gov/11515286/). This year I was juggling a newborn, a move, selling my company and a book manuscript, so it's no surprise my brain felt full.
+Working on the book with Dr. Platt has helped me understand why moments like these are so hard. When we sense a threat, the amygdala, a small part of the brain involved in fear, helps trigger the body's stress response. The Yale researcher Amy Arnsten has reviewed how stress weakens the prefrontal cortex, the area behind your forehead that helps you plan and think before you act. Under stress, that part of the brain has a harder time doing its job, and faster, more automatic reactions gain ground. We can usually hold only a few things in mind at once. This year I was juggling a newborn, a move, selling my company and a book manuscript, so it's no surprise my brain felt full.
+
+{% brain /%}
 
 I see this a lot in our trainings too. We start by asking everyone to share two words for how they're feeling, and across our sessions, "overwhelmed" is the most common word we get. People also share words like "anxious" and "exhausted," along with some positive ones. When they see their words up there with everyone else's, a lot of them seem relieved to learn they're not alone.
 
-Then you pick up your phone. I got lucky the night YouTube showed me Jill. On other nights, you can open X and find someone predicting the end of the world, followed by political arguments. No matter how you lean, there's always another fight to watch. Researchers studying tweets about polarizing issues found that [emotional language about right and wrong helped those messages spread](https://pubmed.ncbi.nlm.nih.gov/28652356/), especially within people's own political groups. Across Facebook and Twitter, [posts about the opposing political group get shared more often](https://pubmed.ncbi.nlm.nih.gov/34162706/) than posts about one's own. A third study found that [Twitter's engagement-based algorithm amplified hostile political posts](https://pubmed.ncbi.nlm.nih.gov/40070432/) compared with a chronological feed. Doomscrolling, or repeatedly scrolling through bad news, is [linked to higher psychological distress](https://link.springer.com/article/10.1007/s11482-022-10110-7).
+Then you pick up your phone. I got lucky the night YouTube showed me Jill. On other nights, you can open X and find someone predicting the end of the world, followed by political arguments. No matter how you lean, there's always another fight to watch.
 
-In the American Psychological Association's 2026 survey, [51% of U.S. adults felt too emotionally drained to stay engaged with everything happening in the world](https://www.apa.org/pubs/reports/stress-in-america/2026). Even if you're not a parent, even if you haven't experienced grief, even if you haven't actually had to go back to work, it's all there.
+- [Moral, emotional language](https://pubmed.ncbi.nlm.nih.gov/28652356/) helps posts spread (Brady et al., PNAS 2017)
+- [Posts about the other political side](https://pubmed.ncbi.nlm.nih.gov/34162706/) get shared more (Rathje et al., PNAS 2021)
+- [Twitter's engagement algorithm](https://pubmed.ncbi.nlm.nih.gov/40070432/) amplified hostile political posts vs. a chronological feed (Milli et al., 2025)
+- [Doomscrolling](https://link.springer.com/article/10.1007/s11482-022-10110-7) is linked to higher psychological distress (Satici et al., 2023)
+
+In the [American Psychological Association's 2026 survey](https://www.apa.org/pubs/reports/stress-in-america/2026), 51% of U.S. adults felt too emotionally drained to stay engaged with everything happening in the world. Even if you're not a parent, even if you haven't experienced grief, even if you haven't actually had to go back to work, it's all there.
 
 This year brought out the most vulnerable side of me, and as someone who's always gravitated toward writing, I've been reluctant to share the harder parts out loud. So in 2027, I'm going to build in public and do exactly that. I'll share the hard parts, and I'll ask founders, leaders, athletes and cave divers how they handled life when $hit hit the fan. It's all part of the work behind the book Dr. Platt and I are writing.
 
 I'm a dad. I'm also still a builder. I'm also still a writer.
 
 If you want more on what it's like to be a parent, to regulate your nervous system, to be a manager, to be a son, to be stuck in the messy middle of all of it, consider subscribing.
+
+## Sources
+
+- [Amygdala and the stress response](https://pubmed.ncbi.nlm.nih.gov/10845062/)
+- [Stress and the prefrontal cortex](https://pmc.ncbi.nlm.nih.gov/articles/PMC2907136/)
+- [How much we can hold in mind](https://pubmed.ncbi.nlm.nih.gov/11515286/)
