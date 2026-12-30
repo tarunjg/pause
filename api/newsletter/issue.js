@@ -68,9 +68,17 @@ const pageScript = (slug) => `<script>
     list.appendChild(item);
     empty.hidden = true;
   }
-  fetch('/api/comments?slug=' + encodeURIComponent(slug)).then(function (response) { return response.json(); }).then(function (data) {
-    (data.comments || []).forEach(addComment);
-  }).catch(function () { commentStatus.textContent = 'Comments aren’t loading right now.'; });
+  fetch('/api/comments?slug=' + encodeURIComponent(slug)).then(function (response) { return response.json().then(function (data) { return { ok: response.ok, data: data }; }); }).then(function (result) {
+    if (!result.ok || result.data.available === false) {
+      empty.textContent = 'Comments are coming soon.';
+      commentForm.hidden = true;
+      return;
+    }
+    (result.data.comments || []).forEach(addComment);
+  }).catch(function () {
+    empty.textContent = 'Comments are coming soon.';
+    commentForm.hidden = true;
+  });
   commentForm.addEventListener('submit', function (event) {
     event.preventDefault();
     commentStatus.textContent = '';

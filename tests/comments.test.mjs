@@ -69,6 +69,14 @@ test('comments: admin can delete a comment and strangers cannot', async () => {
   assert.equal(listed.body.comments.length, 0);
 });
 
+test('comments: a missing table stays quiet and reports that comments are not available', async () => {
+  fakes.failTables.add('story_comments');
+  const listed = await call(comments, { query: { slug: 'when-$hit-hits-the-fan' } });
+  assert.equal(listed.status, 200);
+  assert.equal(listed.body.available, false);
+  assert.deepEqual(listed.body.comments, []);
+});
+
 test('comments: public renderers write comment text as text, not HTML', async () => {
   const react = await readFile(new URL('../src/blog/Comments.jsx', import.meta.url), 'utf8');
   const page = await readFile(new URL('../api/newsletter/issue.js', import.meta.url), 'utf8');
@@ -76,6 +84,8 @@ test('comments: public renderers write comment text as text, not HTML', async ()
   assert.match(react, /\{comment\.body\}/);
   assert.match(page, /text\.textContent = comment\.body/);
   assert.match(page, /Leave a comment/);
+  assert.match(react, /Comments are coming soon/);
+  assert.match(page, /Comments are coming soon/);
 });
 
 test('titles: Tarun and Michael are both Co-author', async () => {

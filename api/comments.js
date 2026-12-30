@@ -32,6 +32,11 @@ function publicComment(row) {
   };
 }
 
+function commentsUnavailable(error) {
+  const message = `${error?.message || ''} ${error?.code || ''}`;
+  return /story_comments|PGRST205|schema cache/i.test(message);
+}
+
 export default async function handler(req, res) {
   if (req.method === 'GET') {
     const slug = clean(req.query?.slug, SLUG_MAX);
@@ -43,10 +48,14 @@ export default async function handler(req, res) {
       .order('created_at', { ascending: true });
     if (error) {
       console.error('Comments query failed:', error);
+      if (commentsUnavailable(error)) {
+        res.setHeader('Cache-Control', 'no-store');
+        return res.status(200).json({ comments: [], available: false });
+      }
       return res.status(503).json({ message: 'Comments aren’t loading right now.' });
     }
     res.setHeader('Cache-Control', 'no-store');
-    return res.status(200).json({ comments: (data || []).map(publicComment) });
+    return res.status(200).json({ comments: (data || []).map(publicComment), available: true });
   }
 
   if (req.method !== 'POST') {
@@ -84,6 +93,9 @@ export default async function handler(req, res) {
     .gte('created_at', since);
   if (recent.error) {
     console.error('Comment rate check failed:', recent.error);
+    if (commentsUnavailable(recent.error)) {
+      return res.status(503).json({ message: 'Comments are coming soon.' });
+    }
     return res.status(503).json({ message: 'Comments aren’t saving right now.' });
   }
   if ((recent.data || []).length >= 5) {
@@ -98,6 +110,9 @@ export default async function handler(req, res) {
 
   if (error) {
     console.error('Comment save failed:', error);
+    if (commentsUnavailable(error)) {
+      return res.status(503).json({ message: 'Comments are coming soon.' });
+    }
     return res.status(503).json({ message: 'Comments aren’t saving right now.' });
   }
 

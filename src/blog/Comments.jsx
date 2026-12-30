@@ -14,13 +14,21 @@ export default function Comments({ slug }) {
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(false);
+  const [available, setAvailable] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
     fetch(`/api/comments?slug=${encodeURIComponent(slug)}`)
-      .then((response) => response.json())
-      .then((data) => { if (!cancelled) setComments(Array.isArray(data.comments) ? data.comments : []); })
-      .catch(() => { if (!cancelled) setStatus("Comments aren’t loading right now."); });
+      .then((response) => response.json().then((data) => ({ ok: response.ok, data })))
+      .then(({ ok, data }) => {
+        if (cancelled) return;
+        if (!ok || data.available === false) {
+          setAvailable(false);
+          return;
+        }
+        setComments(Array.isArray(data.comments) ? data.comments : []);
+      })
+      .catch(() => { if (!cancelled) setAvailable(false); });
     return () => { cancelled = true; };
   }, [slug]);
 
@@ -54,7 +62,7 @@ export default function Comments({ slug }) {
   return (
     <section className="comments" aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`}>Leave a comment</h2>
-      {comments.length ? (
+      {!available ? <p className="comments__empty">Comments are coming soon.</p> : comments.length ? (
         <ol className="comments__list">
           {comments.map((comment) => (
             <li key={comment.id}>
@@ -70,7 +78,7 @@ export default function Comments({ slug }) {
       ) : (
         <p className="comments__empty">No comments yet.</p>
       )}
-      <form className="comments__form" onSubmit={onSubmit}>
+      {available ? <form className="comments__form" onSubmit={onSubmit}>
         <label htmlFor={`${id}-name`}>First name
           <input
             id={`${id}-name`}
@@ -105,7 +113,7 @@ export default function Comments({ slug }) {
         </label>
         <button className="btn btn--fill" type="submit" disabled={loading}>{loading ? "Posting…" : "Post comment"}</button>
         <p className="comments__status" role="status">{status}</p>
-      </form>
+      </form> : null}
     </section>
   );
 }

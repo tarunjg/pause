@@ -1,10 +1,15 @@
 import { makeGenericAPIRouteHandler } from "@keystatic/core/api/generic";
 import keystaticConfig from "../../keystatic.config.js";
 
-const handler = makeGenericAPIRouteHandler(
-  { config: keystaticConfig },
-  { slugEnvName: "PUBLIC_KEYSTATIC_GITHUB_APP_SLUG" },
-);
+let handler;
+try {
+  handler = makeGenericAPIRouteHandler(
+    { config: keystaticConfig },
+    { slugEnvName: "PUBLIC_KEYSTATIC_GITHUB_APP_SLUG" },
+  );
+} catch (error) {
+  console.error("Keystatic is not configured:", error);
+}
 
 function requestUrl(req) {
   const host = req.headers["x-forwarded-host"] || req.headers.host;
@@ -21,6 +26,12 @@ async function readJson(req) {
 }
 
 export default async function keystaticApi(req, res) {
+  if (!handler) {
+    res.statusCode = 503;
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    return res.end("The editor is coming soon.");
+  }
+  try {
   const response = await handler({
     method: req.method,
     url: requestUrl(req),
@@ -41,4 +52,10 @@ export default async function keystaticApi(req, res) {
   }
   if (response.body == null) return res.end();
   return res.end(typeof response.body === "string" ? response.body : Buffer.from(response.body));
+  } catch (error) {
+    console.error("Keystatic request failed:", error);
+    res.statusCode = 503;
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    return res.end("The editor is coming soon.");
+  }
 }
