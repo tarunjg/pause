@@ -5,7 +5,7 @@ Subscribers and issues live in Supabase. Email goes out through Resend from `tar
 | Page | What it does |
 | --- | --- |
 | `/newsletter` | Subscribe form and past issues |
-| `/newsletter/<slug>` | One issue, linked from its email. `/blog/<slug>` redirects here |
+| `/newsletter/<slug>` | One issue, linked from its email. `/blog/<slug>` redirects here, except published blog posts |
 | `/blog/rss.xml` | RSS feed |
 | `/admin` | Write, preview, test, schedule and send |
 

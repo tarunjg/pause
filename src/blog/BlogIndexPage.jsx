@@ -1,10 +1,9 @@
-import { useEffect } from "react";
 import "../site.css";
+import { formatDate } from "../../api/_lib/text";
 import { Footer, Header } from "../SiteChrome";
-import IssueList from "../newsletter/IssueList";
+import { POSTS, postPath } from "./posts";
 
 export default function BlogIndexPage() {
-  useEffect(() => { document.title = "Notes — Pause Lab"; }, []);
   return (
     <div className="site">
       <a className="skip" href="#main">Skip to content</a>
@@ -13,8 +12,21 @@ export default function BlogIndexPage() {
         <div className="wrap">
           <p className="label">Notes</p>
           <h1 className="h1">From the practice.</h1>
-          <p className="lede">Each one also goes out by email. <a href="/newsletter">Subscribe to the newsletter</a></p>
-          <IssueList empty="No notes yet. The first one is on its way." />
+          <p className="lede">Writing from the work. <a href="/newsletter">Subscribe to the newsletter</a></p>
+          <ul className="issues">
+            {POSTS.map((post) => (
+              <li key={post.slug}>
+                <a className="issue" href={postPath(post.slug)}>
+                  <time dateTime={post.date}>{formatDate(post.date)}</time>
+                  <div>
+                    <p className="issue__kicker">Post {post.postNumber}</p>
+                    <h3>{post.title}</h3>
+                    <p>{post.description}</p>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </main>
       <Footer />
