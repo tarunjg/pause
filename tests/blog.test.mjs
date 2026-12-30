@@ -101,6 +101,8 @@ test('repository list: Our Nuggets shows only the first on-site nugget', async (
   assert.equal(NOTES.length, 1);
   assert.equal(NOTES[0].title, 'Nugget Number 1: When $hit Hits the Fan');
   assert.equal(NOTES[0].href, '/blog/when-$hit-hits-the-fan');
+  assert.equal(NOTES[0].image, '/stories/when-$hit-hits-the-fan/jill-card.jpg');
+  assert.equal(NOTES[0].imageAlt, 'Jill Heinerth smiling at the camera, wearing glasses and a black Suunto beanie in front of a brick wall.');
   assert.equal(NOTES[0].preview, 'The year I became a dad, life kept throwing curveballs. Then at 2 AM I found Jill Heinerth, a cave diver whose safety line snapped deep underwater, and what she did next.');
   assert.equal(NOTES[0].external, undefined);
 });

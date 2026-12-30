@@ -224,6 +224,59 @@ export function newsletterEmail({
   };
 }
 
+const FIRST_POST_URL = 'https://www.pauselab.org/blog/when-$hit-hits-the-fan';
+
+// The pop-up asks for an optional first name. Greet with the first word, or just "Hey," if it's blank.
+export function greetingFirstName(name) {
+  return String(name ?? '').trim().split(/\s+/)[0] || '';
+}
+
+export function welcomeGreeting(name) {
+  const first = greetingFirstName(name);
+  return first ? `Hey ${first},` : 'Hey,';
+}
+
+/**
+ * The note a new Nuggets of Wisdom signup gets. Plain text plus a minimal HTML
+ * copy, with no logo or banner. The inquire form still uses welcomeEmail.
+ */
+export function newsletterWelcomeEmail(firstName, unsubscribeUrl) {
+  const greeting = welcomeGreeting(firstName);
+  const subject = 'Welcome to Pause Lab';
+  const paragraphs = [
+    greeting,
+    "Thanks for subscribing. Over this next year, I'll be sending out a little nugget of wisdom every week: stories from my life, and from the founders, leaders, athletes and cave divers Dr. Michael Platt and I meet while writing our book on the power of pausing.",
+    `If you missed the first one, it's here: When $hit Hits the Fan (${FIRST_POST_URL})`,
+    "I hope you'll enjoy following the journey. And if anything ever hits home, just hit reply. It comes straight to me.",
+    'Tarun',
+  ];
+  const text = `${paragraphs.join('\n\n')}\n\nUnsubscribe: ${unsubscribeUrl}`;
+  const htmlParagraphs = [
+    `<p>${escapeHtml(greeting)}</p>`,
+    `<p>Thanks for subscribing. Over this next year, I'll be sending out a little nugget of wisdom every week: stories from my life, and from the founders, leaders, athletes and cave divers Dr. Michael Platt and I meet while writing our book on the power of pausing.</p>`,
+    `<p>If you missed the first one, it's here: <a href="${FIRST_POST_URL}">When $hit Hits the Fan</a></p>`,
+    `<p>I hope you'll enjoy following the journey. And if anything ever hits home, just hit reply. It comes straight to me.</p>`,
+    `<p>Tarun</p>`,
+    `<p style="font-size:13px;color:#5c5852;"><a href="${escapeHtml(unsubscribeUrl)}" style="color:#5c5852;">Unsubscribe</a></p>`,
+  ].join('\n');
+
+  return {
+    subject,
+    text,
+    html: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(subject)}</title>
+</head>
+<body style="margin:0;padding:24px;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.6;color:#1c1b19;">
+${htmlParagraphs}
+</body>
+</html>`,
+  };
+}
+
 export function welcomeEmail(firstName, interests = [], unsubscribeUrl) {
   const parts = [
     firstName ? `Hey ${escapeHtml(firstName)},` : 'Hey there,',

@@ -2,7 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { prerenderPostHtml } from './src/blog/prerender.js'
-import { OG_IMAGE, canonicalUrl, pageForPath } from './src/seo-data.js'
+import { OG_IMAGE, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, canonicalUrl, pageForPath } from './src/seo-data.js'
 
 const escapeAttr = (value) => String(value)
   .replace(/&/g, '&amp;')
@@ -14,6 +14,10 @@ function applyHead(html, page) {
   const title = escapeAttr(page.title)
   const description = escapeAttr(page.description)
   const json = JSON.stringify(page.jsonLd).replace(/</g, '\\u003c')
+  const image = page.image || OG_IMAGE
+  const imageWidth = page.imageWidth || OG_IMAGE_WIDTH
+  const imageHeight = page.imageHeight || OG_IMAGE_HEIGHT
+  const imageAlt = page.imageAlt || 'Pause Lab — Better leaders start with a pause.'
   const article = [
     page.publishedTime ? `<meta property="article:published_time" content="${escapeAttr(page.publishedTime)}" />` : "",
     page.author ? `<meta property="article:author" content="${escapeAttr(page.author)}" />` : "",
@@ -29,9 +33,14 @@ function applyHead(html, page) {
     .replace(/<meta property="og:url" content="[^"]*" \/>/, () => `<meta property="og:url" content="${url}" />`)
     .replace(/<meta property="og:title" content="[^"]*" \/>/, () => `<meta property="og:title" content="${title}" />`)
     .replace(/<meta property="og:description" content="[^"]*" \/>/, () => `<meta property="og:description" content="${description}" />`)
-    .replace(/<meta property="og:image" content="[^"]*" \/>/, () => `<meta property="og:image" content="${OG_IMAGE}" />`)
+    .replace(/<meta property="og:image" content="[^"]*" \/>/, () => `<meta property="og:image" content="${escapeAttr(image)}" />`)
+    .replace(/<meta property="og:image:width" content="[^"]*" \/>/, () => `<meta property="og:image:width" content="${imageWidth}" />`)
+    .replace(/<meta property="og:image:height" content="[^"]*" \/>/, () => `<meta property="og:image:height" content="${imageHeight}" />`)
+    .replace(/<meta property="og:image:alt" content="[^"]*" \/>/, () => `<meta property="og:image:alt" content="${escapeAttr(imageAlt)}" />`)
     .replace(/<meta name="twitter:title" content="[^"]*" \/>/, () => `<meta name="twitter:title" content="${title}" />`)
     .replace(/<meta name="twitter:description" content="[^"]*" \/>/, () => `<meta name="twitter:description" content="${description}" />`)
+    .replace(/<meta name="twitter:image" content="[^"]*" \/>/, () => `<meta name="twitter:image" content="${escapeAttr(image)}" />`)
+    .replace(/<meta name="twitter:image:alt" content="[^"]*" \/>/, () => `<meta name="twitter:image:alt" content="${escapeAttr(imageAlt)}" />`)
     .replace(/<script type="application\/ld\+json" id="pause-jsonld">[\s\S]*?<\/script>/, () => `<script type="application/ld+json" id="pause-jsonld">${json}</script>`)
 }
 
