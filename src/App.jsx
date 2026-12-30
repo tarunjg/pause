@@ -3,7 +3,7 @@ import "./site.css";
 import { Footer, Header, useReveal } from "./SiteChrome";
 import InquireForm from "./InquireForm";
 import Testimonials from "./Testimonials";
-import SubscribeForm from "./newsletter/SubscribeForm";
+import { SubscribeButton } from "./newsletter/SubscribeDialog";
 import { REPOSITORY_NAME, REPOSITORY_TAGLINE } from "./repository";
 import { PyramidModel, SpotConflict, SpotNervous, SpotReorg } from "./WorkshopArt";
 
@@ -255,7 +255,7 @@ export default function PauseLab() {
               <p className="lede">{REPOSITORY_TAGLINE}</p>
               <p className="signup__archive"><a href="/newsletter">See {REPOSITORY_NAME}</a></p>
             </div>
-            <SubscribeForm />
+            <SubscribeButton className="btn btn--fill" />
           </div>
         </section>
 

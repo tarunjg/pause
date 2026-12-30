@@ -25,13 +25,9 @@ Jill told me, "When something scary happens, your mind explodes into what I call
 
 I told her story in [Forbes](https://www.forbes.com/sites/tarungalagali/2026/12/30/what-a-cave-diver-does-first-when-something-goes-wrong/), and here she is telling it herself:
 
-[[YOUTUBE_EMBED: https://www.youtube.com/watch?v=ZQVDQr4Pq_s]]
+{% youtube url="https://www.youtube.com/watch?v=ZQVDQr4Pq_s" /%}
 
-**My key takeaways**
-1. Accept that it happened.
-2. Take a huge breath.
-3. Drop the big picture.
-4. Take it one step at a time and do the next best thing.
+{% takeaways one="Accept that it happened." two="Take a huge breath." three="Drop the big picture." four="Take it one step at a time and do the next best thing." /%}
 
 All the work I'd been doing, first with Mandala and now with Pause and the book, got put into practice this year. That's when I realized we don't do this work when things are easy. We do it when things are hard.
 
@@ -50,5 +46,3 @@ This year brought out the most vulnerable side of me, and as someone who's alway
 I'm a dad. I'm also still a builder. I'm also still a writer.
 
 If you want more on what it's like to be a parent, to regulate your nervous system, to be a manager, to be a son, to be stuck in the messy middle of all of it, consider subscribing.
-
-[[SUBSCRIBE_BUTTON]]

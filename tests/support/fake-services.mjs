@@ -24,6 +24,7 @@ function predicate(column, expression) {
     neq: (v) => String(v) !== value,
     is: (v) => value === 'null' && v == null,
     lte: (v) => v != null && v <= value,
+    gte: (v) => v != null && v >= value,
     in: (v) => value.slice(1, -1).split(',').map((s) => s.replace(/^"|"$/g, '')).includes(String(v)),
   }[op];
   if (!test) throw new Error(`fake PostgREST: unsupported operator ${op}`);
@@ -31,7 +32,7 @@ function predicate(column, expression) {
 }
 
 export async function startFakes() {
-  const db = { contacts: [], pause_posts: [], newsletter_sends: [], pause_post_ideas: [] };
+  const db = { contacts: [], pause_posts: [], newsletter_sends: [], pause_post_ideas: [], story_comments: [] };
   const state = { db, emails: [], batchCalls: [], failTables: new Set(), resendErrors: [], onQuery: null };
 
   const defaults = {
@@ -39,6 +40,7 @@ export async function startFakes() {
     pause_posts: () => ({ status: 'draft', slug: null, created_at: new Date().toISOString() }),
     newsletter_sends: () => ({}),
     pause_post_ideas: () => ({ used: false }),
+    story_comments: () => ({ created_at: new Date().toISOString() }),
   };
   state.add = (table, row) => {
     const full = { id: randomUUID(), ...defaults[table](), ...row };
@@ -78,6 +80,10 @@ export async function startFakes() {
     }
     total = rows.length;
     if (req.method === 'PATCH') rows.forEach((row) => Object.assign(row, body));
+    if (req.method === 'DELETE') {
+      const ids = new Set(rows.map((row) => row.id));
+      db[table] = db[table].filter((row) => !ids.has(row.id));
+    }
 
     for (const key of (url.searchParams.get('order') || '').split(',').filter(Boolean).reverse()) {
       const [column, direction] = key.split('.');

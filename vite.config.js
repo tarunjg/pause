@@ -59,4 +59,8 @@ function staticRouteHtml() {
 
 export default defineConfig({
   plugins: [react(), staticRouteHtml()],
+  define: {
+    'process.env.VERCEL': JSON.stringify(process.env.VERCEL || ''),
+    'process.env.KEYSTATIC_STORAGE': JSON.stringify(process.env.KEYSTATIC_STORAGE || ''),
+  },
 })

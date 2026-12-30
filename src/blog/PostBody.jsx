@@ -1,5 +1,6 @@
 import { imageFromBlock, splitInline, takeawaysFromBlock } from "./parsePost";
 import { youtubeEmbedUrl, youtubeIdFromUrl } from "./posts";
+import { SubscribeButton } from "../newsletter/SubscribeDialog";
 
 function Inline({ text }) {
   return splitInline(text).map((part, index) => (
@@ -29,7 +30,7 @@ function YoutubeEmbed({ url }) {
 function SubscribeCta() {
   return (
     <p className="post__subscribe">
-      <a className="btn btn--fill" href="/newsletter">Subscribe</a>
+      <SubscribeButton />
     </p>
   );
 }

@@ -227,10 +227,10 @@ export const PAGES = {
 };
 
 export function pageForPath(pathname) {
-  if (pathname.startsWith("/admin")) {
+  if (pathname.startsWith("/admin") || pathname.startsWith("/keystatic")) {
     return {
-      title: "Admin — Pause Lab",
-      description: "Pause Lab admin.",
+      title: pathname.startsWith("/keystatic") ? "Editor — Pause Lab" : "Admin — Pause Lab",
+      description: "Pause Lab editor.",
       path: pathname,
       robots: "noindex, nofollow",
       jsonLd: null,
