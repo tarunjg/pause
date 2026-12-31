@@ -36,7 +36,7 @@ const Youtube = Node.create({
   addAttributes() { return { url: { default: "" } }; },
   parseHTML() { return [{ tag: "div[data-youtube]" }]; },
   renderHTML({ node }) {
-    return ["div", { "data-youtube": "true", class: "story-embed" }, `YouTube · ${node.attrs.url}`];
+    return ["div", { "data-youtube": "true", class: "story-embed" }, node.attrs.url ? `YouTube · ${node.attrs.url}` : "YouTube"];
   },
 });
 
@@ -222,6 +222,7 @@ function Editor({ id }) {
   const [status, setStatus] = useState("Loading…");
   const [preview, setPreview] = useState(false);
   const [slugTouched, setSlugTouched] = useState(false);
+  const [cardTouched, setCardTouched] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -230,7 +231,8 @@ function Editor({ id }) {
         const data = await response.json();
         if (!response.ok) throw new Error(data.message || "Story could not be loaded.");
         setStory(data);
-        setSlugTouched(true);
+        setSlugTouched(data.status === "published" || data.slug !== storySlug(data.title));
+        setCardTouched(Boolean(data.card_title) && data.card_title !== data.title);
         setStatus(data.status === "published" ? "Published" : "Draft");
       })
       .catch((error) => setStatus(error.message));
@@ -322,14 +324,18 @@ function Editor({ id }) {
       <main className="story-edit">
         <input className="story-headline" value={story.title} placeholder="Headline" onChange={(event) => {
           const title = event.target.value;
-          update({ title, slug: slugTouched ? story.slug : storySlug(title), card_title: story.card_title || title });
+          update({
+            title,
+            slug: slugTouched ? story.slug : storySlug(title),
+            card_title: cardTouched ? story.card_title : title,
+          });
         }} />
         <input className="story-dek" value={story.dek || ""} placeholder="Dek" onChange={(event) => update({ dek: event.target.value })} />
         <div className="story-meta">
           <label>Byline <input value={story.author || ""} onChange={(event) => update({ author: event.target.value })} /></label>
           <label>Slug <input value={story.slug || ""} onChange={(event) => { setSlugTouched(true); update({ slug: event.target.value }); }} /></label>
           <label>Label <input value={story.label || ""} onChange={(event) => update({ label: event.target.value })} /></label>
-          <label>Card title <input value={story.card_title || ""} onChange={(event) => update({ card_title: event.target.value })} /></label>
+          <label>Card title <input value={story.card_title || ""} onChange={(event) => { setCardTouched(true); update({ card_title: event.target.value }); }} /></label>
         </div>
         <p className="story-help">Use section headers. Put each link on one key word.</p>
         <StoryCanvas story={story} onChange={(body_markdown) => update({ body_markdown })} />

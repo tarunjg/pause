@@ -91,7 +91,7 @@ export function quoteFromBlock(block) {
 }
 
 export function blocksFromBody(body) {
-  return splitBlocks(String(body ?? "").replace(/\n$/, ""));
+  return splitBlocks(String(body ?? "").replace(/\n+$/, "")).map((block) => block.replace(/\n+$/, ""));
 }
 
 export function storySlug(value) {
