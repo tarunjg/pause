@@ -32,7 +32,7 @@ function predicate(column, expression) {
 }
 
 export async function startFakes() {
-  const db = { contacts: [], pause_posts: [], newsletter_sends: [], pause_post_ideas: [], story_comments: [], post_likes: [] };
+  const db = { contacts: [], pause_posts: [], newsletter_sends: [], pause_post_ideas: [], story_comments: [], stories: [], post_likes: [] };
   const state = { db, emails: [], batchCalls: [], failTables: new Set(), resendErrors: [], onQuery: null };
 
   const defaults = {
@@ -41,6 +41,7 @@ export async function startFakes() {
     newsletter_sends: () => ({}),
     pause_post_ideas: () => ({ used: false }),
     story_comments: () => ({ created_at: new Date().toISOString() }),
+    stories: () => ({ status: 'draft', author: 'Tarun Galagali', dek: '', label: '', card_title: '', body_markdown: '', cover_image_alt: '', created_at: new Date().toISOString(), updated_at: new Date().toISOString() }),
     post_likes: () => ({ created_at: new Date().toISOString() }),
   };
   state.add = (table, row) => {

@@ -457,6 +457,7 @@ h2.label { margin: 0 0 16px; font-family: var(--sans); font-size: 11px; font-wei
 .post { padding-block: 56px 96px; }
 .post__article { max-width: 40rem; }
 .post .h1 { font-size: clamp(2.5rem, 7vw, 3.9rem); text-wrap: balance; }
+.post__dek { margin: 16px 0 0; color: var(--earth); font-size: 1.2rem; line-height: 1.45; }
 .post__meta { margin: 18px 0 0; color: var(--earth); font-size: 15px; }
 .post__body { margin-top: 40px; font-size: 1.125rem; line-height: 1.75; overflow-wrap: break-word; }
 .post__body p { margin: 0 0 1.35em; text-wrap: pretty; }
@@ -473,6 +474,10 @@ h2.label { margin: 0 0 16px; font-family: var(--sans); font-size: 11px; font-wei
 .post__video { margin: 0 0 1.35em; }
 .post__video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 2px; background: var(--olive-deep); }
 .post__photo { display: block; width: 100%; height: auto; margin: 0 0 1.35em; border-radius: 2px; }
+.post__figure { margin: 0 0 1.35em; }
+.post__figure .post__photo { margin-bottom: 0; }
+.post__figure figcaption, .post__body blockquote { color: var(--earth); }
+.post__body blockquote { margin: 0 0 1.35em; padding: 0 0 0 1em; border-left: 2px solid var(--line); font-family: var(--serif); font-size: 1.25rem; }
 .post__diagram { margin: 0.4em 0 1.8em; }
 .post__diagram[hidden] { display: none; }
 .post__diagram a { display: block; }

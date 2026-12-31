@@ -25,15 +25,28 @@ export default async function handler(req, res) {
     return res.status(503).send('Feed is unavailable right now');
   }
 
-  const nuggetUrl = escapeHtml(`${SITE_URL}${FIRST_POST_META.path}`);
-  const nugget = `
+  const storiesQuery = await supabase
+    .from('stories')
+    .select('slug, title, dek, published_on')
+    .eq('status', 'published')
+    .order('published_on', { ascending: false })
+    .retry(false);
+
+  const publishedStories = storiesQuery.error || !storiesQuery.data?.length
+    ? [{ slug: FIRST_POST_META.slug, title: FIRST_POST_META.title, dek: FIRST_POST_META.description, published_on: FIRST_POST_META.date }]
+    : storiesQuery.data;
+
+  const nugget = publishedStories.map((story) => {
+    const nuggetUrl = escapeHtml(`${SITE_URL}/blog/${story.slug}`);
+    return `
     <item>
-      <title>${escapeHtml(FIRST_POST_META.title)}</title>
+      <title>${escapeHtml(story.title)}</title>
       <link>${nuggetUrl}</link>
       <guid isPermaLink="true">${nuggetUrl}</guid>
-      <pubDate>${new Date(`${FIRST_POST_META.date}T00:00:00.000Z`).toUTCString()}</pubDate>
-      <description>${escapeHtml(excerpt(FIRST_POST_META.description, 300))}</description>
+      <pubDate>${new Date(`${story.published_on || FIRST_POST_META.date}T00:00:00.000Z`).toUTCString()}</pubDate>
+      <description>${escapeHtml(excerpt(story.slug === FIRST_POST_META.slug ? FIRST_POST_META.description : (story.dek || story.title), 300))}</description>
     </item>`;
+  }).join('');
 
   const items = nugget + posts.map((post) => {
     const url = escapeHtml(issueUrl(post.slug));

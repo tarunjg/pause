@@ -10,6 +10,7 @@ import PostsPage from './admin/PostsPage';
 import ContactsPage from './admin/ContactsPage';
 import ImagesPage from './admin/ImagesPage';
 import CommentsPage from './admin/CommentsPage';
+import StoryEditorApp from './admin/editor/StoryEditorApp';
 import BlogIndexPage from './blog/BlogIndexPage';
 import BlogPostPage from './blog/BlogPostPage';
 import NewsletterPage from './newsletter/NewsletterPage';
@@ -29,6 +30,8 @@ const router = createBrowserRouter([
   { path: '/overview', element: <OverviewPage /> },
   { path: '/blog', element: <BlogIndexPage /> },
   { path: '/blog/:slug', element: <BlogPostPage /> },
+  { path: '/admin/editor', element: <StoryEditorApp /> },
+  { path: '/admin/editor/:id', element: <StoryEditorApp /> },
   { path: '/newsletter', element: <NewsletterPage /> },
   { path: '/keystatic/*', element: <Editor /> },
   { path: '/keystatic', element: <Editor /> },

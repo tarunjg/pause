@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { likesHeaders, slugFromHref } from "../blog/visitor";
 import { NOTES } from "./notes";
 
-export default function NotesList({ sortable = false }) {
+export default function NotesList({ notes = NOTES, sortable = false }) {
   const [counts, setCounts] = useState({});
   const [sort, setSort] = useState("latest");
 
@@ -18,15 +18,15 @@ export default function NotesList({ sortable = false }) {
     return () => { cancelled = true; };
   }, []);
 
-  const notes = useMemo(() => {
-    if (!sortable || sort !== "loved") return NOTES;
-    return [...NOTES].sort((a, b) => {
+  const ordered = useMemo(() => {
+    if (!sortable || sort !== "loved") return notes;
+    return [...notes].sort((a, b) => {
       const liked = (Number(counts[slugFromHref(b.href)]) || 0) - (Number(counts[slugFromHref(a.href)]) || 0);
       return liked || 0;
     });
-  }, [counts, sort, sortable]);
+  }, [counts, notes, sort, sortable]);
 
-  const showSort = sortable && NOTES.length > 1;
+  const showSort = sortable && notes.length > 1;
 
   return (
     <>
@@ -37,7 +37,7 @@ export default function NotesList({ sortable = false }) {
         </div>
       ) : null}
       <ul className="notes">
-        {notes.map((note) => {
+        {ordered.map((note) => {
           const slug = slugFromHref(note.href);
           const count = slug ? Number(counts[slug]) || 0 : 0;
           return (

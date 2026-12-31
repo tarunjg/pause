@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { path: '/admin/contacts', label: 'Contacts' },
   { path: '/admin/images', label: 'Images' },
   { path: '/admin/comments', label: 'Comments' },
+  { path: '/admin/editor', label: 'Stories' },
 ];
 
 export default function AdminLayout() {

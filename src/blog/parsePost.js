@@ -2,7 +2,7 @@ import { DEFAULT_POST_AUTHOR } from "../repository.js";
 
 const FRONTMATTER = /^---\n([\s\S]*?)\n---\n+([\s\S]*)$/;
 const FIELD = /^([a-z_]+):\s*(.*)$/;
-const IMAGE = /^!\[([^\]]*)\]\(([^)\s]+)\)$/;
+const IMAGE = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/;
 
 export function parsePost(source, fallbackSlug = "") {
   const match = FRONTMATTER.exec(String(source).replace(/\r\n/g, "\n"));
@@ -63,14 +63,16 @@ function splitBlocks(body) {
   return blocks;
 }
 
-const LINK = /\[([^\]]+)\]\((https?:[^)\s]+)\)/g;
+const INLINE = /(\[([^\]]+)\]\((https?:[^)\s]+)\))|(\*\*([^*]+)\*\*)|(\*([^*]+)\*)/g;
 
 export function splitInline(text) {
   const parts = [];
   let last = 0;
-  for (const match of text.matchAll(LINK)) {
+  for (const match of String(text).matchAll(INLINE)) {
     if (match.index > last) parts.push({ type: "text", value: text.slice(last, match.index) });
-    parts.push({ type: "link", value: match[1], href: match[2] });
+    if (match[2]) parts.push({ type: "link", value: match[2], href: match[3] });
+    else if (match[5]) parts.push({ type: "strong", value: match[5] });
+    else parts.push({ type: "em", value: match[7] });
     last = match.index + match[0].length;
   }
   if (last < text.length) parts.push({ type: "text", value: text.slice(last) });
@@ -79,7 +81,26 @@ export function splitInline(text) {
 
 export function imageFromBlock(block) {
   const match = IMAGE.exec(block);
-  return match ? { alt: match[1], src: match[2] } : null;
+  return match ? { alt: match[1], src: match[2], caption: match[3] || "" } : null;
+}
+
+export function quoteFromBlock(block) {
+  const lines = String(block).split("\n");
+  if (!lines.length || !lines.every((line) => line === ">" || line.startsWith("> "))) return null;
+  return lines.map((line) => line.replace(/^>\s?/, "")).join("\n");
+}
+
+export function blocksFromBody(body) {
+  return splitBlocks(String(body ?? "").replace(/\n+$/, "")).map((block) => block.replace(/\n+$/, ""));
+}
+
+export function storySlug(value) {
+  return String(value ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9$]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 export function takeawaysFromBlock(block) {

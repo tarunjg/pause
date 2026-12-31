@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { imageFromBlock, splitInline, takeawaysFromBlock } from "./parsePost";
+import { imageFromBlock, quoteFromBlock, splitInline, takeawaysFromBlock } from "./parsePost";
 import { youtubeEmbedUrl, youtubeIdFromUrl } from "./posts";
 import { SubscribeButton } from "../newsletter/SubscribeDialog";
 
@@ -25,11 +25,12 @@ function BrainDiagram() {
 }
 
 function Inline({ text }) {
-  return splitInline(text).map((part, index) => (
-    part.type === "link"
-      ? <a key={index} href={part.href}>{part.value}</a>
-      : <span key={index}>{part.value}</span>
-  ));
+  return splitInline(text).map((part, index) => {
+    if (part.type === "link") return <a key={index} href={part.href}>{part.value}</a>;
+    if (part.type === "strong") return <strong key={index}>{part.value}</strong>;
+    if (part.type === "em") return <em key={index}>{part.value}</em>;
+    return <span key={index}>{part.value}</span>;
+  });
 }
 
 function YoutubeEmbed({ url }) {
@@ -104,9 +105,19 @@ export default function PostBody({ blocks }) {
         const takeaways = takeawaysFromBlock(block);
         if (takeaways) return <Takeaways key={index} items={takeaways} />;
         const image = imageFromBlock(block);
-        if (image) {
+        if (image && !image.caption) {
           return <img key={index} className="post__photo" src={image.src} alt={image.alt} />;
         }
+        if (image) {
+          return (
+            <figure key={index} className="post__figure">
+              <img className="post__photo" src={image.src} alt={image.alt} />
+              <figcaption>{image.caption}</figcaption>
+            </figure>
+          );
+        }
+        const quote = quoteFromBlock(block);
+        if (quote) return <blockquote key={index}><Inline text={quote} /></blockquote>;
         if (block === "{% brain /%}") return <BrainDiagram key={index} />;
         const heading = /^(#{2,3})\s+(.+)$/.exec(block);
         if (heading) {
