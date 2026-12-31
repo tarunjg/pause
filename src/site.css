@@ -442,6 +442,12 @@ h2.label { margin: 0 0 16px; font-family: var(--sans); font-size: 11px; font-wei
 .note-card p { margin: 14px 0 0; max-width: 40rem; color: var(--earth); line-height: 1.65; text-wrap: pretty; }
 .note-card .label { margin: 0 0 10px; }
 .note-card__read { display: inline-flex; margin-top: 18px; color: var(--ink-blue); text-underline-offset: 3px; }
+.note-card__foot { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 18px; }
+.note-card__foot .note-card__read { margin-top: 0; }
+.note-card__likes { color: var(--ink-blue); font-size: 14px; letter-spacing: 0.01em; }
+.notes-sort { display: flex; gap: 8px; margin: 28px 0 0; }
+.notes-sort__btn { min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink-blue); font-size: 14px; }
+.notes-sort__btn--on { background: var(--ink-blue); border-color: var(--ink-blue); color: #fff; }
 .issues { list-style: none; margin: 32px 0 0; padding: 0; }
 .issue { display: grid; gap: 8px; padding: 28px 0; border-top: 1px solid var(--line); text-decoration: none; }
 .issues li:last-child .issue { border-bottom: 1px solid var(--line); }
@@ -488,6 +494,20 @@ h2.label { margin: 0 0 16px; font-family: var(--sans); font-size: 11px; font-wei
 .issues__note { margin: 20px 0 0; max-width: 34rem; font-size: 1.0625rem; color: var(--earth); }
 .issues__pending { min-height: 120px; }
 .site .text-btn { padding: 0; border: 0; background: none; color: var(--ink-blue); text-decoration: underline; text-underline-offset: 3px; }
+.like-row { margin: 40px 0 0; }
+.like-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border: 1px solid var(--ink-blue); border-radius: 999px; background: #fff; color: var(--ink-blue); font-size: 15px; }
+.like-btn:hover { background: rgba(27, 72, 149, 0.06); }
+.like-btn--on { background: var(--ink-blue); color: #fff; }
+.like-btn--on:hover { background: #143872; }
+.like-btn:disabled { opacity: 0.7; cursor: default; }
+.like-btn__icon { display: block; }
+.like-btn__count { min-width: 1ch; font-variant-numeric: tabular-nums; }
+.most-loved { margin: 36px 0 0; }
+.most-loved h2 { margin: 0 0 12px; font-family: var(--serif); font-weight: 400; font-size: 1.7rem; color: var(--olive); }
+.most-loved__list { list-style: none; margin: 0; padding: 0; }
+.most-loved__list li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.most-loved__list a { color: var(--ink-blue); text-underline-offset: 3px; }
+.most-loved__count { color: var(--earth); font-size: 14px; white-space: nowrap; }
 .comments { margin: 48px 0 28px; padding-top: 28px; border-top: 1px solid var(--line); }
 .comments h2 { margin: 0 0 16px; font-family: var(--serif); font-weight: 400; font-size: 2rem; color: var(--olive); }
 .comments__list { list-style: none; margin: 0 0 24px; padding: 0; }

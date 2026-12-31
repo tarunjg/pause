@@ -4,6 +4,8 @@ import "../site.css";
 import { formatDate } from "../../api/_lib/text";
 import { Footer, Header } from "../SiteChrome";
 import Comments from "./Comments";
+import LikeButton from "./LikeButton";
+import MostLoved from "./MostLoved";
 import PostBody from "./PostBody";
 import { SubscribeButton } from "../newsletter/SubscribeDialog";
 import { FIRST_POST_META, normalizeSlug, postPath } from "./posts";
@@ -81,6 +83,8 @@ export default function BlogPostPage() {
           </p>
           {post.hero ? <img className="post__photo" src={post.hero} alt={post.title} /> : null}
           <PostBody blocks={post.blocks.filter((block) => block !== "[[SUBSCRIBE_BUTTON]]")} />
+          <LikeButton slug={post.slug} />
+          <MostLoved slug={post.slug} />
           <Comments slug={post.slug} />
           <p className="post__subscribe"><SubscribeButton /></p>
         </article>
