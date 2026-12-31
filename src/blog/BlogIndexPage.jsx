@@ -15,7 +15,7 @@ export default function BlogIndexPage() {
           <p className="label">{REPOSITORY_NAME}</p>
           <h1 className="h1">{NOTES_HEADING}</h1>
           <p className="lede">{REPOSITORY_TAGLINE} <SubscribeButton className="text-btn">Subscribe</SubscribeButton></p>
-          <NotesList />
+          <NotesList sortable />
         </div>
       </main>
       <Footer />
